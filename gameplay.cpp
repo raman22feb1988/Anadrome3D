@@ -1517,8 +1517,22 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     if (settings.value("game/IsRunning").toBool() == false) {
         if (m_pMoves.last()->PlacedWord.isEmpty())
             m_nPasses++;
-        doGameEnd(); //game end is not done in nextplayer when loading but m_bIsRunning needs to be true
+
+        // 1. Add the final move to GameCourseModel first (aligns row index)
+        // Temporarily keep m_bIsRunning = true so nextPlayer(true) adds the move,
+        // then immediately mark the game finished before turn advancement matters.
         nextPlayer(true); //execute last move
+
+        // 2. Restore the saved end-of-game bonus onto the final move row
+        settings.beginReadArray("moves"); //game end is not done in nextplayer when loading but m_bIsRunning needs to be true
+        settings.setArrayIndex(nMoves - 1);
+        int nBonusWho = settings.value("bonuswho", -1).toInt();
+        if (nBonusWho > -1)
+            m_pGameCourseModel->addBonus(nBonusWho, settings.value("bonus", 0).toInt(), 0);
+        settings.endArray();
+
+        m_bIsRunning = false;
+        emit isRunningChanged();
     }
     if (m_bIsRunning)
         m_pMsgModel->addMessage(tr("It's %1's turn.").arg(
@@ -1560,10 +1574,12 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     emit isComputingChanged();
     emit statTotalChanged();
 
-    if ((m_eTimeControlType != tcNoLimit) && (m_nTimeLeft == 0))
-        nextPlayer();
-    else
-        m_nTimerID = startTimer(1000);
+    if (m_bIsRunning) {
+        if ((m_eTimeControlType != tcNoLimit) && (m_nTimeLeft == 0))
+            nextPlayer();
+        else
+            m_nTimerID = startTimer(1000);
+    }
 
     if (!bSilent)
         m_pMsgModel->addMessage(tr("Successfully loaded game from %1.").arg(fileName));
