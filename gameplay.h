@@ -188,7 +188,7 @@ public slots:
         m_lGameConfig = gameConfig;
         emit onSend(network::nwAnswer, "group", "Answer=true");
     }
-    void nextPlayer(const bool bIsLoading = false);
+    void nextPlayer(const bool bIsLoading = false, const bool bIsGameEnded = false);
 
     void dropLetter(const uint rackIndex, const uint boardIndex);
     void dropLetterRack(const uint fromIndex, const uint toIndex);

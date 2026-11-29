@@ -344,7 +344,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     }
 }
 
-void GamePlay::nextPlayer(const bool bIsLoading)
+void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
 {
     // stop the timer
     if (!bIsLoading && (m_nTimerID > -1)) {
@@ -435,12 +435,13 @@ void GamePlay::nextPlayer(const bool bIsLoading)
     }
 
     //check game end
-    if (!bIsLoading && //when loading bIsRunning is saved and restored
+    if ((!bIsLoading || // allow doGameEnd() on the final move when loading a finished game
+         bIsGameEnded) && //when loading bIsRunning is saved and restored
         ((m_pRackModel->isRackEmpty() && //all letters placed and...
           (m_lBag.count()==0)) || //... no letter left in bag or...
          (m_nPasses == m_nNumberOfPasses) )) //max numbers of passes reached
     {
-        doGameEnd();
+        doGameEnd(); //game end is not done in nextplayer when loading but m_bIsRunning needs to be true
     }
 
     //updates the UI
@@ -1517,22 +1518,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     if (settings.value("game/IsRunning").toBool() == false) {
         if (m_pMoves.last()->PlacedWord.isEmpty())
             m_nPasses++;
-
-        // 1. Add the final move to GameCourseModel first (aligns row index)
-        // Temporarily keep m_bIsRunning = true so nextPlayer(true) adds the move,
-        // then immediately mark the game finished before turn advancement matters.
-        nextPlayer(true); //execute last move
-
-        // 2. Restore the saved end-of-game bonus onto the final move row
-        settings.beginReadArray("moves"); //game end is not done in nextplayer when loading but m_bIsRunning needs to be true
-        settings.setArrayIndex(nMoves - 1);
-        int nBonusWho = settings.value("bonuswho", -1).toInt();
-        if (nBonusWho > -1)
-            m_pGameCourseModel->addBonus(nBonusWho, settings.value("bonus", 0).toInt(), 0);
-        settings.endArray();
-
-        m_bIsRunning = false;
-        emit isRunningChanged();
+        nextPlayer(true, true); // adds final move first, then triggers doGameEnd() while m_nCurrentPlayer is still accurate
     }
     if (m_bIsRunning)
         m_pMsgModel->addMessage(tr("It's %1's turn.").arg(
