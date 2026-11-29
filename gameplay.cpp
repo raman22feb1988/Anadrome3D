@@ -435,11 +435,11 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
     }
 
     //check game end
-    if ((!bIsLoading || // allow doGameEnd() on the final move when loading a finished game
-         bIsGameEnded) && //when loading bIsRunning is saved and restored
+    if (bIsGameEnded || // allow doGameEnd() on the final move when loading a finished game
+         (!bIsLoading && //when loading bIsRunning is saved and restored
         ((m_pRackModel->isRackEmpty() && //all letters placed and...
           (m_lBag.count()==0)) || //... no letter left in bag or...
-         (m_nPasses == m_nNumberOfPasses) )) //max numbers of passes reached
+         (m_nPasses == m_nNumberOfPasses)))) //max numbers of passes reached
     {
         doGameEnd(); //game end is not done in nextplayer when loading but m_bIsRunning needs to be true
     }
