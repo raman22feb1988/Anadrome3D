@@ -174,10 +174,10 @@ void gamecoursemodel::clearLastMove()
     endResetModel();
 }
 
-void gamecoursemodel::addBonus(int player, int value)
+void gamecoursemodel::addBonus(int player, int value, int offset)
 {
     beginResetModel();
-    const int nLastMove = m_pData.count() - 1;
+    const int nLastMove = m_pData.count() - offset - 1;
     m_pData[nLastMove].bonuswho = player;
     m_pData[nLastMove].bonus = value;
     m_Total[player] += value;

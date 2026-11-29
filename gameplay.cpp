@@ -180,13 +180,13 @@ void GamePlay::syncChallengeWord()
         if (!doCheckWords(true))
         {
             rollbackLastMove();
-            m_pGameCourseModel->addBonus(m_nCurrentPlayer, m_nWordCheckBonus);
+            m_pGameCourseModel->addBonus(m_nCurrentPlayer, m_nWordCheckBonus, 0);
             m_pMsgModel->addMessage(tr("%1 legitimately challenged the last move and receives a bonus of %2 points.")
                                         .arg(m_lPlayerNames[m_nCurrentPlayer],
                                         m_nWordCheckBonus));
         } else
         {
-            m_pGameCourseModel->addBonus(m_nCurrentPlayer, -m_nWordCheckPenalty);
+            m_pGameCourseModel->addBonus(m_nCurrentPlayer, -m_nWordCheckPenalty, 0);
             m_pMsgModel->addMessage(tr("%1 illegitimately challenged the last move and receives a penalty of %2 points.")
                                         .arg(m_lPlayerNames[m_nCurrentPlayer],
                                         m_nWordCheckPenalty));
@@ -525,7 +525,7 @@ void GamePlay::doGameEnd()
     // given to the player who ended the game; which is last()-1 here
     // first call of setGameEndBonus() will also find the winner, after adding the game end bonus
     if (m_nPasses < m_nNumberOfPasses && m_nGameEndBonus > 0) {
-        m_pGameCourseModel->addBonus(m_nCurrentPlayer, m_nGameEndBonus);
+        m_pGameCourseModel->addBonus(m_nCurrentPlayer, m_nGameEndBonus, 0);
         m_pMsgModel->addMessage(tr("%1 has ended the game and receives a bonus of %2 points.")
                                     .arg(m_lPlayerNames[m_nCurrentPlayer],
                                     m_nGameEndBonus)
@@ -547,7 +547,7 @@ void GamePlay::doGameEnd()
                 nSubtract += m_nJokerPenalty;
         }
         if (m_bSubtract && nSubtract > 0) {
-            m_pGameCourseModel->addBonus(nPlayer, -nSubtract);
+            m_pGameCourseModel->addBonus(nPlayer, -nSubtract, (m_nCurrentPlayer - nPlayer + m_nPlayerCount) % m_nPlayerCount);
             mpz_class aTotal = m_pGameCourseModel->getScore(nPlayer) + nSubtract;
             m_pMsgModel->addMessage(tr("%1: %2 minus %3 points")
                                         .arg(m_lPlayerNames[nPlayer],
@@ -558,7 +558,7 @@ void GamePlay::doGameEnd()
     }
 
     if (m_bAdd && m_nPasses < m_nNumberOfPasses) {
-        m_pGameCourseModel->addBonus(m_nCurrentPlayer, nAdd);
+        m_pGameCourseModel->addBonus(m_nCurrentPlayer, nAdd, 0);
         mpz_class aTotal = m_pGameCourseModel->getScore(m_nCurrentPlayer) - nAdd;
         m_pMsgModel->addMessage(tr("%1: %2 plus %3 points")
                                     .arg(m_lPlayerNames[m_nCurrentPlayer],
@@ -807,7 +807,7 @@ void GamePlay::timerEvent(QTimerEvent *event)
 
         m_nMoveTime -= 60; //deduct 60s from current move time
         m_nTimePenaltyCount[m_nCurrentPlayer]--; //decrease number of possible additions
-        m_pGameCourseModel->addBonus(m_nCurrentPlayer, -m_nTimePenaltyValue); //add penalty
+        m_pGameCourseModel->addBonus(m_nCurrentPlayer, -m_nTimePenaltyValue, 0); //add penalty
         m_pMsgModel->addMessage(tr("Player %1 run out of time and one minute was added at a penalty of %2 points (%3 remaining).")
                                 .arg(m_lPlayerNames.at(m_nCurrentPlayer),
                                 QString::number(m_nTimePenaltyValue),
@@ -1506,7 +1506,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
                 // Check for end-of-game bonus on any move (including the ultimate one)
                 int nBonusWho = settings.value("bonuswho", -1).toInt();
                 if (nBonusWho > -1)
-                    m_pGameCourseModel->addBonus(nBonusWho, settings.value("bonus", 0).toInt());
+                    m_pGameCourseModel->addBonus(nBonusWho, settings.value("bonus", 0).toInt(), 0);
             }
             else
                 m_pBoardModel->updateAllSquares(); //refresh for currently placed pieces

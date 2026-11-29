@@ -38,7 +38,7 @@ public:
                  int moveTime,
                  QList<Letter> rack);
     void clearLastMove(); //legimately challenged
-    void addBonus(int player, int value);
+    void addBonus(int player, int value, int offset);
     mpz_class getScore(const int nPlayer);
     int timeTotalPerPlayer(const uint nPlayer);
     int timePerMove(const int nMove) { if (nMove < m_pData.count()) return m_pData[nMove].time; else return 0; }

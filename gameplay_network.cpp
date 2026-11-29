@@ -286,7 +286,7 @@ void GamePlay::doNetworkChallengeResult(QVariantMap aMsg)
         int i = m_lPlayerNames.indexOf(sChallengePlayer);
         if (i > -1) {
             if (m_nWordCheckPenalty > 0) {
-                m_pGameCourseModel->addBonus(i, -m_nWordCheckPenalty);
+                m_pGameCourseModel->addBonus(i, -m_nWordCheckPenalty, 0);
                 m_pMsgModel->addMessage(tr("%1 illegitimately challenged the last move and receives a penalty of %2 points.")
                                             .arg(sChallengePlayer,
                                             m_nWordCheckPenalty));
@@ -302,7 +302,7 @@ void GamePlay::doNetworkChallengeResult(QVariantMap aMsg)
         int i = m_lPlayerNames.indexOf(sChallengePlayer);
         if (i > -1) {
             if (m_nWordCheckBonus > 0) {
-                m_pGameCourseModel->addBonus(i, m_nWordCheckBonus);
+                m_pGameCourseModel->addBonus(i, m_nWordCheckBonus, 0);
                 m_pMsgModel->addMessage(tr("%1 legitimately challenged the last move and receives a bonus of %2 points.")
                                             .arg(sChallengePlayer,
                                             m_nWordCheckBonus));
