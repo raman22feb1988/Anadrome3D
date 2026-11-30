@@ -257,7 +257,7 @@ private:
     void doComputeMove();
     void resetPieces(); //removeLetter(*)
     void rollbackLastMove();
-    void doGameEnd(const bool bIsLoading = false);
+    void doGameEnd();
     void doUpdateRack();
     bool doCheckWords(const bool bPrevious = false); //returns true if all words are found in dictionary; use nMove to check the previous
     void doStartTimer(const bool doRun = true);

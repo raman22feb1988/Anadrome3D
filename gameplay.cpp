@@ -438,7 +438,7 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
           (m_lBag.count()==0)) || //... no letter left in bag or...
          (m_nPasses == m_nNumberOfPasses)))) //max numbers of passes reached
     {
-        doGameEnd(bIsLoading); //game end is not done in nextplayer when loading but m_bIsRunning needs to be true
+        doGameEnd(); //game end is not done in nextplayer when loading but m_bIsRunning needs to be true
     }
 
     //updates the UI
@@ -519,14 +519,13 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
     }
 }
 
-void GamePlay::doGameEnd(const bool bIsLoading)
+void GamePlay::doGameEnd()
 {
     // if all pieces are placed, ie. not ending by passes, the end game bonus is
     // given to the player who ended the game; which is last()-1 here
     // first call of setGameEndBonus() will also find the winner, after adding the game end bonus
     if (m_nPasses < m_nNumberOfPasses && m_nGameEndBonus > 0) {
-        if (!bIsLoading)
-            m_pGameCourseModel->addBonus(m_nCurrentPlayer, m_nGameEndBonus, 0);
+        m_pGameCourseModel->addBonus(m_nCurrentPlayer, m_nGameEndBonus, 0);
         m_pMsgModel->addMessage(tr("%1 has ended the game and receives a bonus of %2 points.")
                                     .arg(m_lPlayerNames[m_nCurrentPlayer],
                                     m_nGameEndBonus)
@@ -548,8 +547,7 @@ void GamePlay::doGameEnd(const bool bIsLoading)
                 nSubtract += m_nJokerPenalty;
         }
         if (m_bSubtract && nSubtract > 0) {
-            if (!bIsLoading)
-                m_pGameCourseModel->addBonus(nPlayer, -nSubtract, (m_nCurrentPlayer - nPlayer + m_nPlayerCount) % m_nPlayerCount);
+            m_pGameCourseModel->addBonus(nPlayer, -nSubtract, (m_nCurrentPlayer - nPlayer + m_nPlayerCount) % m_nPlayerCount);
             mpz_class aTotal = m_pGameCourseModel->getScore(nPlayer) + nSubtract;
             m_pMsgModel->addMessage(tr("%1: %2 minus %3 points")
                                         .arg(m_lPlayerNames[nPlayer],
@@ -560,8 +558,7 @@ void GamePlay::doGameEnd(const bool bIsLoading)
     }
 
     if (m_bAdd && m_nPasses < m_nNumberOfPasses) {
-        if (!bIsLoading)
-            m_pGameCourseModel->addBonus(m_nCurrentPlayer, nAdd, 0);
+        m_pGameCourseModel->addBonus(m_nCurrentPlayer, nAdd, 0);
         mpz_class aTotal = m_pGameCourseModel->getScore(m_nCurrentPlayer) - nAdd;
         m_pMsgModel->addMessage(tr("%1: %2 plus %3 points")
                                     .arg(m_lPlayerNames[m_nCurrentPlayer],
@@ -595,7 +592,7 @@ void GamePlay::doGameEnd(const bool bIsLoading)
         m_pMsgModel->addMessage(sWinner);
 
     //network
-    if (m_bIsConnected && !bIsLoading) {
+    if (m_bIsConnected) {
         QStringList aData;
         mpz_class nScore;
         aData.append("NumberOfPlayers=" + QString::number(m_nPlayerCount));
@@ -1505,16 +1502,20 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
 
             if (i < nMoves-1) {
                 nextPlayer(true); //bIsLoading = true; last move when game has ended follows below
+
+                // Check for end-of-game bonus on any move (including the ultimate one)
+                // Restore saved bonus for all moves (including the final move)
+                // Only restore saved bonuses if the game is still running;
+                // finished games recalculate end-of-game bonuses / penalties in doGameEnd()
+                if (settings.value("game/IsRunning").toBool()) {
+                    int nBonusWho = settings.value("bonuswho", -1).toInt();
+                    if (nBonusWho > -1)
+                        m_pGameCourseModel->addBonus(nBonusWho, settings.value("bonus", 0).toInt(), 0);
+                }
             }
             else
                 m_pBoardModel->updateAllSquares(); //refresh for currently placed pieces
             }
-
-            // Check for end-of-game bonus on any move (including the ultimate one)
-            // Restore saved bonus for all moves (including the final move)
-            int nBonusWho = settings.value("bonuswho", -1).toInt();
-            if (nBonusWho > -1)
-                m_pGameCourseModel->addBonus(nBonusWho, settings.value("bonus", 0).toInt(), 0);
     }
     settings.endArray();
 
