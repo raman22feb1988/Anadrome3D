@@ -2479,6 +2479,7 @@ debug/qrc_qml.cpp: ../../qml.qrc \
 		../../ColorSpinBox.qml \
 		../../ScrBoard.qml \
 		../../ScrCube.qml \
+		../../ScrPlayerScores.qml \
 		../../ScrMainLandscape.qml \
 		../../ConfigRules.qml \
 		../../ScrMessages.qml \

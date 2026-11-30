@@ -150,7 +150,10 @@ ColumnLayout {
             id: leftPane
             SplitView.preferredWidth: parent.width * 5/8
             SplitView.minimumWidth: 100
-            ScrBoard { id: board }
+            ScrBoard {
+                id: board
+                showScores: false
+            }
         }
         SplitView {
             id: rightPane
@@ -219,7 +222,13 @@ ColumnLayout {
         }
     }
 
+    ScrPlayerScores {
+        id: landscapeScores
+        Layout.fillWidth: true
+        Layout.leftMargin: 6
+        Layout.rightMargin: 6
+        Layout.bottomMargin: 4
+    }
+
     ScrStatusbar { id: footerBar }
 }
-
-

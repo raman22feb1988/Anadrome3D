@@ -3,19 +3,19 @@ import QtQuick.Controls
 
 Item {
     anchors.fill: parent
-
     property int fieldSize
+    property bool showScores: true
     property alias jokerPicker: jokerPicker //alias needed for newgame > updatemodel
 
     function updateFieldSize() {
-        var extraHeight = (GamePlay.numberOfPlayers > 0) ? (playerScoreColumn.height + 8) : 0
+        var extraHeight = (showScores && GamePlay.numberOfPlayers > 0) ? (playerScoreColumn.height + 8) : 0
         var availableHeight = Math.max(100, height - extraHeight)
         var sizeByHeight = availableHeight / (GamePlay.boardSize + 2.5)
         var sizeByWidth = width / (GamePlay.boardSize + 1.5)
         fieldSize = Math.max(12, Math.floor(Math.min(sizeByHeight, sizeByWidth)))
     }
-    onWidthChanged: updateFieldSize()
-    onHeightChanged: updateFieldSize()
+    onWidthChanged: updateFieldSize();
+    onHeightChanged: updateFieldSize();
 
     ScrJokerPicker { id: jokerPicker; visible: false }
 
@@ -351,76 +351,14 @@ Item {
         model: GamePlay.rackModel
         delegate: rackDelegate
     }
-    Column {
+    ScrPlayerScores {
         id: playerScoreColumn
         anchors.left: parent.left
         anchors.leftMargin: fieldSize
         anchors.top: rackList.bottom
         anchors.topMargin: fieldSize * 0.25
         width: gdBoard.width
-        spacing: 4
-        visible: GamePlay.numberOfPlayers > 0
-
-        Repeater {
-            model: GamePlay.numberOfPlayers
-
-            Rectangle {
-                property string currentScore: (GamePlay.statTotal && index < GamePlay.statTotal.length)
-                                              ? GamePlay.statTotal[index] : "0"
-                property int digitCount: currentScore.replace("-", "").length
-
-                width: parent.width
-                height: contentCol.implicitHeight + 8
-                color: (index === GamePlay.currentPlayer)
-                        ? config.playercolors.get(index).itemColor
-                        : "transparent"
-                border.color: config.playercolors.get(index).itemColor
-                border.width: 1
-                radius: 4
-
-                Column {
-                    id: contentCol
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.margins: 8
-                    spacing: 2
-
-                    // First line: Player name (left) and number of digits (right)
-                    Item {
-                        width: parent.width
-                        height: nameText.implicitHeight
-
-                        Text {
-                            id: nameText
-                            anchors.left: parent.left
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: config.myPalette.windowText
-                            font.bold: index === GamePlay.currentPlayer
-                            text: GamePlay.getPlayerName(index)
-                        }
-
-                        Text {
-                            anchors.right: parent.right
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: config.myPalette.windowText
-                            font.bold: index === GamePlay.currentPlayer
-                            text: digitCount + (digitCount === 1 ? " digit" : " digits")
-                        }
-                    }
-
-                    // Second line: Right-aligned score (wraps across multiple lines if long)
-                        Text {
-                            width: parent.width
-                            horizontalAlignment: Text.AlignRight
-                            wrapMode: Text.WrapAnywhere
-                            color: config.myPalette.windowText
-                            font.bold: index === GamePlay.currentPlayer
-                            text: currentScore
-                        }
-                }
-            }
-        }
+        visible: showScores && GamePlay.numberOfPlayers > 0
     }
 
     Connections {
