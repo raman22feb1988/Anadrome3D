@@ -438,7 +438,7 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
           (m_lBag.count()==0)) || //... no letter left in bag or...
          (m_nPasses == m_nNumberOfPasses)))) //max numbers of passes reached
     {
-        doGameEnd(); //game end is not done in nextplayer when loading but m_bIsRunning needs to be true
+        doGameEnd(bIsLoading); //game end is not done in nextplayer when loading but m_bIsRunning needs to be true
     }
 
     //updates the UI
@@ -519,7 +519,7 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
     }
 }
 
-void GamePlay::doGameEnd()
+void GamePlay::doGameEnd(const bool bIsLoading)
 {
     // if all pieces are placed, ie. not ending by passes, the end game bonus is
     // given to the player who ended the game; which is last()-1 here
