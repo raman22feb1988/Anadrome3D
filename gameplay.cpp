@@ -492,9 +492,14 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
 
     //allow next player action
     m_bIsAccepted = true;
-    m_pMsgModel->addMessage(tr("It's %1's turn.").arg(
-                            m_lPlayerNames[m_nCurrentPlayer]),
-                            m_lPlayerNames[m_nCurrentPlayer]);
+
+    if (m_bIsRunning)
+    {
+        m_pMsgModel->addMessage(tr("It's %1's turn.").arg(
+                                m_lPlayerNames[m_nCurrentPlayer]),
+                                m_lPlayerNames[m_nCurrentPlayer]);
+    }
+
     emit isAcceptedChanged();
     emit lastErrorChanged();
 
@@ -1516,7 +1521,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     }
     if (m_bIsRunning)
         m_pMsgModel->addMessage(tr("It's %1's turn.").arg(
-                                    m_lPlayerNames.at(m_nCurrentPlayer)),
+                                m_lPlayerNames.at(m_nCurrentPlayer)),
                                 m_lPlayerNames.at(m_nCurrentPlayer));
 
     if (m_pBoard->is3D())
