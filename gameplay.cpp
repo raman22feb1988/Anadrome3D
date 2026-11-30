@@ -400,7 +400,7 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
         isPass = false;
     if (isPass) {
         m_nPasses++;
-        if (!bIsLoading && nExchange == 0 && m_nPasses <= m_nNumberOfPasses)
+        if (!bIsLoading && nExchange == 0)
             m_pMsgModel->addMessage(tr("%1 passes the move.").arg(
                                         m_lPlayerNames[m_nCurrentPlayer]),
                                     m_lPlayerNames[m_nCurrentPlayer]);
@@ -422,17 +422,14 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
         m_bIsFirstMove = false;
 
     //update game course
-    if (m_nPasses <= m_nNumberOfPasses)
-    {
-        m_pGameCourseModel->addMove(replaceAllLetters(aPlacedWord),
-                                    replaceAllLetters(aConnectedWords),
-                                    m_nCurrentPlayer,
-                                    m_pMoves.last()->Value(),
-                                    m_nComputeResults > 0 ? m_pComputeMove->result(0)->Value() : 0,
-                                    m_pMoves.last()->isScrabble(),
-                                    m_nMoveTime,
-                                    m_pRackModel->getInitialRack());
-    }
+    m_pGameCourseModel->addMove(replaceAllLetters(aPlacedWord),
+                                replaceAllLetters(aConnectedWords),
+                                m_nCurrentPlayer,
+                                m_pMoves.last()->Value(),
+                                m_nComputeResults > 0 ? m_pComputeMove->result(0)->Value() : 0,
+                                m_pMoves.last()->isScrabble(),
+                                m_nMoveTime,
+                                m_pRackModel->getInitialRack());
 
     //check game end
     if (bIsGameEnded || // allow doGameEnd() on the final move when loading a finished game
@@ -495,12 +492,9 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
 
     //allow next player action
     m_bIsAccepted = true;
-    if (m_nPasses < m_nNumberOfPasses)
-    {
-        m_pMsgModel->addMessage(tr("It's %1's turn.").arg(
-                                    m_lPlayerNames[m_nCurrentPlayer]),
-                                m_lPlayerNames[m_nCurrentPlayer]);
-    }
+    m_pMsgModel->addMessage(tr("It's %1's turn.").arg(
+                            m_lPlayerNames[m_nCurrentPlayer]),
+                            m_lPlayerNames[m_nCurrentPlayer]);
     emit isAcceptedChanged();
     emit lastErrorChanged();
 
