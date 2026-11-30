@@ -8,12 +8,14 @@ Item {
     property alias jokerPicker: jokerPicker //alias needed for newgame > updatemodel
 
     function updateFieldSize() {
-        fieldSize = height < width
-                  ? height / (GamePlay.boardSize+2.5)
-                  : width / (GamePlay.boardSize+1.5)
+        var extraHeight = (GamePlay.numberOfPlayers > 0) ? (playerScoreColumn.height + 8) : 0
+        var availableHeight = Math.max(100, height - extraHeight)
+        var sizeByHeight = availableHeight / (GamePlay.boardSize + 2.5)
+        var sizeByWidth = width / (GamePlay.boardSize + 1.5)
+        fieldSize = Math.max(12, Math.floor(Math.min(sizeByHeight, sizeByWidth)))
     }
-    onWidthChanged: updateFieldSize();
-    onHeightChanged: updateFieldSize();
+    onWidthChanged: updateFieldSize()
+    onHeightChanged: updateFieldSize()
 
     ScrJokerPicker { id: jokerPicker; visible: false }
 
@@ -407,25 +409,34 @@ Item {
                         }
                     }
 
-                    // Second line: Right-aligned score
-                    Text {
-                        anchors.right: parent.right
-                        color: config.myPalette.windowText
-                        font.bold: index === GamePlay.currentPlayer
-                        text: currentScore
-                    }
+                    // Second line: Right-aligned score (wraps across multiple lines if long)
+                        Text {
+                            width: parent.width
+                            horizontalAlignment: Text.AlignRight
+                            wrapMode: Text.WrapAnywhere
+                            color: config.myPalette.windowText
+                            font.bold: index === GamePlay.currentPlayer
+                            text: currentScore
+                        }
                 }
             }
         }
     }
 
     Connections {
-        target: GamePlay
-        function onStatInfoChanged() {
-            playerScoreColumn.refreshTrigger++
+        target: playerScoreColumn
+        function onHeightChanged() {
+            updateFieldSize()
         }
-        function onStatTotalChanged() {
-            playerScoreColumn.refreshTrigger++
+    }
+
+    Connections {
+        target: GamePlay
+        function onBoardSizeChanged() {
+            updateFieldSize()
+        }
+        function onNumberOfPlayersChanged() {
+            updateFieldSize()
         }
     }
 }
