@@ -354,10 +354,11 @@ Item {
     ScrPlayerScores {
         id: playerScoreColumn
         anchors.left: parent.left
-        anchors.leftMargin: fieldSize
+        anchors.right: parent.right
+        anchors.leftMargin: 0
+        anchors.rightMargin: 0
         anchors.top: rackList.bottom
         anchors.topMargin: fieldSize * 0.25
-        width: gdBoard.width
         visible: showScores && GamePlay.numberOfPlayers > 0
     }
 

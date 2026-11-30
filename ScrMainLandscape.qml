@@ -225,8 +225,8 @@ ColumnLayout {
     ScrPlayerScores {
         id: landscapeScores
         Layout.fillWidth: true
-        Layout.leftMargin: 6
-        Layout.rightMargin: 6
+        Layout.leftMargin: 0
+        Layout.rightMargin: 0
         Layout.bottomMargin: 4
     }
 
