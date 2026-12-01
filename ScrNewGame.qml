@@ -21,7 +21,7 @@ Dialog {
     width: configInfo.width + 2 * padding
 
     property int rbIndex: 1
-    property int seed: -1
+    property string seed: "-1"
 
     function setPlayers(configData) {
         playerNames.clear()
@@ -38,7 +38,7 @@ Dialog {
         playerNames.append({"playerName": configData["player4"] || qsTr("4th Player"),
                                "isChecked": rbIndex === 4,
                                "isComputer": false})
-        seed = configData["seed"] || -1
+        seed = (configData["seed"] !== undefined && configData["seed"] !== "") ? String(configData["seed"]) : "-1"
         cbRandomized.checked = true
     }
 
