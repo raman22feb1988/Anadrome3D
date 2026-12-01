@@ -941,11 +941,20 @@ void GamePlay::jokerLetter(const uint boardIndex, const QString aWhat)
 {
     int z = m_pBoard->pointToWhere( m_pBoard->pos3D(boardIndex) );
     m_pBoard->setJokerLetter(z, aWhat);
-    if (!m_bIsHistory)
+    if (!m_bIsHistory) {
         m_pMoves.last()->setJokerLetter(z, aWhat);
-    m_pMoves.last()->checkMove(); //re-check to update placeword
+        m_bIsAccepted = m_pMoves.last()->checkMove(); // re-check to update placed word & score
+        if (m_bIsAccepted && (m_pRackModel->rackSize() == m_pMoves.last()->letterCount()))
+            m_pMoves.last()->setBonus(m_nScrabbleBonus, true);
+    }
     Letter aLetter = m_pBoard->getLetter(z);
     m_pBoardModel->updateSquare(aLetter.Point);
+    if (m_pBoard->is3D())
+        cubeModel()->updateSquare(aLetter.Point);
+
+    emit placedValueChanged(QString::fromStdString((m_pMoves.last()->Value()).get_str()));
+    emit isAcceptedChanged();
+    emit lastErrorChanged();
 }
 
 int GamePlay::removeLetter(const uint boardIndex)
