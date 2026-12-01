@@ -64,6 +64,7 @@ class GamePlay : public QObject
     Q_PROPERTY(QString statInfo READ getStatInfo NOTIFY statInfoChanged)
     Q_PROPERTY(QVariantList statTotal READ getStatTotal NOTIFY statTotalChanged)
     Q_PROPERTY(QStringList m_lPlayerNames READ getPlayerNames NOTIFY playerNamesChanged)
+    Q_PROPERTY(QString seed READ getSeed NOTIFY seedChanged)
     //compute move
     Q_PROPERTY(int computeProgress READ getComputeProgress WRITE setComputeProgress NOTIFY computeProgressChanged)
     Q_PROPERTY(int computeResults READ getcomputeResults WRITE setComputeResults NOTIFY computeResultsChanged)
@@ -98,6 +99,7 @@ signals:
     void statTotalChanged();
     void connectedChanged();
     void playerNamesChanged();
+    void seedChanged();
 
     void showPoll(bool); //true = poll is running, false = no poll/hide the pieseries
     void isLocalPlayerChanged();
@@ -278,6 +280,7 @@ private:
     }
     QString getStatInfoType(const int aType);
     QString getAllStat();
+    QString getSeed() const { return (m_nSeed != -1) ? QString::number(m_nSeed) : ""; }
     bool IsTimePerMoveOver() { return (m_eTimeControlType != tcNoLimit) && (m_nMoveTime >= m_nTimeLeft); }
 
     QStringList getPlayerNames() const
@@ -314,6 +317,7 @@ private:
     int m_nCurrentPlayer = 0;
     uint m_nPasses;
     uint m_nPlayerCount = 1; // movecount % playercount=0 crashes
+    qint64 m_nSeed = -1;
 
     bool m_bIsRunning = false;
     bool m_bIsComputing = false;

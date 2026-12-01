@@ -203,13 +203,13 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     m_lPlayerNames = gameConfig["PlayerNames"].toStringList();
 
     bool ok = false;
-    qint64 nSeed = gameConfig["Seed"].toString().toLongLong(&ok);
-    if (!ok)
-        nSeed = -1;
+    qint64 m_nSeed = gameConfig["Seed"].toString().toLongLong(&ok);
+    if (!ok || m_nSeed == -1)
+        m_nSeed = static_cast<qint64>(time(0));
+    emit seedChanged();
 
     if (gameConfig["RandomSequence"].toBool()) {
-        if (nSeed == -1) nSeed = static_cast<qint64>(time(0));
-        std::mt19937_64 rng(static_cast<uint64_t>(nSeed));
+        std::mt19937_64 rng(static_cast<uint64_t>(m_nSeed));
         std::shuffle(m_lPlayerNames.begin(), m_lPlayerNames.end(), rng);
     }
     m_pMsgModel->playerNames(m_lPlayerNames); //to highlight player messages
@@ -240,8 +240,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
 
     const int nRandom = gameConfig["NumberOfRandoms"].toInt() | 0;
     if (nRandom > 0) {
-        if (nSeed == -1) nSeed = static_cast<qint64>(time(0));
-        QRandomGenerator64 rand(static_cast<quint64>(nSeed));
+        QRandomGenerator64 rand(static_cast<quint64>(m_nSeed));
         const int nBagCount = m_lBag.count();
         for (int i = 0; i < nRandom; i++) {
             Letter aLetter = m_lBag[rand.bounded(0, nBagCount)];
@@ -262,8 +261,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     }
 
 //    std::random_device rd;
-    if (nSeed == -1) nSeed = static_cast<qint64>(time(0));;
-    std::mt19937_64 rng(static_cast<uint64_t>(nSeed));
+    std::mt19937_64 rng(static_cast<uint64_t>(m_nSeed));
     std::shuffle(m_lBag.begin(), m_lBag.end(), rng);
 
     for (uint nPlayerIndex = 0; nPlayerIndex < m_nPlayerCount; nPlayerIndex++) {
