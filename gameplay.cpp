@@ -1251,8 +1251,8 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
 
     if (m_pBoard->is3D())
     {
-        settings.setValue("ActiveDimension",m_pBoard->getActiveDimension());
-        settings.setValue("ActivePosition",m_pBoard->getActivePosition());
+        settings.setValue("ActiveDimension", m_pBoard->getActiveDimension());
+        settings.setValue("ActivePosition", m_pBoard->getActivePosition());
     }
     settings.beginGroup("game");
     {

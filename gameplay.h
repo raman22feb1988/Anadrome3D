@@ -299,7 +299,7 @@ private:
     uint m_nLimitedExchange;                  // FEATURE: gameplay: limited exchange to n letters, eg. Italian rules
     bool m_bWhatif;                           // FEATURE: gameplay: whether whatif is allowed
     bool m_bAdd;                              // whether to add values of remaining tiles from other players to the winner's result
-    bool m_bSubtract;                        // whether to deduct the remaining pieces' values from the individual result
+    bool m_bSubtract;                         // whether to deduct the remaining pieces' values from the individual result
     uint m_nJokerPenalty;                     // penalty for joker left on game end
     uint m_nTimePenaltyValue;                 // penalty to continue game after time out
     QList<uint> m_nTimePenaltyCount;          // number of accepted time outs at game end
@@ -310,7 +310,7 @@ private:
     int m_nWordCheckBonus;                    // bonus for correct objection
     int m_nScrabbleBonus;                     // bonus when all pieces are placed, usually 35
     bool m_bIsCLABBERS;                       // FEATURE: gameplay: whether CLABBER variant is allowed
-    uint m_nPerformance;                      // absolute value: 0 = always the best word; >0 = randomly picked => doComputeMove()
+    uint m_nPerformance = 1;                  // absolute value: 0 = always the best word; > 0 = randomly picked => doComputeMove()
     QList<sharedMove> m_pMoves;
     int m_nCurrentMove;
     int m_nMoveHistory;
