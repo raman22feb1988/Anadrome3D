@@ -153,8 +153,8 @@ void gamecoursemodel::addMove(QString PlacedWord,
     aData.bonus = 0;
     aData.rack << rack;
 
-    const int i = m_pData.count();
-    beginInsertRows(QModelIndex(), i, i);
+    // const int i = m_pData.count();
+    beginInsertRows(QModelIndex(), 0, 0);
     m_pData.append(aData);
     endInsertRows();
 }
