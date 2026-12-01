@@ -130,6 +130,17 @@ Column {
                     flickableDirection: Flickable.HorizontalFlick
                     boundsBehavior: Flickable.StopAtBounds
 
+                    function ensureCursorVisible(rect) {
+                        if (contentWidth <= width)
+                            return
+                        var maxScroll = contentWidth - width
+                        if (rect.x + rect.width > contentX + width) {
+                            contentX = Math.min(maxScroll, rect.x + rect.width - width)
+                        } else if (rect.x < contentX) {
+                            contentX = Math.max(0, rect.x)
+                        }
+                    }
+
                     WheelHandler {
                         enabled: scoreFlickable.contentWidth > scoreFlickable.width
                         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
@@ -151,6 +162,7 @@ Column {
                                              : TextEdit.AlignLeft
                         color: config.myPalette.windowText
                         text: currentScore
+                        onCursorRectangleChanged: scoreFlickable.ensureCursorVisible(cursorRectangle)
                     }
                 }
 
