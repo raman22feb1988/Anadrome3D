@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 
 Column {
@@ -6,7 +7,6 @@ Column {
     spacing: 4
     visible: GamePlay.numberOfPlayers > 0
 
-    // Shared column widths calculated across all players for vertical alignment
     property real maxNameWidth: 0
     property real maxDigitsWidth: 0
 
@@ -24,6 +24,25 @@ Column {
         maxDigitsWidth = digitsW
     }
 
+    // Helper to copy all players' scores formatted cleanly
+    function copyAllScores() {
+        var lines = []
+        for (var i = 0; i < GamePlay.numberOfPlayers; i++) {
+            var sc = (GamePlay.statTotal && i < GamePlay.statTotal.length) ? GamePlay.statTotal[i] : "0"
+            var d = sc.replace("-", "").length
+            lines.push(GamePlay.getPlayerName(i) + "\t" + sc + "\t(" + d + (d === 1 ? " digit)" : " digits)"))
+        }
+        clipboardHelper.text = lines.join("\n")
+        clipboardHelper.selectAll()
+        clipboardHelper.copy()
+    }
+
+    // Hidden TextEdit used to push formatted strings to the system clipboard in pure QML
+    TextEdit {
+        id: clipboardHelper
+        visible: false
+    }
+
     Repeater {
         id: playerRepeater
         model: GamePlay.numberOfPlayers
@@ -31,6 +50,7 @@ Column {
         onItemRemoved: root.updateColumnWidths()
 
         Rectangle {
+            id: playerBox
             property string currentScore: (GamePlay.statTotal && index < GamePlay.statTotal.length)
                                           ? GamePlay.statTotal[index] : "0"
             property int digitCount: currentScore.replace("-", "").length
@@ -46,6 +66,39 @@ Column {
             border.width: 1
             radius: 4
 
+            // Right-click or press-and-hold context menu for quick copying
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.RightButton
+                onClicked: copyMenu.popup()
+            }
+
+            Menu {
+                id: copyMenu
+                MenuItem {
+                    text: qsTr("Copy score")
+                    onTriggered: {
+                        clipboardHelper.text = playerBox.currentScore
+                        clipboardHelper.selectAll()
+                        clipboardHelper.copy()
+                    }
+                }
+                MenuItem {
+                    text: qsTr("Copy player row")
+                    onTriggered: {
+                        clipboardHelper.text = GamePlay.getPlayerName(index) + "\t" +
+                                               playerBox.currentScore + "\t(" +
+                                               playerBox.digitCount + (playerBox.digitCount === 1 ? " digit)" : " digits)")
+                        clipboardHelper.selectAll()
+                        clipboardHelper.copy()
+                    }
+                }
+                MenuItem {
+                    text: qsTr("Copy all players")
+                    onTriggered: root.copyAllScores()
+                }
+            }
+
             RowLayout {
                 id: rowLayout
                 anchors.fill: parent
@@ -53,19 +106,19 @@ Column {
                 anchors.rightMargin: 1
                 spacing: 2
 
-                // Column 1: Player name (left-aligned, fixed to widest name)
-                Text {
+                // Column 1: Player name (selectable)
+                TextEdit {
                     id: nameText
                     Layout.preferredWidth: root.maxNameWidth
                     Layout.alignment: Qt.AlignVCenter
-                    horizontalAlignment: Text.AlignLeft
-                    elide: Text.ElideRight
+                    readOnly: true
+                    selectByMouse: true
                     color: config.myPalette.windowText
                     text: GamePlay.getPlayerName(index)
                     onImplicitWidthChanged: root.updateColumnWidths()
                 }
 
-                // Column 2: Horizontally scrollable score (right-aligned when short, left-aligned when overflowing)
+                // Column 2: Horizontally scrollable & selectable score
                 Flickable {
                     id: scoreFlickable
                     Layout.fillWidth: true
@@ -88,23 +141,27 @@ Column {
                         }
                     }
 
-                    Text {
+                    TextEdit {
                         id: scoreText
                         width: scoreFlickable.contentWidth
+                        readOnly: true
+                        selectByMouse: true
                         horizontalAlignment: (implicitWidth <= scoreFlickable.width)
-                                             ? Text.AlignRight
-                                             : Text.AlignLeft
+                                             ? TextEdit.AlignRight
+                                             : TextEdit.AlignLeft
                         color: config.myPalette.windowText
                         text: currentScore
                     }
                 }
 
-                // Column 3: Number of digits (right-aligned, fixed to widest digit label)
-                Text {
+                // Column 3: Number of digits (selectable)
+                TextEdit {
                     id: digitsText
                     Layout.preferredWidth: root.maxDigitsWidth
                     Layout.alignment: Qt.AlignVCenter
-                    horizontalAlignment: Text.AlignRight
+                    readOnly: true
+                    selectByMouse: true
+                    horizontalAlignment: TextEdit.AlignRight
                     color: config.myPalette.windowText
                     text: digitCount + (digitCount === 1 ? " digit" : " digits")
                     onImplicitWidthChanged: root.updateColumnWidths()
