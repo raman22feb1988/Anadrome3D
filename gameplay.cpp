@@ -1375,6 +1375,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     settings.beginGroup("game");
     {
         m_lPlayerNames = settings.value("PlayerNames").toStringList();
+        m_pMsgModel->playerNames(m_lPlayerNames); // to highlight player messages
         m_nPlayerCount = m_lPlayerNames.count();
         aRackSize = settings.value("RackSize").toUInt();
         bIs3D = settings.value("3D").toBool();
