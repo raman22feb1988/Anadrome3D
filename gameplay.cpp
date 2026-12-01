@@ -203,7 +203,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     m_lPlayerNames = gameConfig["PlayerNames"].toStringList();
 
     bool ok = false;
-    qint64 m_nSeed = gameConfig["Seed"].toString().toLongLong(&ok);
+    m_nSeed = gameConfig["Seed"].toString().toLongLong(&ok);
     if (!ok || m_nSeed == -1)
         m_nSeed = static_cast<qint64>(time(0));
     emit seedChanged();
@@ -1257,6 +1257,7 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
     settings.beginGroup("game");
     {
         settings.setValue("PlayerNames", m_lPlayerNames);
+        settings.setValue("Seed", m_nSeed);
         settings.setValue("RackSize", m_pRackModel->rackSize());
         settings.setValue("3D", m_pBoard->is3D());
         settings.setValue("CanJokerExchange", m_bCanJokerExchange);
