@@ -106,7 +106,7 @@ RowLayout {
 
         Text {
             leftPadding: 4
-            rightPadding: 4
+            // rightPadding: 4
             width: parent.width
             height: parent.height
             color: config.myPalette.windowText

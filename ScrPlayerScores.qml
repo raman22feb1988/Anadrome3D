@@ -112,6 +112,7 @@ Column {
                     horizontalAlignment: Text.AlignLeft
                     elide: Text.ElideRight
                     color: config.myPalette.windowText
+                    // font.bold: index === GamePlay.currentPlayer
                     text: GamePlay.getPlayerName(index)
                     onImplicitWidthChanged: root.updateColumnWidths()
 
@@ -231,6 +232,7 @@ Column {
                                              ? TextEdit.AlignRight
                                              : TextEdit.AlignLeft
                         color: config.myPalette.windowText
+                        // font.bold: index === GamePlay.currentPlayer
                         text: currentScore
                         onActiveFocusChanged: if (activeFocus) scoreFlickable.forceActiveFocus()
                         onCursorRectangleChanged: scoreFlickable.ensureCursorVisible(cursorRectangle)
@@ -244,6 +246,7 @@ Column {
                     Layout.alignment: Qt.AlignVCenter
                     horizontalAlignment: Text.AlignRight
                     color: config.myPalette.windowText
+                    // font.bold: index === GamePlay.currentPlayer
                     text: digitCount + (digitCount === 1 ? " digit" : " digits")
                     onImplicitWidthChanged: root.updateColumnWidths()
 
