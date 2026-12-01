@@ -49,9 +49,9 @@ Column {
             RowLayout {
                 id: rowLayout
                 anchors.fill: parent
-                anchors.leftMargin: 8
-                anchors.rightMargin: 8
-                spacing: 12
+                anchors.leftMargin: 1
+                anchors.rightMargin: 1
+                spacing: 2
 
                 // Column 1: Player name (left-aligned, fixed to widest name)
                 Text {
