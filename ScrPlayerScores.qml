@@ -1,20 +1,44 @@
 import QtQuick
+import QtQuick.Layouts
 
 Column {
     id: root
     spacing: 4
     visible: GamePlay.numberOfPlayers > 0
 
+    // Shared column widths calculated across all players for vertical alignment
+    property real maxNameWidth: 0
+    property real maxDigitsWidth: 0
+
+    function updateColumnWidths() {
+        var nameW = 0
+        var digitsW = 0
+        for (var i = 0; i < playerRepeater.count; i++) {
+            var item = playerRepeater.itemAt(i)
+            if (item) {
+                nameW = Math.max(nameW, item.nameImplicitWidth)
+                digitsW = Math.max(digitsW, item.digitsImplicitWidth)
+            }
+        }
+        maxNameWidth = nameW
+        maxDigitsWidth = digitsW
+    }
+
     Repeater {
+        id: playerRepeater
         model: GamePlay.numberOfPlayers
+        onItemAdded: root.updateColumnWidths()
+        onItemRemoved: root.updateColumnWidths()
 
         Rectangle {
             property string currentScore: (GamePlay.statTotal && index < GamePlay.statTotal.length)
                                           ? GamePlay.statTotal[index] : "0"
             property int digitCount: currentScore.replace("-", "").length
+            property alias nameImplicitWidth: nameText.implicitWidth
+            property alias digitsImplicitWidth: digitsText.implicitWidth
 
             width: root.width
-            height: contentCol.implicitHeight + 8
+            height: rowLayout.implicitHeight + 12
             color: (index === GamePlay.currentPlayer)
                    ? config.playercolors.get(index).itemColor
                    : "transparent"
@@ -22,45 +46,57 @@ Column {
             border.width: 1
             radius: 4
 
-            Column {
-                id: contentCol
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.margins: 8
-                spacing: 2
+            RowLayout {
+                id: rowLayout
+                anchors.fill: parent
+                anchors.leftMargin: 8
+                anchors.rightMargin: 8
+                spacing: 12
 
-                // First line: Player name (left) and number of digits (right)
-                Item {
-                    width: parent.width
-                    height: nameText.implicitHeight
-
-                    Text {
-                        id: nameText
-                        anchors.left: parent.left
-                        anchors.verticalCenter: parent.verticalCenter
-                        color: config.myPalette.windowText
-                        // font.bold: index === GamePlay.currentPlayer
-                        text: GamePlay.getPlayerName(index)
-                    }
-
-                    Text {
-                        anchors.right: parent.right
-                        anchors.verticalCenter: parent.verticalCenter
-                        color: config.myPalette.windowText
-                        // font.bold: index === GamePlay.currentPlayer
-                        text: digitCount + (digitCount === 1 ? " digit" : " digits")
-                    }
+                // Column 1: Player name (left-aligned, fixed to widest name)
+                Text {
+                    id: nameText
+                    Layout.preferredWidth: root.maxNameWidth
+                    Layout.alignment: Qt.AlignVCenter
+                    horizontalAlignment: Text.AlignLeft
+                    elide: Text.ElideRight
+                    color: config.myPalette.windowText
+                    text: GamePlay.getPlayerName(index)
+                    onImplicitWidthChanged: root.updateColumnWidths()
                 }
 
-                // Second line: Right-aligned multi-line wrapped score
+                // Column 2: Horizontally scrollable score (right-aligned when short, left-aligned when overflowing)
+                Flickable {
+                    id: scoreFlickable
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: scoreText.implicitHeight
+                    Layout.alignment: Qt.AlignVCenter
+                    clip: true
+                    contentWidth: Math.max(width, scoreText.implicitWidth)
+                    contentHeight: scoreText.implicitHeight
+                    flickableDirection: Flickable.HorizontalFlick
+                    boundsBehavior: Flickable.StopAtBounds
+
+                    Text {
+                        id: scoreText
+                        width: scoreFlickable.contentWidth
+                        horizontalAlignment: (implicitWidth <= scoreFlickable.width)
+                                             ? Text.AlignRight
+                                             : Text.AlignLeft
+                        color: config.myPalette.windowText
+                        text: currentScore
+                        }
+                }
+
+                // Column 3: Number of digits (right-aligned, fixed to widest digit label)
                 Text {
-                    width: parent.width
+                    id: digitsText
+                    Layout.preferredWidth: root.maxDigitsWidth
+                    Layout.alignment: Qt.AlignVCenter
                     horizontalAlignment: Text.AlignRight
-                    wrapMode: Text.WrapAnywhere
                     color: config.myPalette.windowText
-                    // font.bold: index === GamePlay.currentPlayer
-                    text: currentScore
+                    text: digitCount + (digitCount === 1 ? " digit" : " digits")
+                    onImplicitWidthChanged: root.updateColumnWidths()
                 }
             }
         }
