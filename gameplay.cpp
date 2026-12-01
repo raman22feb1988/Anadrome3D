@@ -1287,6 +1287,7 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
         settings.setValue("ScrabbleBonus", m_nScrabbleBonus);
         settings.setValue("CLABBERS", m_bIsCLABBERS);
         settings.setValue("IsRunning", m_bIsRunning);
+        settings.setValue("Performance", m_nPerformance);
     }
     settings.endGroup();
 
@@ -1400,7 +1401,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         m_eTimeControlType = static_cast<TimeControlType>(settings.value("TimeControlType").toInt());
         m_nTimeControlValue = settings.value("TimeControlValue").toUInt();
         m_nLimitedExchange = settings.value("LimitedExchange").toUInt();
-        QStringList aList = settings.value("TimePenaltyCount").toString().split(",");
+        QStringList aList = settings.value("CambioSecco").toString().split(",");
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
         if (aList.count() != m_nPlayerCount)
             qWarning() << "Cambio Secco count doesn't match player count!";
@@ -1408,7 +1409,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         m_bCanCambioSecco.clear();
         for (int i = 0; i < aList.count(); i++)
             m_bCanCambioSecco.append(aList[i].toInt());
-        m_bWhatif = settings.value("/Whatif").toBool();
+        m_bWhatif = settings.value("Whatif").toBool();
         m_bAdd = settings.value("Add").toBool();
         m_bSubtract = settings.value("Subtract", settings.value("Substract")).toBool();
         m_nTimePenaltyValue = settings.value("TimePenaltyValue").toUInt();
@@ -1428,6 +1429,12 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         m_nWordCheckBonus = settings.value("WordCheckBonus").toUInt();
         m_nScrabbleBonus = settings.value("ScrabbleBonus").toUInt();
         m_bIsCLABBERS = settings.value("CLABBERS").toBool();
+
+        QSettings cfgSettings(config::ini(), QSettings::IniFormat);
+        const uint defaultPerf = cfgSettings.value("config/Performance", 0).toUInt() + 1;
+        m_nPerformance = settings.value("Performance", defaultPerf).toUInt();
+        if (m_nPerformance == 0)
+            m_nPerformance = 1;
     }
     settings.endGroup();
 
