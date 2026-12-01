@@ -24,7 +24,6 @@ Column {
         maxDigitsWidth = digitsW
     }
 
-    // Helper to copy all players' scores formatted cleanly
     function copyAllScores() {
         var lines = []
         for (var i = 0; i < GamePlay.numberOfPlayers; i++) {
@@ -37,7 +36,6 @@ Column {
         clipboardHelper.copy()
     }
 
-    // Hidden TextEdit used to push formatted strings to the system clipboard in pure QML
     TextEdit {
         id: clipboardHelper
         visible: false
@@ -66,7 +64,7 @@ Column {
             border.width: 1
             radius: 4
 
-            // Right-click or press-and-hold context menu for quick copying
+            // Fallback right-click context menu on row background / score area
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.RightButton
@@ -106,19 +104,33 @@ Column {
                 anchors.rightMargin: 1
                 spacing: 2
 
-                // Column 1: Player name (selectable)
-                TextEdit {
+                // Column 1: Player name (non-selectable; left-click scrolls left, right-click opens copy menu)
+                Text {
                     id: nameText
                     Layout.preferredWidth: root.maxNameWidth
                     Layout.alignment: Qt.AlignVCenter
-                    readOnly: true
-                    selectByMouse: true
+                    horizontalAlignment: Text.AlignLeft
+                    elide: Text.ElideRight
                     color: config.myPalette.windowText
                     text: GamePlay.getPlayerName(index)
                     onImplicitWidthChanged: root.updateColumnWidths()
+
+                    MouseArea {
+                        anchors.fill: parent
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        cursorShape: (scoreFlickable.contentWidth > scoreFlickable.width)
+                                     ? Qt.PointingHandCursor : Qt.ArrowCursor
+                        onClicked: (mouse) => {
+                            if (mouse.button === Qt.LeftButton) {
+                                scoreFlickable.contentX = 0
+                            } else if (mouse.button === Qt.RightButton) {
+                                copyMenu.popup()
+                            }
+                        }
+                    }
                 }
 
-                // Column 2: Horizontally scrollable & selectable score
+                // Column 2: Horizontally scrollable & selectable score with 20px edge scroll buffer
                 Flickable {
                     id: scoreFlickable
                     Layout.fillWidth: true
@@ -134,10 +146,11 @@ Column {
                         if (contentWidth <= width)
                             return
                         var maxScroll = contentWidth - width
-                        if (rect.x + rect.width > contentX + width) {
-                            contentX = Math.min(maxScroll, rect.x + rect.width - width)
-                        } else if (rect.x < contentX) {
-                            contentX = Math.max(0, rect.x)
+                        var buffer = Math.min(20, width * 0.25)
+                        if (rect.x + rect.width > contentX + width - buffer) {
+                            contentX = Math.min(maxScroll, rect.x + rect.width - width + buffer)
+                        } else if (rect.x < contentX + buffer) {
+                            contentX = Math.max(0, rect.x - buffer)
                         }
                     }
 
@@ -166,17 +179,30 @@ Column {
                     }
                 }
 
-                // Column 3: Number of digits (selectable)
-                TextEdit {
+                // Column 3: Number of digits (non-selectable; left-click scrolls right, right-click opens copy menu)
+                Text {
                     id: digitsText
                     Layout.preferredWidth: root.maxDigitsWidth
                     Layout.alignment: Qt.AlignVCenter
-                    readOnly: true
-                    selectByMouse: true
-                    horizontalAlignment: TextEdit.AlignRight
+                    horizontalAlignment: Text.AlignRight
                     color: config.myPalette.windowText
                     text: digitCount + (digitCount === 1 ? " digit" : " digits")
                     onImplicitWidthChanged: root.updateColumnWidths()
+
+                    MouseArea {
+                        anchors.fill: parent
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        cursorShape: (scoreFlickable.contentWidth > scoreFlickable.width)
+                                     ? Qt.PointingHandCursor : Qt.ArrowCursor
+                        onClicked: (mouse) => {
+                            if (mouse.button === Qt.LeftButton) {
+                                var maxScroll = Math.max(0, scoreFlickable.contentWidth - scoreFlickable.width)
+                                scoreFlickable.contentX = maxScroll
+                            } else if (mouse.button === Qt.RightButton) {
+                                copyMenu.popup()
+                            }
+                        }
+                    }
                 }
             }
         }
