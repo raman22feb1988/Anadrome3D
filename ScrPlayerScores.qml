@@ -41,6 +41,8 @@ Column {
 
     function copyAllScores() {
         var lines = []
+        var turnDigits = root.currentTurnScore.replace("-", "").length
+        lines.push(qsTr("This turn") + "\t" + root.currentTurnScore + "\t(" + turnDigits + (turnDigits === 1 ? " digit)" : " digits)"))
         for (var i = 0; i < GamePlay.numberOfPlayers; i++) {
             var sc = (GamePlay.statTotal && i < GamePlay.statTotal.length) ? GamePlay.statTotal[i] : "0"
             var d = sc.replace("-", "").length
@@ -77,14 +79,28 @@ Column {
         Menu {
             id: turnCopyMenu
             MenuItem {
-                text: qsTr("Copy turn score")
+                text: qsTr("Copy score")
                 onTriggered: {
                     clipboardHelper.text = root.currentTurnScore
                     clipboardHelper.selectAll()
                     clipboardHelper.copy()
+                    }
+                }
+                MenuItem {
+                    text: qsTr("Copy turn row")
+                    onTriggered: {
+                        clipboardHelper.text = qsTr("This turn") + "\t" +
+                                               root.currentTurnScore + "\t(" +
+                                               currentTurnBox.digitCount + (currentTurnBox.digitCount === 1 ? " digit)" : " digits)")
+                        clipboardHelper.selectAll()
+                        clipboardHelper.copy()
+                    }
+                }
+                MenuItem {
+                    text: qsTr("Copy all scores")
+                    onTriggered: root.copyAllScores()
                 }
             }
-        }
 
         RowLayout {
             id: turnRowLayout
@@ -286,7 +302,7 @@ Column {
                     }
                 }
                 MenuItem {
-                    text: qsTr("Copy all players")
+                    text: qsTr("Copy all scores")
                     onTriggered: root.copyAllScores()
                 }
             }
