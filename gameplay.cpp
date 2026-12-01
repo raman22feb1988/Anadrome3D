@@ -1379,6 +1379,8 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         m_lPlayerNames = settings.value("PlayerNames").toStringList();
         m_pMsgModel->playerNames(m_lPlayerNames); // to highlight player messages
         m_nPlayerCount = m_lPlayerNames.count();
+        m_nSeed = settings.value("Seed", -1).toLongLong();
+        emit seedChanged();
         aRackSize = settings.value("RackSize").toUInt();
         bIs3D = settings.value("3D").toBool();
         m_bCanJokerExchange = settings.value("CanJokerExchange").toBool();
