@@ -77,6 +77,17 @@ Column {
                     flickableDirection: Flickable.HorizontalFlick
                     boundsBehavior: Flickable.StopAtBounds
 
+                    WheelHandler {
+                        enabled: scoreFlickable.contentWidth > scoreFlickable.width
+                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                        onWheel: (event) => {
+                            var delta = (event.angleDelta.x !== 0) ? event.angleDelta.x : event.angleDelta.y
+                            var maxScroll = Math.max(0, scoreFlickable.contentWidth - scoreFlickable.width)
+                            scoreFlickable.contentX = Math.max(0, Math.min(maxScroll, scoreFlickable.contentX - delta))
+                            event.accepted = true
+                        }
+                    }
+
                     Text {
                         id: scoreText
                         width: scoreFlickable.contentWidth
@@ -85,7 +96,7 @@ Column {
                                              : Text.AlignLeft
                         color: config.myPalette.windowText
                         text: currentScore
-                        }
+                    }
                 }
 
                 // Column 3: Number of digits (right-aligned, fixed to widest digit label)
