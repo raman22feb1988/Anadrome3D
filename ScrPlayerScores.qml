@@ -40,7 +40,7 @@ Column {
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
                         color: config.myPalette.windowText
-                        font.bold: index === GamePlay.currentPlayer
+                        // font.bold: index === GamePlay.currentPlayer
                         text: GamePlay.getPlayerName(index)
                     }
 
@@ -48,7 +48,7 @@ Column {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         color: config.myPalette.windowText
-                        font.bold: index === GamePlay.currentPlayer
+                        // font.bold: index === GamePlay.currentPlayer
                         text: digitCount + (digitCount === 1 ? " digit" : " digits")
                     }
                 }
@@ -59,7 +59,7 @@ Column {
                     horizontalAlignment: Text.AlignRight
                     wrapMode: Text.WrapAnywhere
                     color: config.myPalette.windowText
-                    font.bold: index === GamePlay.currentPlayer
+                    // font.bold: index === GamePlay.currentPlayer
                     text: currentScore
                 }
             }
