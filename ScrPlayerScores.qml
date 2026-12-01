@@ -237,7 +237,7 @@ Column {
                     }
                 }
 
-                // Column 3: Number of digits (right-click slow scrolls right, left-click scrolls to extreme right)
+                // Column 3: Number of digits (left-click slow scrolls right, right-click opens copy menu)
                 Text {
                     id: digitsText
                     Layout.preferredWidth: root.maxDigitsWidth
@@ -246,13 +246,15 @@ Column {
                     color: config.myPalette.windowText
                     text: digitCount + (digitCount === 1 ? " digit" : " digits")
                     onImplicitWidthChanged: root.updateColumnWidths()
+
                     Timer {
                         id: rightScrollTimer
                         interval: 60
                         repeat: true
-                        running: digitsMouseArea.pressed && (digitsMouseArea.pressedButtons & Qt.RightButton)
+                        running: digitsMouseArea.pressed && (digitsMouseArea.pressedButtons & Qt.LeftButton)
                         onTriggered: scoreFlickable.scrollBy(40)
                     }
+
                     MouseArea {
                         id: digitsMouseArea
                         anchors.fill: parent
@@ -260,13 +262,13 @@ Column {
                         cursorShape: (scoreFlickable.contentWidth > scoreFlickable.width)
                                      ? Qt.PointingHandCursor : Qt.ArrowCursor
                         onClicked: (mouse) => {
-                                       scoreFlickable.forceActiveFocus()
-                                       if (mouse.button === Qt.RightButton) {
-                                           scoreFlickable.scrollBy(80)
-                                       } else if (mouse.button === Qt.LeftButton) {
-                                           scoreFlickable.scrollToEnd()
-                                       }
-                                   }
+                            if (mouse.button === Qt.LeftButton) {
+                                scoreFlickable.forceActiveFocus()
+                                scoreFlickable.scrollBy(80)
+                            } else if (mouse.button === Qt.RightButton) {
+                                copyMenu.popup()
+                            }
+                        }
                     }
                 }
             }
