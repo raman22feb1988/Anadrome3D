@@ -327,6 +327,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     doStartTimer();
     emit currentMoveChanged();
     emit currentPlayerChanged();
+    emit placedValueChanged("0");
     emit isLocalPlayerChanged();
     emit isRunningChanged();
     emit isInitializedChanged();
@@ -1576,6 +1577,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     emit numberOfPlayersChanged();
     emit playerNamesChanged();
     emit currentPlayerChanged();
+    emit placedValueChanged(QString::fromStdString((m_pMoves.last()->Value()).get_str()));
     emit isLocalPlayerChanged();
     emit isAcceptedChanged();
     emit lastErrorChanged();

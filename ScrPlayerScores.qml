@@ -37,11 +37,6 @@ Column {
                 root.lastTurnPlayer = GamePlay.currentPlayer
             }
         }
-        function onIsInitializedChanged() {
-            root.currentTurnScore = "0"
-            root.isLastTurn = false
-            root.lastTurnPlayer = -1
-        }
     }
 
     function copyText(text) {
