@@ -88,64 +88,6 @@ ColumnLayout {
                 Layout.fillWidth: true
                 color: "transparent"
             }
-            RoundButton {
-                id: actionButton
-                implicitWidth: 50
-                implicitHeight: 50
-                Layout.alignment: Qt.AlignRight
-                Layout.topMargin: 2
-                // Layout.bottomMargin: 2
-                Layout.rightMargin: 10
-                display: AbstractButton.IconOnly
-                icon.width: 32
-                icon.height: 32
-                icon.source: "qrc:///resources/hamburger.png"
-                onPressed: contextMenu.popup()
-                background: Rectangle {
-                    anchors.fill: parent
-                    radius: width / 2
-                    gradient: Gradient {
-                        GradientStop {
-                            position: 1.0
-                            color: "darkgreen"
-                        }
-                        GradientStop {
-                            position: 0.0
-                            color: "limegreen"
-                        }
-                    }
-                }
-                Menu {
-                    id: contextMenu
-                    LongMenuItem { action: acNewGame }
-                    LongMenuItem { action: acNextPlayer }
-                    LongMenuItem { action: acCambioSecco }
-                    LongMenuItem { action: acChallenge }
-                    LongMenuItem { action: acComputeMove }
-                    MenuSeparator { }
-                    LongMenuItem { action: acLoadGame }
-                    LongMenuItem { action: acSaveGame }
-                    MenuSeparator { }
-                    LongMenuItem { action: acDictionary }
-                    LongMenuItem { action: acNetwork; icon.source: "" }
-
-                    MenuSeparator { }
-                    LongMenuItem { action: acConfiguration }
-                    Menu {
-                        title: qsTr("View Mode")
-                        RadioButton {
-                            action: acAutomaticView
-                            visible: Qt.platform.os === "android"
-                            implicitHeight: Qt.platform.os === "android" ? miLandscapeView.implicitHeight : 0
-                        }
-                        RadioButton { id: miLandscapeView; action: acLandscapeView }
-                        RadioButton { action: acPortraitView }
-                    }
-                    LongMenuItem { action: acAbout }
-                    MenuSeparator { }
-                    LongMenuItem { action: acExit }
-                }
-            }
         }
     }
 
@@ -163,46 +105,108 @@ ColumnLayout {
         ScrGameCourse { id: statistics }
         ScrPlayers { id: players; visible: GamePlay.isConnected }
     }
-    TabBar {
-        id: footerBar
+    RowLayout {
         Layout.fillWidth: true
-        currentIndex: swipeView.currentIndex
-        onCurrentIndexChanged:
-            if (currentIndex === 2) messages.newMessage = false
-        TabButton {
-            text: qsTr("Board")
-            width: contentItem.implicitWidth + leftPadding + rightPadding
-        }
-        TabButton {
-            text: qsTr("Cube")
-            visible: GamePlay.is3D
-            width: visible ? contentItem.implicitWidth + leftPadding + rightPadding
-                           : 0 //non-visible keeps empty space
-            onVisibleChanged: visible ? "" : footerBar.setCurrentIndex(0)
-        }
-        TabButton {
-            text: qsTr("Messages")
-            width: contentItem.implicitWidth + leftPadding + 2*rightPadding
-            indicator: Rectangle { // red dot on new messages
-                property int size: 5
-                width: size; height: size; radius: size
-                anchors.right: parent.right
-                anchors.top: parent.top
-                anchors.rightMargin: 2
-                anchors.topMargin: 2
-                color: "#FF0000"
-                visible: messages.newMessage && footerBar.currentIndex !== 2
+        spacing: 4
+
+        TabBar {
+            id: footerBar
+            Layout.fillWidth: true
+            currentIndex: swipeView.currentIndex
+            onCurrentIndexChanged:
+                if (currentIndex === 2) messages.newMessage = false
+            TabButton {
+                text: qsTr("Board")
+                width: contentItem.implicitWidth + leftPadding + rightPadding
+            }
+            TabButton {
+                text: qsTr("Cube")
+                visible: GamePlay.is3D
+                width: visible ? contentItem.implicitWidth + leftPadding + rightPadding
+                               : 0 //non-visible keeps empty space
+                onVisibleChanged: visible ? "" : footerBar.setCurrentIndex(0)
+            }
+            TabButton {
+                text: qsTr("Messages")
+                width: contentItem.implicitWidth + leftPadding + 2*rightPadding
+                indicator: Rectangle { // red dot on new messages
+                    property int size: 5
+                    width: size; height: size; radius: size
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    anchors.rightMargin: 2
+                    anchors.topMargin: 2
+                    color: "#FF0000"
+                    visible: messages.newMessage && footerBar.currentIndex !== 2
+                }
+            }
+            TabButton {
+                text: qsTr("Game course")
+                width: contentItem.implicitWidth + leftPadding + rightPadding
+            }
+            TabButton {
+                text: qsTr("Players")
+                width: contentItem.implicitWidth + leftPadding + rightPadding
+                visible: GamePlay.isConnected
+                onVisibleChanged: visible ? footerBar.setCurrentIndex(4) : footerBar.setCurrentIndex(0)
             }
         }
-        TabButton {
-            text: qsTr("Game course")
-            width: contentItem.implicitWidth + leftPadding + rightPadding
-        }
-        TabButton {
-            text: qsTr("Players")
-            width: contentItem.implicitWidth + leftPadding + rightPadding
-            visible: GamePlay.isConnected
-            onVisibleChanged: visible ? footerBar.setCurrentIndex(4) : footerBar.setCurrentIndex(0)
+
+        RoundButton {
+            id: actionButton
+            implicitWidth: 44
+            implicitHeight: 44
+            Layout.alignment: Qt.AlignVCenter
+            Layout.rightMargin: 6
+            display: AbstractButton.IconOnly
+            icon.width: 28
+            icon.height: 28
+            icon.source: "qrc:///resources/hamburger.png"
+            onPressed: contextMenu.popup()
+            background: Rectangle {
+                anchors.fill: parent
+                radius: width / 2
+                gradient: Gradient {
+                    GradientStop {
+                        position: 1.0
+                        color: "darkgreen"
+                    }
+                    GradientStop {
+                        position: 0.0
+                        color: "limegreen"
+                    }
+                }
+            }
+            Menu {
+                id: contextMenu
+                LongMenuItem { action: acNewGame }
+                LongMenuItem { action: acNextPlayer }
+                LongMenuItem { action: acCambioSecco }
+                LongMenuItem { action: acChallenge }
+                LongMenuItem { action: acComputeMove }
+                MenuSeparator { }
+                LongMenuItem { action: acLoadGame }
+                LongMenuItem { action: acSaveGame }
+                MenuSeparator { }
+                LongMenuItem { action: acDictionary }
+                LongMenuItem { action: acNetwork; icon.source: "" }
+
+                MenuSeparator { }
+                LongMenuItem { action: acConfiguration }
+                Menu {
+                    title: qsTr("View Mode")
+                    RadioButton {
+                        action: acAutomaticView
+                        visible: Qt.platform.os === "android"
+                        implicitHeight: Qt.platform.os === "android" ? miLandscapeView.implicitHeight : 0
+                    }
+                    RadioButton { id: miLandscapeView; action: acLandscapeView }
+                    RadioButton { action: acPortraitView }
+                }
+                LongMenuItem { action: acAbout }
+                MenuSeparator { }
+                LongMenuItem { action: acExit }
+            }
         }
     }
     ScrStatusbar { id: footerBarPt }
