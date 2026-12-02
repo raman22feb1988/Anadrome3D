@@ -27,6 +27,12 @@ Column {
                 root.lastTurnPlayer = (GamePlay.currentPlayer + GamePlay.numberOfPlayers - 1) % GamePlay.numberOfPlayers
             }
         }
+        function onIsRunningChanged() {
+            if (!GamePlay.isRunning && root.currentTurnScore !== "0" && GamePlay.numberOfPlayers > 0) {
+                root.isLastTurn = true
+                root.lastTurnPlayer = GamePlay.currentPlayer
+            }
+        }
         function onIsInitializedChanged() {
             root.currentTurnScore = "0"
             root.isLastTurn = false
@@ -302,10 +308,10 @@ Column {
                ? Qt.tint(config.myPalette.alternateBase,
                          Qt.alpha(config.playercolors.get(root.lastTurnPlayer).itemColor, 0.25))
                : config.myPalette.alternateBase
-        border.width: root.isLastTurn ? 2 : 1
+        border.width: 1
         border.color: (root.isLastTurn && root.lastTurnPlayer >= 0)
                       ? config.playercolors.get(root.lastTurnPlayer).itemColor
-                      : config.myPalette.mid
+                      : config.playercolors.get(GamePlay.currentPlayer).itemColor
     }
 
     // Player score rows
