@@ -22,13 +22,17 @@ Column {
             root.lastTurnPlayer = -1
         }
         function onCurrentMoveChanged() {
-            if (root.currentTurnScore !== "0" && GamePlay.numberOfPlayers > 0) {
+            if (GamePlay.numberOfPlayers > 0) {
+                if (root.isLastTurn)
+                    root.currentTurnScore = "0"
                 root.isLastTurn = true
                 root.lastTurnPlayer = (GamePlay.currentPlayer + GamePlay.numberOfPlayers - 1) % GamePlay.numberOfPlayers
             }
         }
         function onIsRunningChanged() {
-            if (!GamePlay.isRunning && root.currentTurnScore !== "0" && GamePlay.numberOfPlayers > 0) {
+            if (!GamePlay.isRunning && GamePlay.numberOfPlayers > 0) {
+                if (root.isLastTurn)
+                    root.currentTurnScore = "0"
                 root.isLastTurn = true
                 root.lastTurnPlayer = GamePlay.currentPlayer
             }
