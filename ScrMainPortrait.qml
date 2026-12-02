@@ -84,7 +84,7 @@ ColumnLayout {
                     icon.source: "qrc:///resources/up.png"
                 }
             }
-            Rectangle { //dummy spacer
+            Rectangle { // dummy spacer
                 Layout.fillWidth: true
                 color: "transparent"
             }
@@ -98,7 +98,7 @@ ColumnLayout {
         Layout.fillWidth: true
 
         currentIndex: footerBar.currentIndex
-        interactive: false //touch-move should rotate the cube
+        interactive: false // touch-move should rotate the cube
         Item { ScrBoard { id: board } }
         ScrCube { id: cube; visible: GamePlay.is3D }
         ScrMessages { id: messages }
@@ -154,19 +154,22 @@ ColumnLayout {
             }
         }
 
+        ScrStatusbar { id: footerBarPt }
+
         RoundButton {
             id: actionButton
             z: 1
-            implicitWidth: 50
-            implicitHeight: 50
+            implicitWidth: 46
+            implicitHeight: 46
             Layout.alignment: Qt.AlignRight
-            Layout.topMargin: -50
-            Layout.rightMargin: 10
+            Layout.topMargin: -48
+            Layout.bottomMargin: 2
+            Layout.rightMargin: 8
             display: AbstractButton.IconOnly
-            icon.width: 32
-            icon.height: 32
+            icon.width: 28
+            icon.height: 28
             icon.source: "qrc:///resources/hamburger.png"
-            onPressed: contextMenu.popup()
+            onPressed: contextMenu.popup(width - contextMenu.width, -contextMenu.height)
             background: Rectangle {
                 anchors.fill: parent
                 radius: width / 2
@@ -195,7 +198,6 @@ ColumnLayout {
                 MenuSeparator { }
                 LongMenuItem { action: acDictionary }
                 LongMenuItem { action: acNetwork; icon.source: "" }
-
                 MenuSeparator { }
                 LongMenuItem { action: acConfiguration }
                 Menu {
@@ -214,6 +216,4 @@ ColumnLayout {
             }
         }
     }
-
-    ScrStatusbar { id: footerBarPt }
 }
