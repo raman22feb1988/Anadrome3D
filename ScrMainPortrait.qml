@@ -154,22 +154,19 @@ ColumnLayout {
             }
         }
 
-        ScrStatusbar { id: footerBarPt }
-
         RoundButton {
             id: actionButton
             z: 1
             implicitWidth: 50
             implicitHeight: 50
             Layout.alignment: Qt.AlignRight
-            Layout.topMargin: -52
-            Layout.bottomMargin: 2
-            Layout.rightMargin: 8
+            Layout.topMargin: -50
+            Layout.rightMargin: 10
             display: AbstractButton.IconOnly
             icon.width: 32
             icon.height: 32
             icon.source: "qrc:///resources/hamburger.png"
-            onPressed: contextMenu.popup(width - contextMenu.width, -contextMenu.height)
+            onPressed: contextMenu.popup()
             background: Rectangle {
                 anchors.fill: parent
                 radius: width / 2
@@ -198,6 +195,7 @@ ColumnLayout {
                 MenuSeparator { }
                 LongMenuItem { action: acDictionary }
                 LongMenuItem { action: acNetwork; icon.source: "" }
+
                 MenuSeparator { }
                 LongMenuItem { action: acConfiguration }
                 Menu {
@@ -216,4 +214,6 @@ ColumnLayout {
             }
         }
     }
+
+    ScrStatusbar { id: footerBarPt }
 }
