@@ -10,17 +10,27 @@ Column {
     property real maxNameWidth: 0
     property real maxDigitsWidth: 0
     property string currentTurnScore: "0"
+    property bool isLastTurn: false
+    property int lastTurnPlayer: -1
+    readonly property string turnLabel: root.isLastTurn ? qsTr("Last turn") : qsTr("This turn")
 
     Connections {
         target: GamePlay
         function onPlacedValueChanged(nValue) {
             root.currentTurnScore = (nValue !== "") ? nValue : "0"
-        }
-        function onCurrentPlayerChanged() {
-            root.currentTurnScore = "0"
+            root.isLastTurn = false
+            root.lastTurnPlayer = -1
         }
         function onCurrentMoveChanged() {
+            if (root.currentTurnScore !== "0" && GamePlay.numberOfPlayers > 0) {
+                root.isLastTurn = true
+                root.lastTurnPlayer = (GamePlay.currentPlayer + GamePlay.numberOfPlayers - 1) % GamePlay.numberOfPlayers
+            }
+        }
+        function onIsInitializedChanged() {
             root.currentTurnScore = "0"
+            root.isLastTurn = false
+            root.lastTurnPlayer = -1
         }
     }
 
@@ -50,7 +60,7 @@ Column {
 
     function copyAllScores() {
         var lines = []
-        lines.push(formatRowText(qsTr("This turn"), root.currentTurnScore, currentTurnBox.digitCount))
+        lines.push(formatRowText(root.turnLabel, root.currentTurnScore, currentTurnBox.digitCount))
         for (var i = 0; i < GamePlay.numberOfPlayers; i++) {
             var sc = (GamePlay.statTotal && i < GamePlay.statTotal.length) ? GamePlay.statTotal[i] : "0"
             var d = sc.replace("-", "").length
@@ -285,12 +295,18 @@ Column {
     // Current turn score row (displayed above all player scores)
     ScoreRow {
         id: currentTurnBox
-        labelText: qsTr("This turn")
+        labelText: root.turnLabel
         scoreValue: root.currentTurnScore
         copyRowMenuLabel: qsTr("Copy turn row")
-        color: config.myPalette.alternateBase
-        border.color: config.myPalette.mid
-        }
+        color: (root.isLastTurn && root.lastTurnPlayer >= 0)
+               ? Qt.tint(config.myPalette.alternateBase,
+                         Qt.alpha(config.playercolors.get(root.lastTurnPlayer).itemColor, 0.25))
+               : config.myPalette.alternateBase
+        border.width: root.isLastTurn ? 2 : 1
+        border.color: (root.isLastTurn && root.lastTurnPlayer >= 0)
+                      ? config.playercolors.get(root.lastTurnPlayer).itemColor
+                      : config.myPalette.mid
+    }
 
     // Player score rows
     Repeater {
