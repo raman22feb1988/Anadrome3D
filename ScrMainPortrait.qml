@@ -159,15 +159,15 @@ ColumnLayout {
         RoundButton {
             id: actionButton
             z: 1
-            implicitWidth: 46
-            implicitHeight: 46
+            implicitWidth: 50
+            implicitHeight: 50
             Layout.alignment: Qt.AlignRight
-            Layout.topMargin: -48
+            Layout.topMargin: -52
             Layout.bottomMargin: 2
             Layout.rightMargin: 8
             display: AbstractButton.IconOnly
-            icon.width: 28
-            icon.height: 28
+            icon.width: 32
+            icon.height: 32
             icon.source: "qrc:///resources/hamburger.png"
             onPressed: contextMenu.popup(width - contextMenu.width, -contextMenu.height)
             background: Rectangle {
