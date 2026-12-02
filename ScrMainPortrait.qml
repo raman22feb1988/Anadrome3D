@@ -88,6 +88,64 @@ ColumnLayout {
                 Layout.fillWidth: true
                 color: "transparent"
             }
+            RoundButton {
+                id: actionButton
+                implicitWidth: 50
+                implicitHeight: 50
+                Layout.alignment: Qt.AlignRight
+                Layout.topMargin: 2
+                // Layout.bottomMargin: 2
+                Layout.rightMargin: 10
+                display: AbstractButton.IconOnly
+                icon.width: 32
+                icon.height: 32
+                icon.source: "qrc:///resources/hamburger.png"
+                onPressed: contextMenu.popup()
+                background: Rectangle {
+                    anchors.fill: parent
+                    radius: width / 2
+                    gradient: Gradient {
+                        GradientStop {
+                            position: 1.0
+                            color: "darkgreen"
+                        }
+                        GradientStop {
+                            position: 0.0
+                            color: "limegreen"
+                        }
+                    }
+                }
+                Menu {
+                    id: contextMenu
+                    LongMenuItem { action: acNewGame }
+                    LongMenuItem { action: acNextPlayer }
+                    LongMenuItem { action: acCambioSecco }
+                    LongMenuItem { action: acChallenge }
+                    LongMenuItem { action: acComputeMove }
+                    MenuSeparator { }
+                    LongMenuItem { action: acLoadGame }
+                    LongMenuItem { action: acSaveGame }
+                    MenuSeparator { }
+                    LongMenuItem { action: acDictionary }
+                    LongMenuItem { action: acNetwork; icon.source: "" }
+
+                    MenuSeparator { }
+                    LongMenuItem { action: acConfiguration }
+                    Menu {
+                        title: qsTr("View Mode")
+                        RadioButton {
+                            action: acAutomaticView
+                            visible: Qt.platform.os === "android"
+                            implicitHeight: Qt.platform.os === "android" ? miLandscapeView.implicitHeight : 0
+                        }
+                        RadioButton { id: miLandscapeView; action: acLandscapeView }
+                        RadioButton { action: acPortraitView }
+                    }
+                    LongMenuItem { action: acAbout }
+                    MenuSeparator { }
+                    LongMenuItem { action: acExit }
+                }
+            }
         }
     }
 
@@ -104,63 +162,6 @@ ColumnLayout {
         ScrMessages { id: messages }
         ScrGameCourse { id: statistics }
         ScrPlayers { id: players; visible: GamePlay.isConnected }
-    }
-    RoundButton {
-        id: actionButton
-        implicitWidth: 50
-        implicitHeight: 50
-        Layout.alignment: Qt.AlignRight
-        Layout.topMargin: -50
-        Layout.rightMargin: 10
-        display: AbstractButton.IconOnly
-        icon.width: 32
-        icon.height: 32
-        icon.source: "qrc:///resources/hamburger.png"
-        onPressed: contextMenu.popup()
-        background: Rectangle {
-            anchors.fill: parent
-            radius: width / 2
-            gradient: Gradient {
-                GradientStop {
-                    position: 1.0
-                    color: "darkgreen"
-                }
-                GradientStop {
-                    position: 0.0
-                    color: "limegreen"
-                }
-            }
-        }
-        Menu {
-            id: contextMenu
-            LongMenuItem { action: acNewGame }
-            LongMenuItem { action: acNextPlayer }
-            LongMenuItem { action: acCambioSecco }
-            LongMenuItem { action: acChallenge }
-            LongMenuItem { action: acComputeMove }
-            MenuSeparator { }
-            LongMenuItem { action: acLoadGame }
-            LongMenuItem { action: acSaveGame }
-            MenuSeparator { }
-            LongMenuItem { action: acDictionary }
-            LongMenuItem { action: acNetwork; icon.source: "" }
-
-            MenuSeparator { }
-            LongMenuItem { action: acConfiguration }
-            Menu {
-                title: qsTr("View Mode")
-                RadioButton {
-                    action: acAutomaticView
-                    visible: Qt.platform.os === "android"
-                    implicitHeight: Qt.platform.os === "android" ? miLandscapeView.implicitHeight : 0
-                }
-                RadioButton { id: miLandscapeView; action: acLandscapeView }
-                RadioButton { action: acPortraitView }
-            }
-            LongMenuItem { action: acAbout }
-            MenuSeparator { }
-            LongMenuItem { action: acExit }
-        }
     }
     TabBar {
         id: footerBar
