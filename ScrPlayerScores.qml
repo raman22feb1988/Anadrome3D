@@ -23,16 +23,12 @@ Column {
         }
         function onCurrentMoveChanged() {
             if (GamePlay.numberOfPlayers > 0) {
-                if (root.isLastTurn)
-                    root.currentTurnScore = "0"
                 root.isLastTurn = true
                 root.lastTurnPlayer = (GamePlay.currentPlayer + GamePlay.numberOfPlayers - 1) % GamePlay.numberOfPlayers
             }
         }
         function onIsRunningChanged() {
             if (!GamePlay.isRunning && GamePlay.numberOfPlayers > 0) {
-                if (root.isLastTurn)
-                    root.currentTurnScore = "0"
                 root.isLastTurn = true
                 root.lastTurnPlayer = GamePlay.currentPlayer
             }

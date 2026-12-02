@@ -404,6 +404,8 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
     if (isPass) {
         m_nPasses++;
         if (!bIsLoading && nExchange == 0)
+            resetPieces();
+            emit placedValueChanged("0");
             m_pMsgModel->addMessage(tr("%1 passes the move.").arg(
                                         m_lPlayerNames[m_nCurrentPlayer]),
                                     m_lPlayerNames[m_nCurrentPlayer]);
