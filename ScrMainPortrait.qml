@@ -105,6 +105,7 @@ ColumnLayout {
         ScrGameCourse { id: statistics }
         ScrPlayers { id: players; visible: GamePlay.isConnected }
     }
+
     RowLayout {
         Layout.fillWidth: true
         spacing: 4
@@ -112,6 +113,7 @@ ColumnLayout {
         TabBar {
             id: footerBar
             Layout.fillWidth: true
+            rightPadding: actionButton.width + 14
             currentIndex: swipeView.currentIndex
             onCurrentIndexChanged:
                 if (currentIndex === 2) messages.newMessage = false
@@ -123,7 +125,7 @@ ColumnLayout {
                 text: qsTr("Cube")
                 visible: GamePlay.is3D
                 width: visible ? contentItem.implicitWidth + leftPadding + rightPadding
-                               : 0 //non-visible keeps empty space
+                               : 0 // non-visible keeps empty space
                 onVisibleChanged: visible ? "" : footerBar.setCurrentIndex(0)
             }
             TabButton {
@@ -154,10 +156,12 @@ ColumnLayout {
 
         RoundButton {
             id: actionButton
-            implicitWidth: 44
-            implicitHeight: 44
-            Layout.alignment: Qt.AlignVCenter
-            Layout.rightMargin: 6
+            z: 1
+            implicitWidth: 46
+            implicitHeight: 46
+            Layout.alignment: Qt.AlignRight
+            Layout.topMargin: -46
+            Layout.rightMargin: 8
             display: AbstractButton.IconOnly
             icon.width: 28
             icon.height: 28
@@ -177,6 +181,7 @@ ColumnLayout {
                     }
                 }
             }
+
             Menu {
                 id: contextMenu
                 LongMenuItem { action: acNewGame }
@@ -209,5 +214,6 @@ ColumnLayout {
             }
         }
     }
+
     ScrStatusbar { id: footerBarPt }
 }
