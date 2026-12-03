@@ -4,9 +4,13 @@ import QtQuick.Controls
 Item {
     anchors.fill: parent
     property int fieldSize
+    // property bool showScores: true
     property alias jokerPicker: jokerPicker //alias needed for newgame > updatemodel
 
     function updateFieldSize() {
+        /* var extraHeight = (showScores && GamePlay.numberOfPlayers > 0) ? (playerScoreColumn.height + 8) : 0
+        var availableHeight = Math.max(100, height - extraHeight)
+        var sizeByHeight = availableHeight / (GamePlay.boardSize + 2.5) */
         var sizeByHeight = height / (GamePlay.boardSize + 2.5)
         var sizeByWidth = width / (GamePlay.boardSize + 1.5)
         fieldSize = Math.max(12, Math.floor(Math.min(sizeByHeight, sizeByWidth)))
@@ -348,6 +352,24 @@ Item {
         model: GamePlay.rackModel
         delegate: rackDelegate
     }
+
+    /* ScrPlayerScores {
+        id: playerScoreColumn
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: 0
+        anchors.rightMargin: 0
+        anchors.top: rackList.bottom
+        anchors.topMargin: fieldSize * 0.25
+        visible: showScores && GamePlay.numberOfPlayers > 0
+    }
+
+    Connections {
+        target: playerScoreColumn
+        function onHeightChanged() {
+            updateFieldSize()
+        }
+    } */
 
     Connections {
         target: GamePlay
