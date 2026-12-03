@@ -160,7 +160,6 @@ ColumnLayout {
 
                 ScrBoard {
                     id: board
-                    showScores: false
                 }
             }
 

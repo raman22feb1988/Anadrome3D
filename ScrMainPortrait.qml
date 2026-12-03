@@ -104,7 +104,7 @@ ColumnLayout {
             currentIndex: footerBar.currentIndex
             interactive: false // touch-move should rotate the cube
 
-            Item { ScrBoard { id: board; showScores: false } }
+            Item { ScrBoard { id: board } }
             ScrCube { id: cube; visible: GamePlay.is3D }
             ScrMessages { id: messages }
             ScrGameCourse { id: statistics }
