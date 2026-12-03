@@ -183,13 +183,13 @@ void GamePlay::syncChallengeWord()
             m_pGameCourseModel->addBonus(m_nCurrentPlayer, m_nWordCheckBonus, 0);
             m_pMsgModel->addMessage(tr("%1 legitimately challenged the last move and receives a bonus of %2 points.")
                                         .arg(m_lPlayerNames[m_nCurrentPlayer],
-                                        m_nWordCheckBonus));
+                                             m_nWordCheckBonus));
         } else
         {
             m_pGameCourseModel->addBonus(m_nCurrentPlayer, -m_nWordCheckPenalty, 0);
             m_pMsgModel->addMessage(tr("%1 illegitimately challenged the last move and receives a penalty of %2 points.")
                                         .arg(m_lPlayerNames[m_nCurrentPlayer],
-                                        m_nWordCheckPenalty));
+                                             m_nWordCheckPenalty));
         }
     } else
         doNetworkSyncChallengeWord();
@@ -389,12 +389,13 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
     if ((!bIsLoading) &&
         (!m_pMoves.last()->PlacedWord.isEmpty()))
         //: <Player 1> places <Foo> <<and>> <Far, Faz> and receives 42 points. ("and" is only added if the connected words = %2 are not empty)
+        // Example in nextPlayer():
         m_pMsgModel->addMessage(tr("%1 places %2%3 and receives %4 points.")
                                     .arg(  m_lPlayerNames[m_nCurrentPlayer]
                                          , aPlacedWord
                                          , aConnectedWords.isEmpty() ? "" : tr(" and") + " " + aConnectedWords
-                                         , QString::fromStdString((m_pMoves.last()->Value()).get_str())) ,
-                                m_lPlayerNames.at(m_nCurrentPlayer));
+                                         , QString::fromStdString((m_pMoves.last()->Value()).get_str()))
+                                         , static_cast<int>(m_nCurrentPlayer)); // <-- pass int index instead of QString name
 
     // increase number of passes
     const int nExchange = m_pRackModel->exchangeNumber();
@@ -408,7 +409,7 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
             emit placedValueChanged("0");
             m_pMsgModel->addMessage(tr("%1 passes the move.").arg(
                                         m_lPlayerNames[m_nCurrentPlayer]),
-                                    m_lPlayerNames[m_nCurrentPlayer]);
+                                        static_cast<int>(m_nCurrentPlayer)); // <-- pass int index instead of QString name
     }
     else
         m_nPasses = 0;
@@ -419,8 +420,8 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
     if (nExchange > 0)
         m_pMsgModel->addMessage(tr("%1 exchanges %2 piece(s).", "%1 = player name, %2 = one, two, three..., 8, 9...", nExchange)
                                     .arg( m_lPlayerNames[m_nCurrentPlayer]
-                                         , nExchange < 8 ? numerals[nExchange-1] : QString::number(nExchange) ),
-                                m_lPlayerNames[m_nCurrentPlayer]);
+                                         , nExchange < 8 ? numerals[nExchange-1] : QString::number(nExchange) )
+                                         , static_cast<int>(m_nCurrentPlayer)); // <-- pass int index instead of QString name
 
     //lMoves is zero before first move
     if (m_pMoves.last()->Value() > 0)
@@ -502,7 +503,7 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
     {
         m_pMsgModel->addMessage(tr("It's %1's turn.").arg(
                                 m_lPlayerNames[m_nCurrentPlayer]),
-                                m_lPlayerNames[m_nCurrentPlayer]);
+                                static_cast<int>(m_nCurrentPlayer)); // <-- pass int index instead of QString name
     }
 
     emit isAcceptedChanged();
@@ -533,7 +534,7 @@ void GamePlay::doGameEnd()
         m_pGameCourseModel->addBonus(m_nCurrentPlayer, m_nGameEndBonus, 0);
         m_pMsgModel->addMessage(tr("%1 has ended the game and receives a bonus of %2 points.")
                                     .arg(m_lPlayerNames[m_nCurrentPlayer],
-                                    m_nGameEndBonus)
+                                         m_nGameEndBonus)
                                 );
     } else
         m_pMsgModel->addMessage(tr("%1 has ended the game.")
@@ -556,8 +557,8 @@ void GamePlay::doGameEnd()
             mpz_class aTotal = m_pGameCourseModel->getScore(nPlayer) + nSubtract;
             m_pMsgModel->addMessage(tr("%1: %2 minus %3 points")
                                         .arg(m_lPlayerNames[nPlayer],
-                                        QString::fromStdString(aTotal.get_str()),
-                                        QString::number(nSubtract))
+                                             QString::fromStdString(aTotal.get_str()),
+                                             QString::number(nSubtract))
                                     );
         }
     }
@@ -567,8 +568,8 @@ void GamePlay::doGameEnd()
         mpz_class aTotal = m_pGameCourseModel->getScore(m_nCurrentPlayer) - nAdd;
         m_pMsgModel->addMessage(tr("%1: %2 plus %3 points")
                                     .arg(m_lPlayerNames[m_nCurrentPlayer],
-                                    QString::fromStdString(aTotal.get_str()),
-                                    QString::number(nAdd))
+                                         QString::fromStdString(aTotal.get_str()),
+                                         QString::number(nAdd))
                                 );
     }
 
@@ -815,8 +816,8 @@ void GamePlay::timerEvent(QTimerEvent *event)
         m_pGameCourseModel->addBonus(m_nCurrentPlayer, -m_nTimePenaltyValue, 0); //add penalty
         m_pMsgModel->addMessage(tr("Player %1 run out of time and one minute was added at a penalty of %2 points (%3 remaining).")
                                 .arg(m_lPlayerNames.at(m_nCurrentPlayer),
-                                QString::number(m_nTimePenaltyValue),
-                                QString::number(m_nTimePenaltyCount[m_nCurrentPlayer])));
+                                     QString::number(m_nTimePenaltyValue),
+                                     QString::number(m_nTimePenaltyCount[m_nCurrentPlayer])));
         if (m_nStatInfoType == 1)
             emit statInfoChanged();
     }
@@ -841,7 +842,7 @@ void GamePlay::doCambioSecco()
 {
     m_pMsgModel->addMessage(tr("%1 uses the Cambio Secco to exchange all letters.").arg(
                                 m_lPlayerNames[m_nCurrentPlayer]),
-                            m_lPlayerNames[m_nCurrentPlayer]);
+                                static_cast<int>(m_nCurrentPlayer)); // <-- pass int index instead of QString name
 
     resetPieces(); //remove if pieces are on the board
     m_pComputeMove->clear(); //reset computed moves
@@ -1143,7 +1144,7 @@ void GamePlay::computeMove()
             ? tr("No word found")
             : tr("Out of %1 possible words found the best scores %2 points.")
                  .arg(QString::number(m_nComputeResults),
-                 QString::fromStdString((m_pComputeMove->result(0)->Value()).get_str())));
+                      QString::fromStdString((m_pComputeMove->result(0)->Value()).get_str())));
 }
 
 void GamePlay::doComputeMove()
@@ -1552,7 +1553,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     if (m_bIsRunning)
         m_pMsgModel->addMessage(tr("It's %1's turn.").arg(
                                 m_lPlayerNames.at(m_nCurrentPlayer)),
-                                m_lPlayerNames.at(m_nCurrentPlayer));
+                                static_cast<int>(m_nCurrentPlayer)); // <-- update from m_lPlayerNames.at(m_nCurrentPlayer)
 
     if (m_pBoard->is3D())
     {

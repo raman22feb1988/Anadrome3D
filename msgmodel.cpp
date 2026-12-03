@@ -19,7 +19,7 @@ QVariant msgmodel::data(const QModelIndex &index, int role) const
             return m_msglist[index.row()].What;
         break;
       case WhoRole:
-        return m_lPlayerNames.indexOf(m_msglist[index.row()].Who);
+        return m_msglist[index.row()].Who;
         break;
     }
 
@@ -46,10 +46,16 @@ void msgmodel::playerNames(const QStringList names)
 
 void msgmodel::addMessage(const QString aWhat, const QString aWho)
 {
+    int playerIdx = aWho.isEmpty() ? -1 : m_lPlayerNames.indexOf(aWho);
+    addMessage(aWhat, playerIdx);
+}
+
+void msgmodel::addMessage(const QString aWhat, int aWho)
+{
     Message aMessage;
     aMessage.What = aWhat;
     aMessage.Who = aWho;
-    aMessage.When = QTime().currentTime();
+    aMessage.When = QTime::currentTime();
     const int i = m_msglist.count();
     beginInsertRows(QModelIndex(), i, i);
     m_msglist.append(aMessage);

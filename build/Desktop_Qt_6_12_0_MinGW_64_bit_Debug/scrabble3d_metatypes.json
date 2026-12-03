@@ -2438,7 +2438,7 @@
                             }
                         ],
                         "index": 0,
-                        "lineNumber": 30,
+                        "lineNumber": 31,
                         "name": "addMessage",
                         "returnType": "void"
                     },
@@ -2452,7 +2452,24 @@
                         ],
                         "index": 1,
                         "isCloned": true,
-                        "lineNumber": 30,
+                        "lineNumber": 31,
+                        "name": "addMessage",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "aWhat",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "aWho",
+                                "type": "int"
+                            }
+                        ],
+                        "index": 2,
+                        "lineNumber": 32,
                         "name": "addMessage",
                         "returnType": "void"
                     }

@@ -6,8 +6,8 @@
 struct Message
 {
     QTime When;
-    QString What;
-    QString Who; //empty for system messages, otherwise player names
+    QString What; //empty for system messages, otherwise player names
+    int Who = -1; // -1 = system message, 0..N = player index
 };
 
 class msgmodel: public QAbstractTableModel
@@ -27,7 +27,9 @@ public:
     void clear();
 
 public slots:
-    void addMessage(const QString aWhat, const QString aWho = "");
+    // Keep existing QString overload for signals like onMessage(QString, QString)
+    void addMessage(const QString aWhat, const QString aWho = QString());
+    void addMessage(const QString aWhat, int aWho);
 
 protected:
     QHash<int, QByteArray> roleNames() const Q_DECL_OVERRIDE;
