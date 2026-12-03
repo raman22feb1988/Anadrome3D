@@ -1580,7 +1580,12 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     emit numberOfPlayersChanged();
     emit playerNamesChanged();
     emit currentPlayerChanged();
-    emit placedValueChanged(QString::fromStdString((m_pMoves.last()->Value()).get_str()));
+
+    mpz_class aPlacedVal = m_pMoves.last()->Value();
+    if (m_bIsRunning && (aPlacedVal == 0) && (m_pMoves.count() > 1))
+        aPlacedVal = m_pMoves[m_pMoves.count() - 2]->Value();
+
+    emit placedValueChanged(QString::fromStdString(aPlacedVal.get_str()));
     emit isLocalPlayerChanged();
     emit isAcceptedChanged();
     emit lastErrorChanged();
