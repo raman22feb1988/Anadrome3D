@@ -143,91 +143,121 @@ ColumnLayout {
     }
 
     SplitView {
-        id: mainView
+        id: verticalSplit
+        orientation: Qt.Vertical
         Layout.fillHeight: true
         Layout.fillWidth: true
-        Item {
-            id: leftPane
-            SplitView.preferredWidth: parent.width * 5/8
-            SplitView.minimumWidth: 100
-            ScrBoard {
-                id: board
-                showScores: false
-            }
-        }
+
         SplitView {
-            id: rightPane
-            orientation: Qt.Vertical
-            ScrCube {
-                id: cube
-                visible: GamePlay.is3D
-                SplitView.preferredHeight: parent.height * 1/3
+            id: mainView
+            SplitView.fillHeight: true
+            SplitView.minimumHeight: 150
+
+            Item {
+                id: leftPane
+                SplitView.preferredWidth: parent.width * 5 / 8
+                SplitView.minimumWidth: 100
+
+                ScrBoard {
+                    id: board
+                    showScores: false
+                }
             }
-            ColumnLayout {
-                StackLayout {
-                    id: infostack
-                    onWidthChanged:
-                        if (players.visible) players.treeview.forceLayout() //update delegate width
-                    Layout.fillHeight: true
-                    Layout.fillWidth: true
-                    currentIndex: tabs.currentIndex
-                    ScrMessages { id: messages }
-                    ScrGameCourse { id: statistics }
-                    ScrPlayers { id: players; visible: GamePlay.isConnected }
+
+            SplitView {
+                id: rightPane
+                orientation: Qt.Vertical
+
+                ScrCube {
+                    id: cube
+                    visible: GamePlay.is3D
+                    SplitView.preferredHeight: parent.height * 1 / 3
                 }
-                TextField {
-                    id: chatMsg
-                    Layout.fillWidth: true
-                    visible: GamePlay.isConnected
-                    text: ""
-                    placeholderText: qsTr("Enter a message to the group or use /help")
-                    Keys.onReturnPressed: {
-                        GamePlay.chat(text)
-                        chatMsg.text = ""
+
+                ColumnLayout {
+                    StackLayout {
+                        id: infostack
+                        onWidthChanged:
+                            if (players.visible) players.treeview.forceLayout()
+                        Layout.fillHeight: true
+                        Layout.fillWidth: true
+                        currentIndex: tabs.currentIndex
+
+                        ScrMessages { id: messages }
+                        ScrGameCourse { id: statistics }
+                        ScrPlayers { id: players; visible: GamePlay.isConnected }
                     }
-                }
-                TabBar {
-                    id: tabs
-                    background: Rectangle {
-                        color: "transparent"
-                    }
-                    onCurrentIndexChanged:
-                        if (currentIndex === 0) messages.newMessage = false
-                    TabButton {
-                        text: qsTr("Messages")
-                        width: contentItem.implicitWidth + leftPadding + 2*rightPadding
-                        indicator: Rectangle { //showing a red dot on new messages
-                            property int size: 5
-                            width: size; height: size; radius: size
-                            anchors.right: parent.right
-                            anchors.top: parent.top
-                            anchors.rightMargin: 2
-                            anchors.topMargin: 2
-                            color: "#FF0000"
-                            visible: messages.newMessage && tabs.currentIndex !== 0
+
+                    TextField {
+                        id: chatMsg
+                        Layout.fillWidth: true
+                        visible: GamePlay.isConnected
+                        text: ""
+                        placeholderText: qsTr("Enter a message to the group or use /help")
+                        Keys.onReturnPressed: {
+                            GamePlay.chat(text)
+                            chatMsg.text = ""
                         }
                     }
-                    TabButton {
-                        text: qsTr("Game course")
-                        width: contentItem.implicitWidth + leftPadding + rightPadding
-                    }
-                    TabButton {
-                        text: qsTr("Players")
-                        width: contentItem.implicitWidth + leftPadding + rightPadding
-                        visible: GamePlay.isConnected
-                        onVisibleChanged: visible ? tabs.setCurrentIndex(2) : tabs.setCurrentIndex(0)
+
+                    TabBar {
+                        id: tabs
+                        background: Rectangle { color: "transparent" }
+                        onCurrentIndexChanged:
+                            if (currentIndex === 0) messages.newMessage = false
+
+                        TabButton {
+                            text: qsTr("Messages")
+                            width: contentItem.implicitWidth + leftPadding + 2 * rightPadding
+                            indicator: Rectangle {
+                                property int size: 5
+                                width: size; height: size; radius: size
+                                anchors.right: parent.right
+                                anchors.top: parent.top
+                                anchors.rightMargin: 2
+                                anchors.topMargin: 2
+                                color: "#FF0000"
+                                visible: messages.newMessage && tabs.currentIndex !== 0
+                            }
+                        }
+                        TabButton {
+                            text: qsTr("Game course")
+                            width: contentItem.implicitWidth + leftPadding + rightPadding
+                        }
+                        TabButton {
+                            text: qsTr("Players")
+                            width: contentItem.implicitWidth + leftPadding + rightPadding
+                            visible: GamePlay.isConnected
+                            onVisibleChanged: visible ? tabs.setCurrentIndex(2) : tabs.setCurrentIndex(0)
+                        }
                     }
                 }
             }
         }
-    }
 
-    ScrPlayerScores {
-        id: landscapeScores
-        Layout.fillWidth: true
-        Layout.leftMargin: 0
-        Layout.rightMargin: 0
-        Layout.bottomMargin: 4
+        Flickable {
+            id: scoresFlickable
+            visible: landscapeScores.visible
+            clip: true
+            contentWidth: width
+            contentHeight: landscapeScores.implicitHeight + 4
+            flickableDirection: Flickable.VerticalFlick
+            boundsBehavior: Flickable.StopAtBounds
+
+            // Default height fits all score rows automatically when player count changes
+            SplitView.preferredHeight: visible ? (landscapeScores.implicitHeight + 4) : 0
+            SplitView.minimumHeight: visible ? 36 : 0
+
+            ScrollBar.vertical: ScrollBar {
+                policy: scoresFlickable.contentHeight > scoresFlickable.height
+                        ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
+            }
+
+            ScrPlayerScores {
+                id: landscapeScores
+                width: scoresFlickable.width
+            }
+        }
     }
 
     ScrStatusbar { id: footerBar }

@@ -91,19 +91,49 @@ ColumnLayout {
         }
     }
 
-    SwipeView {
-        id: swipeView
-
+    SplitView {
+        id: portraitSplit
+        orientation: Qt.Vertical
         Layout.fillHeight: true
         Layout.fillWidth: true
 
-        currentIndex: footerBar.currentIndex
-        interactive: false // touch-move should rotate the cube
-        Item { ScrBoard { id: board } }
-        ScrCube { id: cube; visible: GamePlay.is3D }
-        ScrMessages { id: messages }
-        ScrGameCourse { id: statistics }
-        ScrPlayers { id: players; visible: GamePlay.isConnected }
+        SwipeView {
+            id: swipeView
+            SplitView.fillHeight: true
+            SplitView.minimumHeight: 150
+            currentIndex: footerBar.currentIndex
+            interactive: false // touch-move should rotate the cube
+
+            Item { ScrBoard { id: board; showScores: false } }
+            ScrCube { id: cube; visible: GamePlay.is3D }
+            ScrMessages { id: messages }
+            ScrGameCourse { id: statistics }
+            ScrPlayers { id: players; visible: GamePlay.isConnected }
+        }
+
+        Flickable {
+            id: portraitScoresFlickable
+            visible: portraitScores.visible
+            clip: true
+            contentWidth: width
+            contentHeight: portraitScores.implicitHeight + 4
+            flickableDirection: Flickable.VerticalFlick
+            boundsBehavior: Flickable.StopAtBounds
+
+            // Default height fits all score rows automatically
+            SplitView.preferredHeight: visible ? (portraitScores.implicitHeight + 4) : 0
+            SplitView.minimumHeight: visible ? 36 : 0
+
+            ScrollBar.vertical: ScrollBar {
+                policy: portraitScoresFlickable.contentHeight > portraitScoresFlickable.height
+                        ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
+            }
+
+            ScrPlayerScores {
+                id: portraitScores
+                width: portraitScoresFlickable.width
+            }
+        }
     }
 
     RowLayout {
