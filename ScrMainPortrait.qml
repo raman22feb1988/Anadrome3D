@@ -120,9 +120,20 @@ ColumnLayout {
             flickableDirection: Flickable.VerticalFlick
             boundsBehavior: Flickable.StopAtBounds
 
-            // Default height fits all score rows automatically
-            SplitView.preferredHeight: visible ? (portraitScores.implicitHeight + 4) : 0
-            SplitView.minimumHeight: visible ? 36 : 0
+            SplitView.preferredHeight: portraitScores.implicitHeight + 4
+            SplitView.minimumHeight: 36
+
+            Connections {
+                target: portraitScores
+                function onImplicitHeightChanged() {
+                    if (portraitScores.visible)
+                        portraitScoresFlickable.height = portraitScores.implicitHeight + 4
+                }
+                function onVisibleChanged() {
+                    if (portraitScores.visible)
+                        portraitScoresFlickable.height = portraitScores.implicitHeight + 4
+                }
+            }
 
             ScrollBar.vertical: ScrollBar {
                 policy: portraitScoresFlickable.contentHeight > portraitScoresFlickable.height

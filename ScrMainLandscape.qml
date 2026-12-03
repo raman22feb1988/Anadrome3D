@@ -243,9 +243,21 @@ ColumnLayout {
             flickableDirection: Flickable.VerticalFlick
             boundsBehavior: Flickable.StopAtBounds
 
-            // Default height fits all score rows automatically when player count changes
-            SplitView.preferredHeight: visible ? (landscapeScores.implicitHeight + 4) : 0
-            SplitView.minimumHeight: visible ? 36 : 0
+            SplitView.preferredHeight: landscapeScores.implicitHeight + 4
+            SplitView.minimumHeight: 36
+
+            // Force SplitView to honor the new height when a game starts or player count changes
+            Connections {
+                target: landscapeScores
+                function onImplicitHeightChanged() {
+                    if (landscapeScores.visible)
+                        scoresFlickable.height = landscapeScores.implicitHeight + 4
+                }
+                function onVisibleChanged() {
+                    if (landscapeScores.visible)
+                        scoresFlickable.height = landscapeScores.implicitHeight + 4
+                }
+            }
 
             ScrollBar.vertical: ScrollBar {
                 policy: scoresFlickable.contentHeight > scoresFlickable.height
