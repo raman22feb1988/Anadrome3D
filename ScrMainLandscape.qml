@@ -236,7 +236,7 @@ ColumnLayout {
 
         Flickable {
             id: scoresFlickable
-            visible: landscapeScores.visible
+            visible: GamePlay.numberOfPlayers > 0
             clip: true
             contentWidth: width
             contentHeight: landscapeScores.implicitHeight + 4
@@ -247,7 +247,7 @@ ColumnLayout {
             SplitView.minimumHeight: 36
 
             function fitScoresHeight() {
-                if (landscapeScores.visible && landscapeScores.implicitHeight > 0) {
+                if (GamePlay.numberOfPlayers > 0 && landscapeScores.implicitHeight > 0) {
                     var targetHeight = landscapeScores.implicitHeight + 4
                     scoresFlickable.SplitView.preferredHeight = targetHeight
                     scoresFlickable.height = targetHeight
@@ -257,7 +257,11 @@ ColumnLayout {
             Connections {
                 target: landscapeScores
                 function onImplicitHeightChanged() { Qt.callLater(scoresFlickable.fitScoresHeight) }
-                function onVisibleChanged() { Qt.callLater(scoresFlickable.fitScoresHeight) }
+            }
+
+            Connections {
+                target: GamePlay
+                function onNumberOfPlayersChanged() { Qt.callLater(scoresFlickable.fitScoresHeight) }
             }
 
             ScrollBar.vertical: ScrollBar {
