@@ -246,17 +246,18 @@ ColumnLayout {
             SplitView.preferredHeight: landscapeScores.implicitHeight + 4
             SplitView.minimumHeight: 36
 
-            // Force SplitView to honor the new height when a game starts or player count changes
+            function fitScoresHeight() {
+                if (landscapeScores.visible && landscapeScores.implicitHeight > 0) {
+                    var targetHeight = landscapeScores.implicitHeight + 4
+                    scoresFlickable.SplitView.preferredHeight = targetHeight
+                    scoresFlickable.height = targetHeight
+                }
+            }
+
             Connections {
                 target: landscapeScores
-                function onImplicitHeightChanged() {
-                    if (landscapeScores.visible)
-                        scoresFlickable.height = landscapeScores.implicitHeight + 4
-                }
-                function onVisibleChanged() {
-                    if (landscapeScores.visible)
-                        scoresFlickable.height = landscapeScores.implicitHeight + 4
-                }
+                function onImplicitHeightChanged() { Qt.callLater(scoresFlickable.fitScoresHeight) }
+                function onVisibleChanged() { Qt.callLater(scoresFlickable.fitScoresHeight) }
             }
 
             ScrollBar.vertical: ScrollBar {

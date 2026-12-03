@@ -123,16 +123,18 @@ ColumnLayout {
             SplitView.preferredHeight: portraitScores.implicitHeight + 4
             SplitView.minimumHeight: 36
 
+            function fitScoresHeight() {
+                if (portraitScores.visible && portraitScores.implicitHeight > 0) {
+                    var targetHeight = portraitScores.implicitHeight + 4
+                    portraitScoresFlickable.SplitView.preferredHeight = targetHeight
+                    portraitScoresFlickable.height = targetHeight
+                }
+            }
+
             Connections {
                 target: portraitScores
-                function onImplicitHeightChanged() {
-                    if (portraitScores.visible)
-                        portraitScoresFlickable.height = portraitScores.implicitHeight + 4
-                }
-                function onVisibleChanged() {
-                    if (portraitScores.visible)
-                        portraitScoresFlickable.height = portraitScores.implicitHeight + 4
-                }
+                function onImplicitHeightChanged() { Qt.callLater(portraitScoresFlickable.fitScoresHeight) }
+                function onVisibleChanged() { Qt.callLater(portraitScoresFlickable.fitScoresHeight) }
             }
 
             ScrollBar.vertical: ScrollBar {
