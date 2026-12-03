@@ -2,6 +2,7 @@ import argparse
 import re
 from pathlib import Path
 
+
 class MT19937_32:
     """Exact C++ std::mt19937 (32-bit Mersenne Twister) implementation."""
     N = 624
@@ -371,6 +372,7 @@ def print_full_draw_sequence(
     for draw_num in range(idx, total_tiles):
         print(f"Draw #{draw_num + 1:3d}: {bag[draw_num]}")
 '''
+
 
 ENGLISH_TILES = [
     ("A", 1, 9), ("B", 3, 2), ("C", 3, 2), ("D", 2, 4), ("E", 1, 12),
