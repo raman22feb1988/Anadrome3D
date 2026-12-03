@@ -1581,11 +1581,17 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     emit playerNamesChanged();
     emit currentPlayerChanged();
 
-    mpz_class aPlacedVal = m_pMoves.last()->Value();
-    if (m_bIsRunning && (aPlacedVal == 0) && (m_pMoves.count() > 1))
-        aPlacedVal = m_pMoves[m_pMoves.count() - 2]->Value();
+    if (m_bIsRunning && (m_pMoves.last()->letterCount() == 0)) {
+        if (m_pMoves.count() > 1) {
+            emit placedValueChanged(QString::fromStdString((m_pMoves[m_pMoves.count() - 2]->Value()).get_str()));
+            emit currentMoveChanged(); // <-- add this to trigger QML state update
+        } else {
+            emit placedValueChanged("0");
+        }
+    } else {
+        emit placedValueChanged(QString::fromStdString((m_pMoves.last()->Value()).get_str()));
+    }
 
-    emit placedValueChanged(QString::fromStdString(aPlacedVal.get_str()));
     emit isLocalPlayerChanged();
     emit isAcceptedChanged();
     emit lastErrorChanged();
