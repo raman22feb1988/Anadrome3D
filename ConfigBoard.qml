@@ -29,6 +29,47 @@ GridLayout {
             cbDefaultBoard.currentIndex = 4
     }
 
+    function resizeBoard() {
+        var tmp = [] // new Array(sbSize.value * sbSize.value)
+        var lastSize
+        var i, j, k, z, v
+
+        if (rb3D.checked) {
+            // Current config.board might be 2D (N^2) or 3D (N^3)
+            var isCurrently3D = (Math.pow(Math.round(Math.cbrt(config.board.length)), 3) === config.board.length)
+            lastSize = isCurrently3D
+                       ? Math.round(Math.cbrt(config.board.length))
+                       : Math.round(Math.sqrt(config.board.length))
+
+            for (i = 0; i < sbSize.value; i++)
+                for (j = 0; j < sbSize.value; j++)
+                    for (k = 0; k < sbSize.value; k++) {
+                        // Copy existing 3D layers if already 3D, or copy the 2D board onto level 0 (or all levels)
+                        z = isCurrently3D
+                            ? (i * lastSize * lastSize + j * lastSize + k)
+                            : (i === 0 ? (j * lastSize + k) : -1)
+                        v = i * sbSize.value * sbSize.value + j * sbSize.value + k
+                        tmp[v] = (z >= 0 && z < config.board.length && !isNaN(config.board[z]))
+                                 ? config.board[z] : 1
+                    }
+        } else {
+            var isCurrently3D_2d = (Math.pow(Math.round(Math.cbrt(config.board.length)), 3) === config.board.length)
+            lastSize = isCurrently3D_2d
+                       ? Math.round(Math.cbrt(config.board.length))
+                       : Math.round(Math.sqrt(config.board.length))
+
+            for (i = 0; i < sbSize.value; i++)
+                for (j = 0; j < sbSize.value; j++) {
+                    z = i * lastSize + j
+                    v = i * sbSize.value + j
+                    tmp[v] = (z < config.board.length && !isNaN(config.board[z]))
+                             ? config.board[z] : 1
+                }
+        }
+        config.board = tmp.slice()
+        checkDefault()
+    }
+
     //needed on Android with dark mode
     ColorLabel {
         id: lbPreset
@@ -88,12 +129,22 @@ GridLayout {
             id: rb2D
             checked: true
             text: qsTr("2D")
-            onCheckedChanged: config.bIs3D = false
+            onCheckedChanged: {
+                if (checked) {
+                    config.bIs3D = false
+                    resizeBoard()
+                }
+            }
         }
         ColorRadioButton {
             id: rb3D
             text: qsTr("3D")
-            onCheckedChanged: config.bIs3D = true
+            onCheckedChanged: {
+                if (checked) {
+                    config.bIs3D = true
+                    resizeBoard()
+                }
+            }
         }
     }
     ColorLabel {
@@ -105,37 +156,7 @@ GridLayout {
     ColorSpinBox {
         id: sbSize
         value: 15
-        onValueChanged: {
-            var tmp = [] //new Array(sbSize.value*sbSize.value)
-            var lastSize
-            var i, j, k, z, v
-            if (rb3D.checked) {
-                lastSize = Math.round(Math.cbrt(config.board.length))
-                for (i = 0; i < sbSize.value; i++)
-                    for (j = 0; j < sbSize.value; j++)
-                        for (k = 0; k < sbSize.value; k++) {
-                            z = i * lastSize * lastSize + j * lastSize + k
-                            v = i * sbSize.value * sbSize.value + j * sbSize.value + k
-                            if (isNaN(config.board[z]))
-                                tmp[v] = 1
-                            else
-                                tmp[v] = config.board[z]
-                        }
-            } else {
-                lastSize = Math.sqrt(config.board.length)
-                for (i = 0; i < sbSize.value; i++)
-                    for (j = 0; j < sbSize.value; j++) {
-                        z = i * lastSize + j
-                        v = i * sbSize.value + j
-                        if (isNaN(config.board[z]))
-                            tmp[v] = 1
-                        else
-                            tmp[v] = config.board[z]
-                    }
-            }
-            config.board = tmp.slice()
-            checkDefault()
-        }
+        onValueChanged: resizeBoard()
     }
     ColorLabel {
         id: lbBonusFields
