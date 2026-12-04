@@ -312,6 +312,7 @@ void GamePlay::doNetworkChallengeResult(QVariantMap aMsg)
         }
     }
     emit statInfoChanged();
+    emit statTotalChanged();
 }
 
 void GamePlay::doNetworkNextPlayer(QVariantMap aMsg)
@@ -566,6 +567,7 @@ void GamePlay::doNetworkInfo(QVariantMap aMsg)
             doStartTimer();
         //update statusbar
         emit statInfoChanged();
+        emit statTotalChanged();
 
         emit onSend(network::nwRefresh, "", "");
     }

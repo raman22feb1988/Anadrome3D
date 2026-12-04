@@ -177,6 +177,7 @@ void GamePlay::syncChallengeWord()
     if (!m_bIsConnected)
     {
         endChallenge();
+        // ... (score modifications and messages)
         if (!doCheckWords(true))
         {
             rollbackLastMove();
@@ -191,6 +192,8 @@ void GamePlay::syncChallengeWord()
                                         .arg(m_lPlayerNames[m_nCurrentPlayer],
                                              m_nWordCheckPenalty));
         }
+        emit statInfoChanged();
+        emit statTotalChanged();
     } else
         doNetworkSyncChallengeWord();
 }
@@ -613,6 +616,8 @@ void GamePlay::doGameEnd()
     }
 
     m_bIsRunning = false;
+    emit statInfoChanged();
+    emit statTotalChanged();
     emit isRunningChanged();
 }
 
@@ -802,6 +807,8 @@ void GamePlay::rollbackLastMove()
             }
         }
     }
+    emit statInfoChanged();
+    emit statTotalChanged();
 }
 
 void GamePlay::timerEvent(QTimerEvent *event)
@@ -820,6 +827,7 @@ void GamePlay::timerEvent(QTimerEvent *event)
                                      QString::number(m_nTimePenaltyCount[m_nCurrentPlayer])));
         if (m_nStatInfoType == 1)
             emit statInfoChanged();
+        emit statTotalChanged();
     }
 
     if ( m_pRackModel->isLocalIsActive() && IsTimePerMoveOver() )
