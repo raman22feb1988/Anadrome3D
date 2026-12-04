@@ -114,8 +114,10 @@ RowLayout {
             height: parent.height
             color: config.myPalette.windowText
             text: (GamePlay.lastError !== "")
-                  ? GamePlay.lastError
-                  : qsTr("Seed: %1").arg(GamePlay.seed !== "" ? GamePlay.seed : qsTr("Unknown"))
+                   ? GamePlay.lastError
+                   : qsTr("Seed: %1").arg(GamePlay.seed !== ""
+                                          ? GamePlay.seed
+                                          : (GamePlay.isInitialized ? qsTr("Unknown") : qsTr("None")))
             verticalAlignment: Text.AlignVCenter
             clip: true
             elide: Text.ElideRight
