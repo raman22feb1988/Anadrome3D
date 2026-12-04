@@ -125,13 +125,13 @@ Item {
                 anchors.fill: parent
             }
 
-            pieceColor: aWhat == String.fromCharCode(0) //empty?
-                        ? config.colors.get(fieldtype).itemColor //use field color when empty
-                        : isPlaced && config.bColoredPlayers && (aCurrentMove - when) <= GamePlay.numberOfPlayers
-                          ? Qt.lighter(config.playercolors.get(who).itemColor, 1.75) //use (lighter) player color for the last move, if set in config
-                          : when === aCurrentMove
-                            ? config.colors.get(41).itemColor //use (yellow) field color for non-empty squares
-                            : Qt.lighter(config.colors.get(41).itemColor) // ... but a bit lighter when removing is not possible
+            pieceColor: aWhat == String.fromCharCode(0) // empty?
+                ? config.colors.get(fieldtype).itemColor // use field color when empty
+                : isPlaced && config.bColoredPlayers && ((aCurrentMove - when) < (GamePlay.isRunning ? GamePlay.numberOfPlayers + 1 : GamePlay.numberOfPlayers))
+                    ? Qt.lighter(config.playercolors.get(who).itemColor, 1.75) // use (lighter) player color for the last move, if set in config
+                    : when === aCurrentMove
+                        ? config.colors.get(41).itemColor // use (yellow) field color for non-empty squares
+                        : Qt.lighter(config.colors.get(41).itemColor) // ... but a bit lighter when removing is not possible
 
             pieceLabel: aWhat
             pieceValue: value

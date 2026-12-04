@@ -70,13 +70,13 @@ Item {
                         sourceItem: ScrPiece {
                             implicitWidth: 128
                             implicitHeight: 128
-                            pieceColor: aWhat === String.fromCharCode(0) //empty?
-                                        ? config.colors.get(fieldtype).itemColor //use field color when empty
-                                        : isPlaced && config.bColoredPlayers && (aCurrentMove - when) <= GamePlay.numberOfPlayers
-                                          ? Qt.lighter(config.playercolors.get(who).itemColor, 1.75) //use (lighter) player color for the last move, if set in config
-                                          : aWhen === aCurrentMove
-                                            ? config.colors.get(41).itemColor //use (yellow) field color for non-empty squares
-                                            : Qt.lighter(config.colors.get(41).itemColor) // ... but a bit lighter when removing is not possible
+                            pieceColor: aWhat === String.fromCharCode(0) // empty?
+                                ? config.colors.get(fieldtype).itemColor // use field color when empty
+                                : isPlaced && config.bColoredPlayers && ((aCurrentMove - aWhen) < (GamePlay.isRunning ? GamePlay.numberOfPlayers + 1 : GamePlay.numberOfPlayers))
+                                    ? Qt.lighter(config.playercolors.get(aWho).itemColor, 1.75) // use (lighter) player color for the last move, if set in config
+                                    : aWhen === aCurrentMove
+                                        ? config.colors.get(41).itemColor // use (yellow) field color for non-empty squares
+                                        : Qt.lighter(config.colors.get(41).itemColor) // ... but a bit lighter when removing is not possible
                             pieceShadow: (isPlaced && config.bColoredPlayers)
                                          ? config.playercolors.get(aWho).itemColor //colored shadow to show who placed a piece
                                          : "transparent"
