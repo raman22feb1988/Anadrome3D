@@ -42,7 +42,7 @@ QVariant gamecoursemodel::data(const QModelIndex &index, int role) const
                   .arg(mins, 2, 10, QChar('0'))
                   .arg(secs, 2, 10, QChar('0'));
           }
-      break;
+          break;
       case WhoRole:
           return aData.who;
           break;
