@@ -166,40 +166,37 @@ GridLayout {
         Layout.alignment: Qt.AlignTop | Qt.AlignRight
     }
 
-    GridLayout {
-        id: glTilePalette
-        columns: 11
-        columnSpacing: 3
-        rowSpacing: 3
+    RowLayout {
+        GridLayout {
+            id: glTilePalette
+            columns: 11
+            columnSpacing: 3
+            rowSpacing: 3
 
-        Repeater {
-            model: 41
-            Rectangle {
-                property int tileSize: Math.max(32, Math.floor((Math.max(200, rightPane.width - 200)) / 11) - 3)
-                Layout.preferredWidth: tileSize
-                Layout.preferredHeight: tileSize
-                implicitWidth: tileSize
-                implicitHeight: tileSize
-                color: colors.get(index).itemColor
-                border.width: selectedTileType === index ? 2.5 : 0.5
-                border.color: selectedTileType === index ? "#ffffff" : "#444444"
+            Repeater {
+                model: 41
+                Rectangle {
+                    property int tileSize: Math.max(32, Math.floor((Math.max(200, rightPane.width - 200)) / 11) - 3)
+                    Layout.preferredWidth: tileSize
+                    Layout.preferredHeight: tileSize
+                    color: colors.get(index).itemColor
+                    border.width: selectedTileType === index ? 2.5 : 0.5
+                    border.color: selectedTileType === index ? "#ffffff" : "#444444"
 
-                Image {
-                    source: colors.get(index).itemImage
-                    anchors.fill: parent
-                    anchors.margins: 2
-                    fillMode: Image.PreserveAspectFit
-                    smooth: true
-                }
+                    Image {
+                        source: colors.get(index).itemImage
+                        anchors.fill: parent
+                    }
 
-                ToolTip.visible: paletteMouse.containsMouse
-                ToolTip.text: colors.get(index).itemName
+                    ToolTip.visible: paletteMouse.containsMouse
+                    ToolTip.text: colors.get(index).itemName
 
-                MouseArea {
-                    id: paletteMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    onClicked: selectedTileType = index
+                    MouseArea {
+                        id: paletteMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: selectedTileType = index
+                    }
                 }
             }
         }
