@@ -298,6 +298,7 @@ private:
     uint m_nTimeControlValue;                 // actual time limit
     uint m_nLimitedExchange;                  // FEATURE: gameplay: limited exchange to n letters, eg. Italian rules
     bool m_bWhatif;                           // FEATURE: gameplay: whether whatif is allowed
+    bool m_bBackwardWords;
     bool m_bAdd;                              // whether to add values of remaining tiles from other players to the winner's result
     bool m_bSubtract;                         // whether to deduct the remaining pieces' values from the individual result
     uint m_nJokerPenalty;                     // penalty for joker left on game end

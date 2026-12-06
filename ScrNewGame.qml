@@ -245,6 +245,7 @@ Dialog {
         gameConfig["LimitedExchange"] = 3 //FEATURE: newgame LimitedExchange
         gameConfig["CambioSecco"] = config.cambiosecco
         gameConfig["Whatif"] = false //FEATURE: newgame Whatif
+        gameConfig["BackwardWords"] = config.backwardWords
         gameConfig["Add"] = config.addLetters
         gameConfig["Subtract"] = config.subtractLetters
         gameConfig["TimePenaltyValue"] = config.buytimepenalty

@@ -741,6 +741,7 @@ Item {
         property bool jokerExchange:false;
         property bool changeIsPass: true        //page 25, V.C.2
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true    //page 25, V.F.1. (adapted to the current features of Scrabble3D)
         property bool addLetters: true          //page 25, V.F.1. (adapted to the current features of Scrabble3D)
         property int jokerPenalty: 0
@@ -805,6 +806,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true             //page 21, 5.2
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true         //page 21, 5.1.4
         property bool addLetters: true               //page 21, 5.1.4
         property int jokerPenalty: 0
@@ -871,6 +873,7 @@ Item {
         property bool jokerExchange: false             //allow to exchange placed jokers by the corresponding tile
         property bool changeIsPass: true               //treat exchange of tiles from rack as pass or not
         property bool cambioSecco: false               //cambio secco
+        property bool cbBackwardWords: false
         property bool subtractLetters: true           //deduct remaining tiles' value from result
         property bool addLetters: true                 //winner get all values that have been subtracted
         property int jokerPenalty: 0                   //penlty for left jokers after game end
@@ -928,6 +931,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: false     //page 4, point 4 b)
         property bool cambioSecco: true       //since the "Senyors" rule is not possible in Scrabble3D, the Italian Cambio secco has been chosen instead
+        property bool cbBackwardWords: false
         property bool subtractLetters: true
         property bool addLetters: true
         property int jokerPenalty: 0
@@ -994,6 +998,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true        //page 21, 5.2
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true    //page 21, 5.1.4
         property bool addLetters: true          //page 21, 5.1.4
         property int jokerPenalty: 0
@@ -1066,6 +1071,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true
         property bool addLetters: true
         property int jokerPenalty: 0
@@ -1141,6 +1147,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: false           //not explicitly mentioned, therefore derived indirectly from point 4.2 and 4.3; JE CHANGE ≠ JE PASSE
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true        //point 7
         property bool addLetters: true              //point 7
         property int jokerPenalty: 0
@@ -1210,6 +1217,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: false           //not explicitly mentioned, but derived indirectly from point 5.1.b as well as point 3.2 and 3.3
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true        //http://www.scrabble.de/rules.php?f=&sub=2 - point 4 i)
         property bool addLetters: true              //http://www.scrabble.de/rules.php?f=&sub=2 - point 4 i)
         property int jokerPenalty: 0
@@ -1276,6 +1284,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true                //OK - 5.ΤΕΛΟΣ του ΑΓΩΝΑ
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true            //OK - 5.ΤΕΛΟΣ του ΑΓΩΝΑ
         property bool addLetters: true
         property int jokerPenalty: 0
@@ -1344,6 +1353,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true            //page 21, 5.2
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true        //page 21, 5.1.4
         property bool addLetters: true              //page 21, 5.1.4
         property int jokerPenalty: 0
@@ -1410,6 +1420,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true
         property bool addLetters: true
         property int jokerPenalty: 0
@@ -1488,6 +1499,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true        //page 21, 5.2
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true    //page 21, 5.1.4
         property bool addLetters: true          //page 21, 5.1.4
         property int jokerPenalty: 0
@@ -1557,6 +1569,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true        //page 11, point 39 b)
         property bool cambioSecco: true         //page 11, point 35
+        property bool cbBackwardWords: false
         property bool subtractLetters: true    //page 12, point 40
         property bool addLetters: false         //page 12, point 40 (not explicitly mentioned, but derived indirectly)
         property int jokerPenalty: 7            //page 12, point 40
@@ -1620,6 +1633,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: false           //in order to alleviate this issue, this setting has been chosen arbitrarily, because nowadays NOBODY has Latin as native language
         property bool cambioSecco: false            //CS has not been chosen, because this Italian rule is rather unknown all over the world
+        property bool cbBackwardWords: false
         property bool subtractLetters: true
         property bool addLetters: true
         property int jokerPenalty: 0
@@ -1687,6 +1701,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true        //page 25, V.C.2
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true    //page 25, V.F.1. (adapted to the current features of Scrabble3D)
         property bool addLetters: true          //page 25, V.F.1. (adapted to the current features of Scrabble3D)
         property int jokerPenalty: 0
@@ -1767,6 +1782,7 @@ Item {
         property bool jokerExchange: false      //allow to exchange placed jokers by the corresponding tile
         property bool changeIsPass: true        //treat exchange of tiles from rack as pass or not
         property bool cambioSecco: false        //cambio secco
+        property bool cbBackwardWords: false
         property bool subtractLetters: true    //deduct remaining tiles' value from result
         property bool addLetters: true          //winner get all values that have been subtracted
         property int jokerPenalty: 0            //penlty for left jokers after game end
@@ -1826,6 +1842,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true
         property bool addLetters: true
         property int jokerPenalty: 0
@@ -1891,6 +1908,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true        //page 21, 5.2
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true    //page 21, 5.1.4
         property bool addLetters: true          //page 21, 5.1.4
         property int jokerPenalty: 0
@@ -1965,6 +1983,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true        //page 21, 5.2
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true    //page 21, 5.1.4
         property bool addLetters: true          //page 21, 5.1.4
         property int jokerPenalty: 0
@@ -2037,6 +2056,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true
         property bool addLetters: true
         property int jokerPenalty: 0
@@ -2119,6 +2139,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: false       //point 45.2
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true    //point 45.4
         property bool addLetters: true          //point 45.4
         property int jokerPenalty: 0
@@ -2185,6 +2206,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true
         property bool addLetters: true
         property int jokerPenalty: 0
@@ -2257,6 +2279,7 @@ Item {
         property bool jokerExchange: false
         property bool changeIsPass: true            //page 21, 5.2
         property bool cambioSecco: false
+        property bool cbBackwardWords: false
         property bool subtractLetters: true        //page 21, 5.1.4
         property bool addLetters: true              //page 21, 5.1.4
         property int jokerPenalty: 0

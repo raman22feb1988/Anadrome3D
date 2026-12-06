@@ -40,6 +40,7 @@ Window {
     property int wordCheckPenalty: 10 // ConfigWordCheck::sbPenalty.value
     property int wordCheckBonus: 0 // ConfigWordCheck::sbBonus.value
     property bool clabbers: false // ConfigWordCheck::cbClabbers
+    property bool backwardWords: false // ConfigWordCheck::cbBackwardWords
 
     property bool canbuytime: false // ConfigTimeControl::rbGameEnd/rbPenalty
     property int buytimecount: 0 // ConfigTimeControl::sbPenaltyCount
@@ -196,6 +197,7 @@ Window {
         configData["cbSubtractLetters"] = configRules.cbSubtractLetters.checked
         configData["cbChangeIsPass"] = configRules.cbChangeIsPass.checked
         configData["cbCambioSecco"] = configRules.cbCambioSecco.checked
+        configData["cbBackwardWords"] = configRules.cbBackwardWords.checked
         configData["slPerformance"] = configRules.slPerformance.value
 
         //dictionary
@@ -327,6 +329,8 @@ Window {
                                                             "false") === "true"
         configRules.cbCambioSecco.checked = getConfigValue("cbCambioSecco",
                                                            "false") === "true"
+        configRules.cbBackwardWords.checked = getConfigValue("cbBackwardWords",
+                                                            "false") === "true"
         configRules.slPerformance.value = getConfigValue("slPerformance", 10)
 
         // dictionary

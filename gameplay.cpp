@@ -291,6 +291,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
         m_bCanCambioSecco.append( bCambioSecco );
     emit cambioSeccoChanged();
     m_bWhatif = gameConfig["Whatif"].toBool();
+    m_bBackwardWords = gameConfig["BackwardWords"].toBool();
     m_bAdd = gameConfig["Add"].toBool();
     m_bSubtract = gameConfig["Subtract"].toBool();
     m_bTimeGameLost = gameConfig["TimeGameLost"].toBool();
@@ -1285,6 +1286,7 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
             aList.append(QString::number(m_bCanCambioSecco[i]));
         settings.setValue("CambioSecco", aList.join(","));
         settings.setValue("Whatif", m_bWhatif);
+        settings.setValue("BackwardWords", m_bBackwardWords);
         settings.setValue("Add", m_bAdd);
         settings.setValue("Subtract", m_bSubtract);
         settings.setValue("TimePenaltyValue", m_nTimePenaltyValue);
@@ -1423,6 +1425,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         for (int i = 0; i < aList.count(); i++)
             m_bCanCambioSecco.append(aList[i].toInt());
         m_bWhatif = settings.value("Whatif").toBool();
+        m_bBackwardWords = settings.value("BackwardWords").toBool();
         m_bAdd = settings.value("Add").toBool();
         m_bSubtract = settings.value("Subtract", settings.value("Substract")).toBool();
         m_nTimePenaltyValue = settings.value("TimePenaltyValue").toUInt();

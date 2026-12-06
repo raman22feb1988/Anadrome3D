@@ -17,6 +17,7 @@ GridLayout {
         sbJokerPenalty.value = defaults.languages[defaultLetterSet].jokerPenalty
         cbChangeIsPass.checked = defaults.languages[defaultLetterSet].changeIsPass
         cbCambioSecco.checked = defaults.languages[defaultLetterSet].cambioSecco
+        cbBackwardWords.checked = defaults.languages[defaultLetterSet].backwardWords
     }
 
     property alias sbPasses: sbPasses
@@ -28,6 +29,7 @@ GridLayout {
     property alias cbChangeIsPass: cbChangeIsPass
     property alias cbCambioSecco: cbCambioSecco
     property alias slPerformance: slPerformance
+    property alias cbBackwardWords: cbBackwardWords
 
     ColorLabel {
         id: lbPasses
@@ -138,6 +140,16 @@ GridLayout {
             onCheckStateChanged: config.cambiosecco = checked
         }
         InfoTip { tiptext: qsTr("Once per game you can exchange all pieces on the rack without losing the right to place") }
+    }
+    RowLayout {
+        Layout.columnSpan: 2
+        Layout.leftMargin: 8
+        ColorCheckBox {
+            id: cbBackwardWords
+            text: qsTr("Allow playing words in backward direction")
+            onCheckStateChanged: config.backwardWords = checked
+        }
+        InfoTip { tiptext: qsTr("Check this option to allow playing words in backward direction") }
     }
 
     ColorLabel {
