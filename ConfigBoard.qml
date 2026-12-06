@@ -253,7 +253,8 @@ GridLayout {
         }
         InfoTip {
             Layout.alignment: Qt.AlignTop
-            tiptext: qsTr("Click the fields to iterate through types")
+            // tiptext: qsTr("Click the fields to iterate through types")
+            tiptext: qsTr("Select a tile type above, then click board fields to assign it")
         }
     }
     RowLayout {
