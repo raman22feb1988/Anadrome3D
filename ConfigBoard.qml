@@ -179,16 +179,16 @@ GridLayout {
                 Layout.preferredWidth: tileSize
                 Layout.preferredHeight: tileSize
                 color: colors.get(index).itemColor
+                z: selectedTileType === index ? 1 : 0
                 // border.width: selectedTileType === index ? 2 : 0.5
                 // border.color: selectedTileType === index ? "#ffffff" : "#444444"
-                z: selectedTileType === index ? 1 : 0
 
                 Rectangle {
                     visible: selectedTileType === index
                     anchors.fill: parent
-                    anchors.margins: -3
+                    anchors.margins: -2
                     color: "transparent"
-                    border.width: 3
+                    border.width: 2
                     border.color: myPalette.windowText
                     z: -1
                 }
