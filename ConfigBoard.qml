@@ -235,6 +235,7 @@ GridLayout {
                 Layout.columnSpan: sbSize.value
                 anchors.fill: parent
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
+                preventStealing: true
 
                 function paintAt(mouseX, mouseY) {
                     var col = Math.floor(mouseX / (width / sbSize.value))
