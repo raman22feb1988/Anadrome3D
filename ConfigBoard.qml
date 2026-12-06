@@ -212,6 +212,7 @@ GridLayout {
             columnSpacing: 0
             rowSpacing: 0
             antialiasing: true
+
             Repeater {
                 model: sbSize.value * sbSize.value
                 Rectangle {
@@ -221,31 +222,40 @@ GridLayout {
                     Layout.preferredWidth: nSize / sbSize.value
                     Layout.preferredHeight: nSize / sbSize.value
                     property int i: index + sbSize.value * sbSize.value * (pos3D.value - 1)
-
-                    // Declarative binding stays active for both clicks and pos3D slider changes
                     color: colors.get(config.board[i]).itemColor
                     border.width: 0.1
-
                     Image {
                         source: colors.get(config.board[i]).itemImage
                         anchors.fill: parent
                     }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        acceptedButtons: Qt.LeftButton | Qt.RightButton // Allow right-clicks
-                        onClicked: (mouse) => {
-                            if (mouse.button === Qt.LeftButton || mouse.button === Qt.RightButton)
-                            {
-                                config.board[i] = selectedTileType
-                                checkDefault()
-                                // update repeater model
-                                config.boardChanged() // Notifies QML to re-evaluate bindings using config.board
-                            }
-                        }
-                    }
                 }
             }
+
+            MouseArea {
+                Layout.columnSpan: sbSize.value
+                anchors.fill: parent
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+
+                function paintAt(mouseX, mouseY) {
+                    var col = Math.floor(mouseX / (width / sbSize.value))
+                    var row = Math.floor(mouseY / (height / sbSize.value))
+                    if (col < 0 || col >= sbSize.value || row < 0 || row >= sbSize.value)
+                        return
+                    var i = row * sbSize.value + col + sbSize.value * sbSize.value * (pos3D.value - 1)
+                    if (config.board[i] !== selectedTileType) {
+                        config.board[i] = selectedTileType
+                        checkDefault()
+                        config.boardChanged()
+                    }
+                }
+
+                onPressed: (mouse) => paintAt(mouse.x, mouse.y)
+                onPositionChanged: (mouse) => {
+                    if (pressed)
+                        paintAt(mouse.x, mouse.y)
+                }
+            }
+
             onWidthChanged: {
                 scrollView.contentHeight = configBoard.height + 50
                 lbBonusFields.height = height
