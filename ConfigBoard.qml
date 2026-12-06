@@ -233,67 +233,73 @@ GridLayout {
         Layout.alignment: Qt.AlignTop | Qt.AlignRight
     }
     RowLayout {
-        GridLayout {
-            id: glBonusFields
-            columns: sbSize.value
-            columnSpacing: 0
-            rowSpacing: 0
-            antialiasing: true
+        Item {
+            implicitWidth: glBonusFields.implicitWidth
+            implicitHeight: glBonusFields.implicitHeight
 
-            Repeater {
-                model: sbSize.value * sbSize.value
-                Rectangle {
-                    Layout.minimumWidth: 10
-                    Layout.minimumHeight: 10
-                    property int nSize: Math.max(200, rightPane.width - 200)
-                    Layout.preferredWidth: nSize / sbSize.value
-                    Layout.preferredHeight: nSize / sbSize.value
-                    property int i: index + sbSize.value * sbSize.value * (pos3D.value - 1)
-                    color: colors.get(config.board[i]).itemColor
-                    border.width: 0.1
-                    Image {
-                        source: colors.get(config.board[i]).itemImage
-                        anchors.fill: parent
+            GridLayout {
+                id: glBonusFields
+                columns: sbSize.value
+                columnSpacing: 0
+                rowSpacing: 0
+                antialiasing: true
+
+                Repeater {
+                    model: sbSize.value * sbSize.value
+                    Rectangle {
+                        Layout.minimumWidth: 10
+                        Layout.minimumHeight: 10
+                        property int nSize: Math.max(200, rightPane.width - 200)
+                        Layout.preferredWidth: nSize / sbSize.value
+                        Layout.preferredHeight: nSize / sbSize.value
+                        property int i: index + sbSize.value * sbSize.value * (pos3D.value - 1)
+                        color: colors.get(config.board[i]).itemColor
+                        border.width: 0.1
+                        Image {
+                            source: colors.get(config.board[i]).itemImage
+                            anchors.fill: parent
+                        }
                     }
                 }
             }
 
             MouseArea {
-                Layout.columnSpan: sbSize.value
-                anchors.fill: parent
+                /* Layout.columnSpan: sbSize.value
+                anchors.fill: parent */
+                anchors.fill: glBonusFields
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 preventStealing: true
 
                 function paintAt(mouseX, mouseY) {
-                     var N = sbSize.value
-                     var col = Math.floor(mouseX / (width / N))
-                     var row = Math.floor(mouseY / (height / N))
-                     if (col < 0 || col >= N || row < 0 || row >= N)
-                         return
+                    var N = sbSize.value
+                    var col = Math.floor(mouseX / (width / N))
+                    var row = Math.floor(mouseY / (height / N))
+                    if (col < 0 || col >= N || row < 0 || row >= N)
+                        return
 
-                     var layer = rb3D.checked ? (pos3D.value - 1) : 0
-                     var xs = cbSymmetryX.checked ? [col, N - 1 - col] : [col]
-                     var ys = cbSymmetryY.checked ? [row, N - 1 - row] : [row]
-                     var zs = (rb3D.checked && cbSymmetryZ.checked) ? [layer, N - 1 - layer] : [layer]
+                    var layer = rb3D.checked ? (pos3D.value - 1) : 0
+                    var xs = cbSymmetryX.checked ? [col, N - 1 - col] : [col]
+                    var ys = cbSymmetryY.checked ? [row, N - 1 - row] : [row]
+                    var zs = (rb3D.checked && cbSymmetryZ.checked) ? [layer, N - 1 - layer] : [layer]
 
-                     var changed = false
-                     for (var zi = 0; zi < zs.length; zi++) {
-                         for (var yi = 0; yi < ys.length; yi++) {
-                             for (var xi = 0; xi < xs.length; xi++) {
-                                 var idx = zs[zi] * N * N + ys[yi] * N + xs[xi]
-                                 if (config.board[idx] !== selectedTileType) {
-                                     config.board[idx] = selectedTileType
-                                     changed = true
-                                 }
-                             }
-                         }
-                     }
+                    var changed = false
+                    for (var zi = 0; zi < zs.length; zi++) {
+                        for (var yi = 0; yi < ys.length; yi++) {
+                            for (var xi = 0; xi < xs.length; xi++) {
+                                var idx = zs[zi] * N * N + ys[yi] * N + xs[xi]
+                                if (config.board[idx] !== selectedTileType) {
+                                    config.board[idx] = selectedTileType
+                                    changed = true
+                                }
+                            }
+                        }
+                    }
 
-                     if (changed) {
-                         checkDefault()
-                         config.boardChanged()
-                     }
-                 }
+                    if (changed) {
+                        checkDefault()
+                        config.boardChanged()
+                    }
+                }
 
                 onPressed: (mouse) => paintAt(mouse.x, mouse.y)
                 onPositionChanged: (mouse) => {
