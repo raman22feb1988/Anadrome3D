@@ -200,6 +200,33 @@ GridLayout {
         }
     }
     ColorLabel {
+        id: lbSymmetry
+        leftPadding: 8
+        text: qsTr("Symmetry:")
+        Layout.alignment: Qt.AlignRight
+    }
+
+    RowLayout {
+        id: rlSymmetry
+        spacing: 12
+
+        ColorCheckBox {
+            id: cbSymX
+            text: qsTr("Abscissa symmetry")
+        }
+
+        ColorCheckBox {
+            id: cbSymY
+            text: qsTr("Ordinate symmetry")
+        }
+
+        ColorCheckBox {
+            id: cbSymZ
+            text: qsTr("Applicate symmetry")
+            visible: rb3D.checked
+        }
+    }
+    ColorLabel {
         id: lbBonusFields
         leftPadding: 8
         text: qsTr("Bonus fields:")
@@ -238,17 +265,35 @@ GridLayout {
                 preventStealing: true
 
                 function paintAt(mouseX, mouseY) {
-                    var col = Math.floor(mouseX / (width / sbSize.value))
-                    var row = Math.floor(mouseY / (height / sbSize.value))
-                    if (col < 0 || col >= sbSize.value || row < 0 || row >= sbSize.value)
-                        return
-                    var i = row * sbSize.value + col + sbSize.value * sbSize.value * (pos3D.value - 1)
-                    if (config.board[i] !== selectedTileType) {
-                        config.board[i] = selectedTileType
-                        checkDefault()
-                        config.boardChanged()
-                    }
-                }
+                     var N = sbSize.value
+                     var col = Math.floor(mouseX / (width / N))
+                     var row = Math.floor(mouseY / (height / N))
+                     if (col < 0 || col >= N || row < 0 || row >= N)
+                         return
+
+                     var layer = rb3D.checked ? (pos3D.value - 1) : 0
+                     var xs = cbSymX.checked ? [col, N - 1 - col] : [col]
+                     var ys = cbSymY.checked ? [row, N - 1 - row] : [row]
+                     var zs = (rb3D.checked && cbSymZ.checked) ? [layer, N - 1 - layer] : [layer]
+
+                     var changed = false
+                     for (var zi = 0; zi < zs.length; zi++) {
+                         for (var yi = 0; yi < ys.length; yi++) {
+                             for (var xi = 0; xi < xs.length; xi++) {
+                                 var idx = zs[zi] * N * N + ys[yi] * N + xs[xi]
+                                 if (config.board[idx] !== selectedTileType) {
+                                     config.board[idx] = selectedTileType
+                                     changed = true
+                                 }
+                             }
+                         }
+                     }
+
+                     if (changed) {
+                         checkDefault()
+                         config.boardChanged()
+                     }
+                 }
 
                 onPressed: (mouse) => paintAt(mouse.x, mouse.y)
                 onPositionChanged: (mouse) => {
@@ -271,7 +316,7 @@ GridLayout {
     RowLayout {
         id: rl3DSlider
         Layout.column: 1
-        Layout.row: 5
+        Layout.row: 6
         visible: rb3D.checked
         ColorLabel {
             text: qsTr("Level:")
