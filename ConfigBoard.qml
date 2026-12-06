@@ -175,9 +175,11 @@ GridLayout {
         Repeater {
             model: 41
             Rectangle {
-                property int tileSize: Math.max(30, Math.floor((Math.max(200, rightPane.width - 200)) / 11) - 3)
+                property int tileSize: Math.max(32, Math.floor((Math.max(200, rightPane.width - 200)) / 11) - 3)
                 Layout.preferredWidth: tileSize
                 Layout.preferredHeight: tileSize
+                implicitWidth: tileSize
+                implicitHeight: tileSize
                 color: colors.get(index).itemColor
                 border.width: selectedTileType === index ? 2.5 : 0.5
                 border.color: selectedTileType === index ? "#ffffff" : "#444444"
@@ -186,6 +188,7 @@ GridLayout {
                     source: colors.get(index).itemImage
                     anchors.fill: parent
                     anchors.margins: 2
+                    fillMode: Image.PreserveAspectFit
                     smooth: true
                 }
 
