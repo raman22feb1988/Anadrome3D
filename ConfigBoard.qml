@@ -169,22 +169,24 @@ GridLayout {
     GridLayout {
         id: glTilePalette
         columns: 11
-        columnSpacing: 2
-        rowSpacing: 2
+        columnSpacing: 3
+        rowSpacing: 3
 
         Repeater {
             model: 41
             Rectangle {
-                Layout.preferredWidth: 28
-                Layout.preferredHeight: 28
+                property int tileSize: Math.max(30, Math.floor((Math.max(200, rightPane.width - 200)) / 11) - 3)
+                Layout.preferredWidth: tileSize
+                Layout.preferredHeight: tileSize
                 color: colors.get(index).itemColor
-                border.width: selectedTileType === index ? 2 : 0.5
+                border.width: selectedTileType === index ? 2.5 : 0.5
                 border.color: selectedTileType === index ? "#ffffff" : "#444444"
 
                 Image {
                     source: colors.get(index).itemImage
                     anchors.fill: parent
                     anchors.margins: 2
+                    smooth: true
                 }
 
                 ToolTip.visible: paletteMouse.containsMouse
