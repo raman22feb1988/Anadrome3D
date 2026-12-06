@@ -9,6 +9,7 @@ GridLayout {
     property alias rb3D: rb3D
     property alias sbSize: sbSize
     property alias cbPlayerColors: cbPlayerColors
+    property int selectedTileType: 1
 
     //aliases for newgame infobox
     property string boardName: cbDefaultBoard.currentText
@@ -159,6 +160,48 @@ GridLayout {
         onValueChanged: resizeBoard()
     }
     ColorLabel {
+        id: lbTilePalette
+        leftPadding: 8
+        text: qsTr("Tile type:")
+        Layout.alignment: Qt.AlignTop | Qt.AlignRight
+    }
+
+    GridLayout {
+        id: glTilePalette
+        columns: 7
+        columnSpacing: 4
+        rowSpacing: 4
+
+        Repeater {
+            model: 41
+            Rectangle {
+                property int tileSize: Math.max(36, Math.floor((Math.max(200, rightPane.width - 200)) / 7) - 4)
+                Layout.preferredWidth: tileSize
+                Layout.preferredHeight: tileSize
+                color: colors.get(index).itemColor
+                border.width: selectedTileType === index ? 2.5 : 0.5
+                border.color: selectedTileType === index ? "#ffffff" : "#444444"
+
+                Image {
+                    source: colors.get(index).itemImage
+                    anchors.fill: parent
+                    anchors.margins: 3
+                    smooth: true
+                }
+
+                ToolTip.visible: paletteMouse.containsMouse
+                ToolTip.text: colors.get(index).itemName
+
+                MouseArea {
+                    id: paletteMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: selectedTileType = index
+                }
+            }
+        }
+    }
+    ColorLabel {
         id: lbBonusFields
         leftPadding: 8
         text: qsTr("Bonus fields:")
@@ -196,7 +239,7 @@ GridLayout {
                         onClicked: (mouse) => {
                             if (mouse.button === Qt.LeftButton || mouse.button === Qt.RightButton)
                             {
-                                config.board[i] = (config.board[i] + 1) % 41
+                                config.board[i] = selectedTileType
                                 checkDefault()
                                 // update repeater model
                                 config.boardChanged() // Notifies QML to re-evaluate bindings using config.board
@@ -218,7 +261,7 @@ GridLayout {
     RowLayout {
         id: rl3DSlider
         Layout.column: 1
-        Layout.row: 4
+        Layout.row: 5
         visible: rb3D.checked
         ColorLabel {
             text: qsTr("Level:")
