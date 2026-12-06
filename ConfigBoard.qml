@@ -189,7 +189,7 @@ GridLayout {
                     anchors.margins: -3
                     color: "transparent"
                     border.width: 3
-                    border.color: "#000000"
+                    border.color: myPalette.windowText
                     z: -1
                 }
 
