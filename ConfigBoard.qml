@@ -211,18 +211,18 @@ GridLayout {
         spacing: 12
 
         ColorCheckBox {
-            id: cbSymX
-            text: qsTr("Abscissa symmetry")
+            id: cbSymmetryX
+            text: qsTr("Abscissa")
         }
 
         ColorCheckBox {
-            id: cbSymY
-            text: qsTr("Ordinate symmetry")
+            id: cbSymmetryY
+            text: qsTr("Ordinate")
         }
 
         ColorCheckBox {
-            id: cbSymZ
-            text: qsTr("Applicate symmetry")
+            id: cbSymmetryZ
+            text: qsTr("Applicate")
             visible: rb3D.checked
         }
     }
@@ -272,9 +272,9 @@ GridLayout {
                          return
 
                      var layer = rb3D.checked ? (pos3D.value - 1) : 0
-                     var xs = cbSymX.checked ? [col, N - 1 - col] : [col]
-                     var ys = cbSymY.checked ? [row, N - 1 - row] : [row]
-                     var zs = (rb3D.checked && cbSymZ.checked) ? [layer, N - 1 - layer] : [layer]
+                     var xs = cbSymmetryX.checked ? [col, N - 1 - col] : [col]
+                     var ys = cbSymmetryY.checked ? [row, N - 1 - row] : [row]
+                     var zs = (rb3D.checked && cbSymmetryZ.checked) ? [layer, N - 1 - layer] : [layer]
 
                      var changed = false
                      for (var zi = 0; zi < zs.length; zi++) {
