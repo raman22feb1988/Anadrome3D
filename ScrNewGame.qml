@@ -195,16 +195,16 @@ Dialog {
                 Label { text: qsTr("Dictionary:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
                 Label { text: config.dictionaryName; Layout.columnSpan: isMobileUI ? 1 : 2; leftPadding: isMobileUI ? 0 : 12  }
                 Label { text: qsTr("Time control:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
-                Label { text: config.timeControl == 0
+                Label { text: config.timeControl === 0
                               ? qsTr("No time control")
-                              : config.timeControl == 1
+                              : config.timeControl === 1
                                 ? qsTr("Per Move") + " (" + getTimeString() + ")"
                                 : qsTr("Per Game") + " (" + getTimeString() + ")"
                         Layout.columnSpan: isMobileUI ? 1 : 2; leftPadding: isMobileUI ? 0 : 12 }
                 Label { text: qsTr("Word check mode:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
-                Label { text: config.wordCheckMode == 0
+                Label { text: config.wordCheckMode === 0
                               ? qsTr("Takeback")
-                              : config.wordCheckMode == 1
+                              : config.wordCheckMode === 1
                                 ? qsTr("Poll")
                                 : qsTr("Challenge") + " (" +
                                   //: unit seconds
