@@ -572,23 +572,30 @@ Window {
                     contentWidth: scrollContent.implicitWidth
                     contentHeight: scrollContent.implicitHeight + 16
 
+                    visible: lView.currentIndex < 5
                     property var tabScrollY: [0, 0, 0, 0, 0]
-                    property int lastTabIndex: 0
+                    property bool restoringScroll: false
+                    // property int lastTabIndex: 0
+
+                    Connections {
+                        target: scrollView.contentItem
+                        function onContentYChanged() {
+                            if (!scrollView.restoringScroll && lView.currentIndex >= 0 && lView.currentIndex < 5)
+                                scrollView.tabScrollY[lView.currentIndex] = scrollView.contentItem.contentY
+                        }
+                    }
 
                     Connections {
                         target: lView
                         function onCurrentIndexChanged() {
-                            if (!scrollView.contentItem) return
-                            if (scrollView.lastTabIndex >= 0 && scrollView.lastTabIndex < 5)
-                                scrollView.tabScrollY[scrollView.lastTabIndex] = scrollView.contentItem.contentY
-                            scrollView.lastTabIndex = lView.currentIndex
-                            if (lView.currentIndex >= 0 && lView.currentIndex < 5) {
-                                var targetY = scrollView.tabScrollY[lView.currentIndex]
-                                Qt.callLater(function() {
-                                    if (scrollView.contentItem)
-                                        scrollView.contentItem.contentY = targetY
-                                })
-                            }
+                            if (!scrollView.contentItem || lView.currentIndex < 0 || lView.currentIndex >= 5) return
+                            scrollView.restoringScroll = true
+                            var targetY = scrollView.tabScrollY[lView.currentIndex]
+                            Qt.callLater(function() {
+                                if (scrollView.contentItem)
+                                    scrollView.contentItem.contentY = targetY
+                                scrollView.restoringScroll = false
+                            })
                         }
                     }
 
