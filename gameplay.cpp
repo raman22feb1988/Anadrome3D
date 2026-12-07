@@ -706,6 +706,7 @@ bool GamePlay::doCheckWords(const bool bPrevious)
             msgBox.setInformativeText(QString("%1\n%2").arg(reversedHeader, replaceAllLetters(reversedWords.join(","))));
         }
         else {
+            // msgBox.setText(QString("%1\n%2").arg(unknownHeader, aInvalid));
             // msgBox.setInformativeText(tr("Do you want to accept anyway?"));
             msgBox.setText(unknownHeader);
             msgBox.setInformativeText(aInvalid);

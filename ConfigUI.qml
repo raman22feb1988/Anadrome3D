@@ -21,19 +21,19 @@ ListView {
 
     Action {
         id: acLoadLocalization
-        enabled: !model.isLoaded
-        text: model.get(currentIndex).installedversion !== ""
-                  ? qsTr("Download localization")
-                  : qsTr("Load localization")
-        onTriggered: GamePlay.localize(model.get(currentIndex).filename)
+        enabled: locView.currentIndex >= 0 && !model.isLoaded
+        text: (locView.currentIndex >= 0 && model.get(locView.currentIndex).installedversion !== "")
+             ? qsTr("Load localization")
+             : qsTr("Download localization")
+        onTriggered: GamePlay.localize(model.get(locView.currentIndex).filename)
     }
     Action {
         id: acDeleteLocalization
         text: qsTr("Delete local translation")
-        enabled: model.get(currentIndex).installedVersion !== ""
+        enabled: locView.currentIndex >= 0 && model.get(locView.currentIndex).installedversion !== ""
         onTriggered: {
-            var fileName = model.get(currentIndex).filename
-            if ( GamePlay.deleteLocFile( fileName ) )
+            var fileName = model.get(locView.currentIndex).filename
+            if (GamePlay.deleteLocFile(fileName))
                 GamePlay.addMessage(qsTr("Localization \"%1\" successfully deleted.").arg(fileName))
             else
                 GamePlay.addMessage(qsTr("Localization \"%1\" failed to delete.").arg(fileName))
@@ -156,6 +156,8 @@ ListView {
     }
 
     onCurrentItemChanged: {
+        if (currentIndex < 0) return
+
         actionButton.isActive =
             !model.get(currentIndex).isLoaded
         actionButton.tiptext =

@@ -568,51 +568,46 @@ Window {
                 ScrollView {
                     id: scrollView
                     anchors.fill: parent
+                    contentWidth: currentConfigItem ? currentConfigItem.width : 0
+                    contentHeight: currentConfigItem ? currentConfigItem.height + 16 : 0
+
+                    readonly property Item currentConfigItem: {
+                        switch (lView.currentIndex) {
+                            case 0: return configBoard
+                            case 1: return configLetter
+                            case 2: return configWordCheck
+                            case 3: return configTime
+                            case 4: return configRules
+                            default: return null
+                        }
+                    }
+
                     ConfigBoard {
                         id: configBoard
                         visible: lView.currentIndex === 0
-                        onVisibleChanged: {
-                            scrollView.contentHeight = configBoard.height
-                            scrollView.contentWidth = configBoard.width
-                        }
                     }
+
                     ConfigLetter {
                         id: configLetter
                         visible: lView.currentIndex === 1
-                        onVisibleChanged: {
-                            scrollView.contentHeight = configLetter.height
-                            scrollView.contentWidth = configLetter.width
-                        }
                     }
+
                     ConfigWordCheck {
                         id: configWordCheck
                         visible: lView.currentIndex === 2
-                        defaultLetterSet: configLetter.cbLetterSet.currentIndex
-                                          > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
-                        onVisibleChanged: {
-                            scrollView.contentHeight = configWordCheck.height
-                            scrollView.contentWidth = configWordCheck.width
-                        }
+                        defaultLetterSet: configLetter.cbLetterSet.currentIndex > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
                     }
+
                     ConfigTime {
                         id: configTime
                         visible: lView.currentIndex === 3
-                        defaultLetterSet: configLetter.cbLetterSet.currentIndex
-                                          > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
-                        onVisibleChanged: {
-                            scrollView.contentHeight = configTime.height
-                            scrollView.contentWidth = configTime.width
-                        }
+                        defaultLetterSet: configLetter.cbLetterSet.currentIndex > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
                     }
+
                     ConfigRules {
                         id: configRules
                         visible: lView.currentIndex === 4
-                        defaultLetterSet: configLetter.cbLetterSet.currentIndex
-                                          > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
-                        onVisibleChanged: {
-                            scrollView.contentHeight = configRules.height
-                            scrollView.contentWidth = configRules.width
-                        }
+                        defaultLetterSet: configLetter.cbLetterSet.currentIndex > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
                     }
                 }
                 ConfigDictionary {

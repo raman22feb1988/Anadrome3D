@@ -74,7 +74,7 @@ GridLayout {
     columns: 2
     columnSpacing: 8
     rowSpacing: 8
-    height: scrollView.height - 10
+    // height: scrollView.height - 10
 
     property int multiplier: 1
 
@@ -153,7 +153,8 @@ GridLayout {
             boundsBehavior: Flickable.StopAtBounds
             Layout.preferredWidth: contentWidth + sbLetterSet.width
             Layout.minimumHeight: 200
-            Layout.fillHeight: true
+            Layout.preferredHeight: 220
+            // Layout.fillHeight: true
             ScrollBar.vertical: ScrollBar {
                 id: sbLetterSet
                 policy: Qt.ScrollBarAlwaysOn

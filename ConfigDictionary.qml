@@ -73,17 +73,18 @@ ListView {
 
     Action {
         id: acLoadDictionary
-        enabled: !model.isLoaded
-        text: model.get(currentIndex).installedversion !== ""
-              ? qsTr("Load dictionary")
-              : qsTr("Download dictionary")
-        onTriggered: GamePlay.loadDictionary( model.get(currentIndex).filename, "" )
+        enabled: dictView.currentIndex >= 0 && !model.isLoaded
+        text: (dictView.currentIndex >= 0 && model.get(dictView.currentIndex).installedversion !== "")
+             ? qsTr("Load dictionary")
+             : qsTr("Download dictionary")
+        onTriggered: GamePlay.loadDictionary(model.get(dictView.currentIndex).filename, "")
     }
+
     Action {
         id: acDeleteDictionary
         text: qsTr("Delete local dictionary")
-        enabled: model.get(currentIndex).installedVersion !== ""
-        onTriggered: GamePlay.deleteDictionary( model.get(currentIndex).filename )
+        enabled: dictView.currentIndex >= 0 && model.get(dictView.currentIndex).installedversion !== ""
+        onTriggered: GamePlay.deleteDictionary(model.get(dictView.currentIndex).filename)
     }
 
     TextMetrics {
@@ -259,6 +260,8 @@ ListView {
         }
     }
     onCurrentIndexChanged: {
+        if (currentIndex < 0) return
+
         actionButton.isActive =
             !model.get(currentIndex).isLoaded
         actionButton.tiptext =
