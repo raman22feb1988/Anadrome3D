@@ -1727,5 +1727,14 @@ void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize)
     configData["slPerformance"] = 10 - (m_nPerformance > 0 ? m_nPerformance - 1 : 0);
     configData["dictionary"] = m_pDictionary->fileName();
 
+    // Player details and seed for ScrNewGame::setPlayers()
+    configData["playerCount"] = m_nPlayerCount;
+    configData["seed"] = m_nSeed;
+    for (int i = 0; i < m_lPlayerNames.count(); i++) {
+        configData[QString("player%1").arg(i + 1)] = m_lPlayerNames[i];
+        if (i > 0)
+            configData[QString("comp%1").arg(i + 1)] = (m_lPlayerNames[i] == "Computer") ? "true" : "false";
+    }
+
     emit applyConfig(configData);
 }

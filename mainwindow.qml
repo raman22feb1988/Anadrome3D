@@ -94,7 +94,11 @@ ApplicationWindow {
         id: acExit
         text: qsTr("Exit")
         shortcut: StandardKey.Quit
-        onTriggered: Qt.quit();
+        onTriggered: {
+            if (!GamePlay.isConnected)
+                config.saveConfig("")
+            Qt.quit()
+        }
     }
     Action {
         id: acConfiguration
@@ -238,6 +242,11 @@ ApplicationWindow {
         height > width
             ? mainLoader.state = "portrait"
             : mainLoader.state = "landscape"
+    }
+
+    onClosing: {
+        if (!GamePlay.isConnected)
+            config.saveConfig("")
     }
 
     Loader {
