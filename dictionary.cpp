@@ -378,8 +378,8 @@ QString dictionary::getMeanings(const QString aWords)
         aIndex = indexByWord(sWords[i]);
         if (aIndex > -1) {
             if (sResult.length() >= 8) sResult += "</p>";
-            sResult += replaceAllLetters(sWords[i]) + (m_Words[aIndex].meaning.isEmpty() ? " [" : ": <i>" + m_Words[aIndex].meaning + "</i> [") +
-                       (m_CategoryNames.at(m_Words[aIndex].category)).name + "]";
+            sResult += replaceAllLetters(sWords[i]) + (m_Words[aIndex].meaning.isEmpty() ? " [" :
+                       ": <i>" + m_Words[aIndex].meaning + "</i> [") + (m_CategoryNames.at(m_Words[aIndex].category)).name + "]";
         }
     }
     sResult += "</html>";
@@ -398,7 +398,7 @@ QStringList dictionary::checkWords(const QString sPlacedWord, QString sConnected
     while (i >= 0)
     {
         if (unknownWords[i].isEmpty() || isWordInDictionary(unknownWords[i], &tmp) == srMatch
-            || isWordInDictionary(reversedString(unknownWords[i]), &tmp) == srMatch)
+            || (m_bBackwardWords && isWordInDictionary(reversedString(unknownWords[i]), &tmp) == srMatch))
                 unknownWords.remove(i);
         i--;
     }

@@ -195,7 +195,7 @@ void computeWord::run()
     QString sRack;
     for (int i=0; i<m_pRack->rackSize(); i++)
         sRack += m_pRack->getLetter(i).What;
-    QStringList sWordList = m_pDictionary->variation(sRack + sBoard, true);
+    QStringList sWordList = m_pDictionary->variation(sRack + sBoard, m_bBackwardWords);
     QString sWord;
     //try to place words
     for (int nWordPos = 0; nWordPos < sWordList.count(); nWordPos++) {

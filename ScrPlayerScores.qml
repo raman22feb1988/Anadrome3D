@@ -42,21 +42,24 @@ Column {
     }
 
     function formatRowText(label, score, digits) {
-        return label + "\t" + score + "\t(" + digits + (digits === 1 ? " digit)" : " digits)")
+        // return label + "\t" + score + "\t(" + qsTr("%n digit(s)", "", digits) + ")"
+        // return qsTr("%1\t%2\t(%n digit(s))", "", digits).arg(label).arg(score)
+        // return label + "\t" + score + "\t(" + digits + (digits === 1 ? qsTr(" digit)") : qsTr(" digits)"))
+        return label + "\t" + score + "\t(" + (digits === 1 ? qsTr("%1 digit") : qsTr("%1 digits")).arg(digits) + ")"
     }
 
     function updateColumnWidths() {
-        var nameW = currentTurnBox ? currentTurnBox.nameImplicitWidth : 0
-        var digitsW = currentTurnBox ? currentTurnBox.digitsImplicitWidth : 0
+        var nameWidth = currentTurnBox ? currentTurnBox.nameImplicitWidth : 0
+        var digitsWidth = currentTurnBox ? currentTurnBox.digitsImplicitWidth : 0
         for (var i = 0; i < playerRepeater.count; i++) {
             var item = playerRepeater.itemAt(i)
             if (item) {
-                nameW = Math.max(nameW, item.nameImplicitWidth)
-                digitsW = Math.max(digitsW, item.digitsImplicitWidth)
+                nameWidth = Math.max(nameWidth, item.nameImplicitWidth)
+                digitsWidth = Math.max(digitsWidth, item.digitsImplicitWidth)
             }
         }
-        maxNameWidth = nameW
-        maxDigitsWidth = digitsW
+        maxNameWidth = nameWidth
+        maxDigitsWidth = digitsWidth
     }
 
     function copyAllScores() {
@@ -264,7 +267,8 @@ Column {
                 horizontalAlignment: Text.AlignRight
                 color: config.myPalette.windowText
                 font.bold: rowRoot.isBold
-                text: rowRoot.digitCount + (rowRoot.digitCount === 1 ? " digit" : " digits")
+                // text: qsTr("%n digit(s)", "", rowRoot.digitCount)
+                text: rowRoot.digitCount + (rowRoot.digitCount === 1 ? qsTr(" digit") : qsTr(" digits"))
                 onImplicitWidthChanged: root.updateColumnWidths()
 
                 Timer {

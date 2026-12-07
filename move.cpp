@@ -109,9 +109,11 @@ bool move::checkMove()
     if (m_PlacedLetters.count()>0)
     {
         PlacedWord = getResults(m_Dimension, m_PlacedLetters.first().Point, false);
-        if (!PlacedWord.isEmpty())
-            PlacedWord += ",";
-        PlacedWord += getResults(m_Dimension, m_PlacedLetters.first().Point, true);
+        if (m_bBackwardWords) {
+            if (!PlacedWord.isEmpty())
+                PlacedWord += ",";
+            PlacedWord += getResults(m_Dimension, m_PlacedLetters.first().Point, true);
+        }
     }
 
     m_LastError = "";
@@ -315,9 +317,11 @@ bool move::checkConnection()
                if (!ConnectedWords.isEmpty())
                    ConnectedWords += ",";
                ConnectedWords += getResults(dmAbscissa, aPoint, false);
-               if (!ConnectedWords.isEmpty())
-                   ConnectedWords += ",";
-               ConnectedWords += getResults(dmAbscissa, aPoint, true);
+               if (m_bBackwardWords) {
+                   if (!ConnectedWords.isEmpty())
+                       ConnectedWords += ",";
+                   ConnectedWords += getResults(dmAbscissa, aPoint, true);
+               }
            }
            bHasConnection = true;
         }
@@ -329,9 +333,11 @@ bool move::checkConnection()
                 if (!ConnectedWords.isEmpty())
                     ConnectedWords += ",";
                 ConnectedWords += getResults(dmOrdinate, aPoint, false);
-                if (!ConnectedWords.isEmpty())
-                    ConnectedWords += ",";
-                ConnectedWords += getResults(dmOrdinate, aPoint, true);
+                if (m_bBackwardWords) {
+                    if (!ConnectedWords.isEmpty())
+                        ConnectedWords += ",";
+                    ConnectedWords += getResults(dmOrdinate, aPoint, true);
+                }
             }
             bHasConnection = true;
         }
@@ -344,9 +350,11 @@ bool move::checkConnection()
                 if (!ConnectedWords.isEmpty())
                     ConnectedWords += ",";
                 ConnectedWords += getResults(dmApplicate, aPoint, false);
-                if (!ConnectedWords.isEmpty())
-                    ConnectedWords += ",";
-                ConnectedWords += getResults(dmApplicate, aPoint, true);
+                if (m_bBackwardWords) {
+                    if (!ConnectedWords.isEmpty())
+                        ConnectedWords += ",";
+                    ConnectedWords += getResults(dmApplicate, aPoint, true);
+                }
             }
             bHasConnection = true;
         }
@@ -595,7 +603,7 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
             mpz_pow_ui(aPower.get_mpz_t(), aValue.get_mpz_t(), std::max(aProduct, 1u));
             m_Value += (aPower * std::max(aWordBonus, 1u)) + (std::pow(aWord.length(), 2) * aWordLengthSquare);
         }
-        else if (m_pDictionary->isWordInDictionary(reversedString(aWord), &aIndex) != m_pDictionary->srMatch)
+        else if (!m_bBackwardWords || m_pDictionary->isWordInDictionary(reversedString(aWord), &aIndex) != m_pDictionary->srMatch)
         {
             m_Valid = false;
         }

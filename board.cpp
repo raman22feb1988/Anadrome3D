@@ -272,25 +272,31 @@ QString board::getWordsAt(const int index)
     QString sWord;
     if (!sWordAbscissa.isEmpty()) {
         sWord = sWordAbscissa;
-        if (!sWord.isEmpty())
-            sWord += ",";
-        sWord += reversedString(sWordAbscissa);
+        if (m_bBackwardWords) {
+            if (!sWord.isEmpty())
+                sWord += ",";
+            sWord += reversedString(sWordAbscissa);
+        }
     }
     if (!sWordOrdinate.isEmpty()) {
         if (!sWord.isEmpty())
             sWord += ",";
         sWord += sWordOrdinate;
-        if (!sWord.isEmpty())
-            sWord += ",";
-        sWord += reversedString(sWordOrdinate);
+        if (m_bBackwardWords) {
+            if (!sWord.isEmpty())
+                sWord += ",";
+            sWord += reversedString(sWordOrdinate);
+        }
     }
     if (!sWordApplicate.isEmpty()) {
         if (!sWord.isEmpty())
             sWord += ",";
         sWord += sWordApplicate;
-        if (!sWord.isEmpty())
-            sWord += ",";
-        sWord += reversedString(sWordApplicate);
+        if (m_bBackwardWords) {
+            if (!sWord.isEmpty())
+                sWord += ",";
+            sWord += reversedString(sWordApplicate);
+        }
     }
 
     return sWord;

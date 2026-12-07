@@ -419,13 +419,27 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
         m_nPasses = 0;
 
     // exchange message
-    const QString numerals[] = { tr("one"), tr("two"), tr("three"), tr("four"),
-                                 tr("five"), tr("six"), tr("seven")};
-    if (nExchange > 0)
-        m_pMsgModel->addMessage(tr("%1 exchanges %2 piece(s).", "%1 = player name, %2 = one, two, three..., 8, 9...", nExchange)
-                                    .arg( m_lPlayerNames[m_nCurrentPlayer]
-                                         , nExchange < 8 ? numerals[nExchange-1] : QString::number(nExchange) )
-                                         , static_cast<int>(m_nCurrentPlayer)); // <-- pass int index instead of QString name
+    /* const QString numerals[] = { tr("one"), tr("two"), tr("three"), tr("four"),
+                                    tr("five"), tr("six"), tr("seven"), tr("eight"),
+                                    tr("nine"), tr("ten"), tr("eleven"), tr("twelve"),
+                                    tr("thirteen"), tr("fourteen"), tr("fifteen"), tr("sixteen"),
+                                    tr("seventeen"), tr("eighteen"), tr("nineteen"), tr("twenty") };
+
+    if (nExchange > 0) {
+        emit placedValueChanged("0");
+        m_pMsgModel->addMessage(tr("%1 exchanges %n piece(s).", "%1 = player name", nExchange)
+                                    .arg(m_lPlayerNames[m_nCurrentPlayer]),
+                                         static_cast<int>(m_nCurrentPlayer)); // <-- pass int index instead of QString name
+    } */
+
+    if (nExchange > 0) {
+        emit placedValueChanged("0");
+        m_pMsgModel->addMessage((nExchange == 1 ? tr("%1 exchanges %2 piece.", "%1 = player name, %2 = count")
+                                 : tr("%1 exchanges %2 pieces.", "%1 = player name, %2 = count"))
+                                       .arg(m_lPlayerNames[m_nCurrentPlayer])
+                                       .arg(nExchange),
+                                            static_cast<int>(m_nCurrentPlayer)); // <-- pass int index instead of QString name
+    }
 
     //lMoves is zero before first move
     if (m_pMoves.last()->Value() > 0)
@@ -662,32 +676,49 @@ bool GamePlay::doCheckWords(const bool bPrevious)
     QStringList unknownWords = m_pDictionary->checkWords(placed, connected);
     if (!unknownWords.isEmpty())
     {
-        QStringList reversedWords;
-        reversedWords.reserve(unknownWords.size());
-
-        std::transform(unknownWords.cbegin(), unknownWords.cend(), std::back_inserter(reversedWords),
-                       [](QString str) {
-                           std::reverse(str.begin(), str.end());
-                           return str;
-                       });
-
         QMessageBox msgBox;
         msgBox.setWindowTitle("Scrabble3D");
-        QString msgText = tr("Unknown word(s):")+"\n%1";
-        QString reversedText = tr("Reversed word(s):")+"\n%1";
         QString aInvalid = replaceAllLetters(unknownWords.join(","));
-        msgBox.setText(msgText.arg(aInvalid));
-        msgBox.setInformativeText(reversedText.arg(replaceAllLetters(reversedWords.join(","))));
+        const int wordCount = unknownWords.count();
+        // const QString unknownHeader = tr("%n unknown word(s):", "", wordCount);
+        const QString unknownHeader = (wordCount == 1)
+                                          ? tr("Unknown word:")
+                                          : tr("Unknown words:");
+
+        if (m_bBackwardWords) {
+            QStringList reversedWords;
+            reversedWords.reserve(unknownWords.size());
+
+            std::transform(unknownWords.cbegin(), unknownWords.cend(), std::back_inserter(reversedWords),
+                           [](QString str) {
+                               std::reverse(str.begin(), str.end());
+                               return str;
+                           });
+
+            // const QString reversedHeader = tr("%n reversed word(s):", "", wordCount);
+            const QString reversedHeader = (wordCount == 1)
+                                               ? tr("Reversed word:")
+                                               : tr("Reversed words:");
+
+            msgBox.setText(QString("%1\n%2").arg(unknownHeader, aInvalid));
+            msgBox.setInformativeText(QString("%1\n%2").arg(reversedHeader, replaceAllLetters(reversedWords.join(","))));
+        }
+        else {
+            // msgBox.setInformativeText(tr("Do you want to accept anyway?"));
+            msgBox.setText(unknownHeader);
+            msgBox.setInformativeText(aInvalid);
+        }
+
         msgBox.setIcon(QMessageBox::Warning);
         // msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
         // if (msgBox.exec() == QMessageBox::No)
         msgBox.setStandardButtons(QMessageBox::Ok);
         if (msgBox.exec() == QMessageBox::Ok) {
-            if (aInvalid.contains(',')) {
-                m_pMsgModel->addMessage(tr("The words %1 are unknown.")
+            if (unknownWords.count() == 1) {
+                m_pMsgModel->addMessage(tr("The word %1 is not known.")
                                             .arg(aInvalid));
             } else {
-                m_pMsgModel->addMessage(tr("The word %1 is not known.")
+                m_pMsgModel->addMessage(tr("The words %1 are unknown.")
                                             .arg(aInvalid));
             }
             return false;

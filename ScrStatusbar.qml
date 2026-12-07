@@ -26,6 +26,7 @@ RowLayout {
                 progressBar.width = statProgress.width
             else
                 progressBar.width = Math.round(statProgress.width * parseInt(nValue)/50)
+            // tip = qsTr("Score: %n point(s)", "", Number(nValue))
             tip = (nValue === "1")
                               ? qsTr("Score: %1 point").arg(nValue)
                               : qsTr("Score: %1 points").arg(nValue)
