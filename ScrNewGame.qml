@@ -210,10 +210,18 @@ Dialog {
                                   //: unit seconds
                                   config.wordCheckPeriod + qsTr("s") + ")";
                         Layout.columnSpan: isMobileUI ? 1 : 2; leftPadding: isMobileUI ? 0 : 12 }
-                Label { text: qsTr("Cambio Secco:"); visible: config.cambiosecco; Layout.columnSpan: isMobileUI ? 1 : 2 }
-                Label { text: qsTr("enabled"); visible: config.cambiosecco; Layout.columnSpan: isMobileUI ? 1 : 2; leftPadding: isMobileUI ? 0 : 12  }
-                Label { text: qsTr("Backward words:"); visible: config.backwardWords; Layout.columnSpan: isMobileUI ? 1 : 2 }
-                Label { text: qsTr("enabled"); visible: config.backwardWords; Layout.columnSpan: isMobileUI ? 1 : 2; leftPadding: isMobileUI ? 0 : 12 }
+                Label { text: qsTr("Cambio Secco:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
+                Label {
+                    text: config.cambiosecco ? qsTr("Enabled") : qsTr("Disabled")
+                    Layout.columnSpan: isMobileUI ? 1 : 2
+                    leftPadding: isMobileUI ? 0 : 12
+                }
+                Label { text: qsTr("Backward words:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
+                Label {
+                    text: config.backwardWords ? qsTr("Enabled") : qsTr("Disabled")
+                    Layout.columnSpan: isMobileUI ? 1 : 2
+                    leftPadding: isMobileUI ? 0 : 12
+                }
             }
         }
     }
