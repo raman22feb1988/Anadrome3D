@@ -1617,6 +1617,8 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     }
     settings.endGroup();
 
+    syncConfigToUI(bIs3D, aRackSize); // <-- Syncs loaded game rules to QML ScrConfig
+
     doSelectedMoveChanged(-1);
     if (m_bIsConnected)
         m_pRackModel->setLocalPlayer(m_lPlayerNames.indexOf(m_pNetwork->localPlayerName()));
@@ -1671,4 +1673,59 @@ QString GamePlay::getValidWords(QString aString)
             aList.append(aWord.toString());
     }
     return aList.join(",");
+}
+
+void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize)
+{
+    QVariantMap configData;
+    configData["rb3D"] = bIs3D ? "true" : "false";
+
+    QStringList boardStrList;
+    for (int i = 0; i < m_pBoard->getFieldSize(); i++)
+        boardStrList.append(QString::number(m_pBoard->getFieldtype(i)));
+    configData["board"] = boardStrList.join(",");
+
+    configData["sbPieces"] = aRackSize;
+    configData["rbTakeback"] = (m_eWordCheckMode == wcAsk) ? "true" : "false";
+    configData["rbPoll"] = (m_eWordCheckMode == wcPoll) ? "true" : "false";
+    configData["rbChallenge"] = (m_eWordCheckMode == wcChallenge) ? "true" : "false";
+    configData["sbPeriod"] = m_nWordCheckPeriod;
+    configData["sbPenalty"] = m_nWordCheckPenalty;
+    configData["sbBonus"] = m_nWordCheckBonus;
+    configData["cbClabbers"] = m_bIsCLABBERS ? "true" : "false";
+
+    configData["rbNoLimit"] = (m_eTimeControlType == tcNoLimit) ? "true" : "false";
+    configData["rbPerMove"] = (m_eTimeControlType == tcPerMove) ? "true" : "false";
+    configData["rbPerGame"] = (m_eTimeControlType == tcPerGame) ? "true" : "false";
+
+    const int hours = m_nTimeControlValue / 3600;
+    const int minutes = (m_nTimeControlValue % 3600) / 60;
+    const int seconds = m_nTimeControlValue % 60;
+    const QString timeStr = QString("%1:%2:%3")
+                                .arg(hours)
+                                .arg(minutes, 2, 10, QChar('0'))
+                                .arg(seconds, 2, 10, QChar('0'));
+    if (m_eTimeControlType == tcPerMove)
+        configData["tiPerMove"] = timeStr;
+    else if (m_eTimeControlType == tcPerGame)
+        configData["tiPerGame"] = timeStr;
+
+    configData["rbGameEnd"] = m_bTimeGameLost ? "true" : "false";
+    configData["rbPenalty"] = !m_bTimeGameLost ? "true" : "false";
+    configData["sbPenaltyPoints"] = m_nTimePenaltyValue;
+    configData["sbPenaltyCount"] = m_nTimePenaltyCount.isEmpty() ? 0 : m_nTimePenaltyCount.first();
+
+    configData["sbPasses"] = (m_nPlayerCount > 0) ? (m_nNumberOfPasses / m_nPlayerCount) : m_nNumberOfPasses;
+    configData["sbBingo"] = m_nScrabbleBonus;
+    configData["sbGameEnd"] = m_nGameEndBonus;
+    configData["sbJokerPenalty"] = m_nJokerPenalty;
+    configData["cbAddLetters"] = m_bAdd ? "true" : "false";
+    configData["cbSubtractLetters"] = m_bSubtract ? "true" : "false";
+    configData["cbChangeIsPass"] = m_bChangeIsPass ? "true" : "false";
+    configData["cbCambioSecco"] = (!m_bCanCambioSecco.isEmpty() && m_bCanCambioSecco.first()) ? "true" : "false";
+    configData["cbBackwardWords"] = m_bBackwardWords ? "true" : "false";
+    configData["slPerformance"] = 10 - (m_nPerformance > 0 ? m_nPerformance - 1 : 0);
+    configData["dictionary"] = m_pDictionary->fileName();
+
+    emit applyConfig(configData);
 }

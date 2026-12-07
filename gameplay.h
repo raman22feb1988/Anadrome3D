@@ -202,6 +202,7 @@ public slots:
 
 private:
     enum PollType {ptNone, ptNewGame, ptNextPlayer, ptChallenge};
+    void syncConfigToUI(const bool bIs3D, const int aRackSize);
 
 private slots:
     void startPoll(GamePlay::PollType pollType);
