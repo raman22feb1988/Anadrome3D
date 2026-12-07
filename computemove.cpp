@@ -26,7 +26,8 @@ void computemove::run(const bool isFirstMove,
                       board* aBoard,
                       rackmodel* aRack,
                       dictionary* aDictionary,
-                      int aScrabbleBonus)
+                      int aScrabbleBonus,
+                      bool aBackwardWords) // <-- Added parameter
 {
     //clear previously calculated moves and disable spin edit in UI via emit=0
     clear();
@@ -60,7 +61,8 @@ void computemove::run(const bool isFirstMove,
                                                            aBoard,
                                                            aRack,
                                                            aDictionary,
-                                                           aScrabbleBonus);
+                                                           aScrabbleBonus,
+                                                           aBackwardWords); // <-- Pass to worker
                     QObject::connect(compute, SIGNAL(onValidWord(sharedMove)),
                                      this, SLOT(doAddWord(sharedMove)),
                                      Qt::DirectConnection);
@@ -152,7 +154,8 @@ computeWord::computeWord(const bool isFirstMove,
                          board *aBoard,
                          rackmodel *aRack,
                          dictionary *aDictionary,
-                         int aScrabbleBonus)
+                         int aScrabbleBonus,
+                         bool aBackwardWords) // <-- Added parameter
 {
     m_bIsFirstMove = isFirstMove;
 
@@ -165,6 +168,7 @@ computeWord::computeWord(const bool isFirstMove,
     m_nOrientation = nOrientation;
     m_pDictionary = aDictionary;
     m_nScrabbleBonus = aScrabbleBonus;
+    m_bBackwardWords = aBackwardWords;
 }
 
 computeWord::~computeWord()
@@ -224,7 +228,7 @@ void computeWord::run()
                 aRackLetter.append(m_pRack->getLetter(nRackPos));
 
             //create new move with reference to the temporary board
-            QSharedPointer<move> aMove = QSharedPointer<move>(new move(m_bIsFirstMove, m_pBoard, m_pDictionary));
+            QSharedPointer<move> aMove = QSharedPointer<move>(new move(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords));
 
             //check whether placing the word is possible
             canPlace = canPlaceWord(sWord, nBoardPos, m_nColRow, m_nOrientation, aMove, m_pBoard, aRackLetter);

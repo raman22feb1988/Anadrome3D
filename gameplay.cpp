@@ -292,6 +292,8 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     emit cambioSeccoChanged();
     m_bWhatif = gameConfig["Whatif"].toBool();
     m_bBackwardWords = gameConfig["BackwardWords"].toBool();
+    m_pBoard->setBackwardWords(m_bBackwardWords); // Add setter to board
+    m_pDictionary->setBackwardWords(m_bBackwardWords); // Add setter to dictionary
     m_bAdd = gameConfig["Add"].toBool();
     m_bSubtract = gameConfig["Subtract"].toBool();
     m_bTimeGameLost = gameConfig["TimeGameLost"].toBool();
@@ -312,7 +314,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     m_nPasses = 0;
     m_nPerformance = gameConfig["Performance"].isNull() ? 0 : gameConfig["Performance"].toUInt() + 1;
     m_pMoves.clear();
-    m_pMoves.append(sharedMove(new move(m_bIsFirstMove, m_pBoard, m_pDictionary)));
+    m_pMoves.append(sharedMove(new move(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords)));
     m_nCurrentMove = 0;
     m_nCurrentPlayer = 0;
 
@@ -476,7 +478,7 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
     doUpdateRack();
 
     //new empty move
-    m_pMoves.append( sharedMove(new move(m_bIsFirstMove, m_pBoard, m_pDictionary)) );
+    m_pMoves.append( sharedMove(new move(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords)) );
 
     //increase currentmove and currentplayer
     m_nCurrentMove++;
@@ -1176,7 +1178,7 @@ void GamePlay::computeMove()
 {
     resetPieces(); //return previously placed pieces
     m_bIsComputing = true;  emit isComputingChanged();
-    m_pComputeMove->run( m_bIsFirstMove, m_pBoard, m_pRackModel, m_pDictionary, m_nScrabbleBonus );
+    m_pComputeMove->run( m_bIsFirstMove, m_pBoard, m_pRackModel, m_pDictionary, m_nScrabbleBonus, m_bBackwardWords );
     m_bIsComputing = false; emit isComputingChanged();
     //feedback
     if (m_bIsHistory || (m_lPlayerNames[m_nCurrentPlayer] != "Computer"))
@@ -1490,6 +1492,8 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         QVariantList aList;
         aList = settings.value("fieldtypes").toList();
         m_pBoard->initialize(aList, bIs3D);
+        m_pBoard->setBackwardWords(m_bBackwardWords);
+        m_pDictionary->setBackwardWords(m_bBackwardWords);
         m_pBoardModel->reset();
         if (bIs3D) m_pCubeModel->updateSquare();
         emit boardSizeChanged();
@@ -1538,7 +1542,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
 
         m_pMoves.clear();
         //initialize game
-        m_pMoves.append(sharedMove(new move(m_bIsFirstMove, m_pBoard, m_pDictionary)));
+        m_pMoves.append(sharedMove(new move(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords)));
 
         Letter aLetter;
         m_nMoveTime = 0; //zero at beginning

@@ -21,7 +21,8 @@ public:
              board* aBoard,
              rackmodel* aRack,
              dictionary* aDictionary,
-             int aScrabbleBonus);
+             int aScrabbleBonus,
+             bool aBackwardWords);
     void markLettersForExchange(rackmodel* aRack);
     sharedMove result(int index) { return m_pMoves[index]; }
     void clear();
@@ -59,7 +60,8 @@ public:
                 board* aBoard,
                 rackmodel* aRack,
                 dictionary* aDictionary,
-                int aScrabbleBonus);
+                int aScrabbleBonus,
+                bool aBackwardWords);
     ~computeWord();
 #ifdef threaded
     void run() override;
@@ -75,6 +77,7 @@ private:
     rackmodel* m_pRack;
     dictionary* m_pDictionary;
     bool m_bIsFirstMove;
+    bool m_bBackwardWords;
     int m_nColRow;
     int m_nOrientation;
     int m_nScrabbleBonus;

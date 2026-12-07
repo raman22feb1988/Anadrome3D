@@ -29,6 +29,7 @@ board::board()
     m_nFieldSize = m_Fieldtypes.count();
     m_nActivePosition = 0;
     m_eActiveDimension = dmAbscissa;
+    m_bBackwardWords = false;
 }
 
 void board::initialize(const QVariantList fieldTypeArray, const bool Is3D)
@@ -67,6 +68,7 @@ void board::initialize(const board *aParentBoard, const int nMove)
     m_eActiveDimension = aParentBoard->m_eActiveDimension;
     m_nActivePosition = aParentBoard->m_nActivePosition;
     m_bIs3D = aParentBoard->m_bIs3D;
+    m_bBackwardWords = aParentBoard->m_bBackwardWords; // Ensure worker threads inherit the flag
 }
 
 FieldType board::getFieldtype(const int index)

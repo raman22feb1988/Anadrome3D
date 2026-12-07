@@ -1,12 +1,13 @@
 #include "move.h"
 
-move::move(bool IsFirstMove, board* aBoard, dictionary* aDictionary)
+move::move(bool IsFirstMove, board* aBoard, dictionary* aDictionary, bool aBackwardWords)
     : m_Dimension(dmAbscissa),
       m_PlacedLetters(0),
       m_Value(0),
       m_nBonusValue(0),
       m_IsFirstMove(IsFirstMove),
       m_IsScrabble(false),
+      m_bBackwardWords(aBackwardWords),
       m_pBoard(aBoard),
       m_pDictionary(aDictionary)
 {

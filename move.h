@@ -8,7 +8,7 @@
 class move
 {
 public:
-    move(bool IsFirstMove, board* aBoard, dictionary* aDictionary);
+    move(bool IsFirstMove, board* aBoard, dictionary* aDictionary, bool aBackwardWords = false);
 
     QString PlacedWord;
     QString ConnectedWords;
@@ -39,7 +39,7 @@ public:
     void setJokerLetter(const uint aWhere, const QString aWhat);//set Letter.What for Letter.IsJoker of m_PlacedLetters.last()
     void clear();
     QString reversedString(QString str);
-//    mpz_class factorial(unsigned int n);
+    // mpz_class factorial(unsigned int n);
 
 private:
     bool checkFirstMove();
@@ -60,6 +60,7 @@ private:
     unsigned int m_nBonusValue;
     bool m_IsFirstMove; // if true, checkFirstMove() && !checkConnection
     bool m_IsScrabble;
+    bool m_bBackwardWords;
 
     board* m_pBoard;
     dictionary* m_pDictionary;

@@ -83,6 +83,7 @@ public:
     void setActivePosition(int aPosition) { m_nActivePosition = aPosition; }
     QString getWordsAt(const int index); //comma delimited list of words (abscissa, ordinate, applicate) at this position
     QString reversedString(QString str);
+    void setBackwardWords(const bool aBackwardWords) { m_bBackwardWords = aBackwardWords; }
     // int getIndex(const int col, const int row);
 
 private:
@@ -93,4 +94,5 @@ private:
     Dimension m_eActiveDimension;
     int m_nActivePosition;
     bool m_bIs3D;
+    bool m_bBackwardWords = false;
 };

@@ -14,7 +14,7 @@
                         }
                     ],
                     "index": 0,
-                    "lineNumber": 30,
+                    "lineNumber": 31,
                     "name": "onComputeProgress",
                     "returnType": "void"
                 },
@@ -26,7 +26,7 @@
                         }
                     ],
                     "index": 1,
-                    "lineNumber": 31,
+                    "lineNumber": 32,
                     "name": "onComputeResults",
                     "returnType": "void"
                 }
@@ -41,14 +41,14 @@
                         }
                     ],
                     "index": 2,
-                    "lineNumber": 34,
+                    "lineNumber": 35,
                     "name": "doAddWord",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
                     "index": 3,
-                    "lineNumber": 35,
+                    "lineNumber": 36,
                     "name": "threadFinished",
                     "returnType": "void"
                 }
@@ -62,7 +62,7 @@
         },
         {
             "className": "computeWord",
-            "lineNumber": 49,
+            "lineNumber": 50,
             "object": true,
             "qualifiedClassName": "computeWord",
             "signals": [
@@ -75,14 +75,14 @@
                         }
                     ],
                     "index": 0,
-                    "lineNumber": 70,
+                    "lineNumber": 72,
                     "name": "onValidWord",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 1,
-                    "lineNumber": 71,
+                    "lineNumber": 73,
                     "name": "threadFinished",
                     "returnType": "void"
                 }

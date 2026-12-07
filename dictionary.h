@@ -40,6 +40,7 @@ public:
     // getter/setter used in ConfigDictionary
     void setCategoryChecked(const QString catName, const bool isChecked);
     bool getCategoryChecked(const QString catName) const;
+    void setBackwardWords(const bool aBackwardWords) { m_bBackwardWords = aBackwardWords; }
 
 signals:
     void onLoadingFinished(QString fileName);
@@ -68,6 +69,7 @@ private:
     //all different chars A..Z etc. contained in the dictionary
     QString m_sChars;
     QString m_sFileName;
+    bool m_bBackwardWords = false;
     //iterate over words to collect the m_sChars
     void charsFromWords();
     //true if word is found and category enabled;
