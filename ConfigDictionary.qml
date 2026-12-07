@@ -15,6 +15,7 @@ ListView {
     currentIndex: -1
 
     ScrollBar.vertical: ScrollBar { policy: Qt.ScrollBarAlwaysOn }
+    // onVisibleChanged: if (visible) positionViewAtBeginning()
 
     property string dictionaryName: "" //used via ScrConfig in ScrNewGame
     property string dictionaryFile: "" //used in ScrConfig to load/save config

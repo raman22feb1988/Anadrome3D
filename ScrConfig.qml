@@ -568,46 +568,73 @@ Window {
                 ScrollView {
                     id: scrollView
                     anchors.fill: parent
-                    contentWidth: currentConfigItem ? currentConfigItem.width : 0
-                    contentHeight: currentConfigItem ? currentConfigItem.height + 16 : 0
+                    clip: true
+                    contentWidth: scrollContent.implicitWidth
+                    contentHeight: scrollContent.implicitHeight + 16
 
-                    readonly property Item currentConfigItem: {
-                        switch (lView.currentIndex) {
-                            case 0: return configBoard
-                            case 1: return configLetter
-                            case 2: return configWordCheck
-                            case 3: return configTime
-                            case 4: return configRules
-                            default: return null
+                    property var tabScrollY: [0, 0, 0, 0, 0]
+                    property int lastTabIndex: 0
+
+                    Connections {
+                        target: lView
+                        function onCurrentIndexChanged() {
+                            if (!scrollView.contentItem) return
+                            if (scrollView.lastTabIndex >= 0 && scrollView.lastTabIndex < 5)
+                                scrollView.tabScrollY[scrollView.lastTabIndex] = scrollView.contentItem.contentY
+                            scrollView.lastTabIndex = lView.currentIndex
+                            if (lView.currentIndex >= 0 && lView.currentIndex < 5) {
+                                var targetY = scrollView.tabScrollY[lView.currentIndex]
+                                Qt.callLater(function() {
+                                    if (scrollView.contentItem)
+                                        scrollView.contentItem.contentY = targetY
+                                })
+                            }
                         }
                     }
 
-                    ConfigBoard {
-                        id: configBoard
-                        visible: lView.currentIndex === 0
-                    }
+                    Item {
+                        id: scrollContent
+                        implicitWidth: currentConfigItem ? currentConfigItem.implicitWidth : 0
+                        implicitHeight: currentConfigItem ? currentConfigItem.implicitHeight : 0
 
-                    ConfigLetter {
-                        id: configLetter
-                        visible: lView.currentIndex === 1
-                    }
+                        readonly property Item currentConfigItem: {
+                            switch (lView.currentIndex) {
+                                case 0: return configBoard
+                                case 1: return configLetter
+                                case 2: return configWordCheck
+                                case 3: return configTime
+                                case 4: return configRules
+                                default: return null
+                            }
+                        }
 
-                    ConfigWordCheck {
-                        id: configWordCheck
-                        visible: lView.currentIndex === 2
-                        defaultLetterSet: configLetter.cbLetterSet.currentIndex > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
-                    }
+                        ConfigBoard {
+                            id: configBoard
+                            visible: lView.currentIndex === 0
+                        }
 
-                    ConfigTime {
-                        id: configTime
-                        visible: lView.currentIndex === 3
-                        defaultLetterSet: configLetter.cbLetterSet.currentIndex > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
-                    }
+                        ConfigLetter {
+                            id: configLetter
+                            visible: lView.currentIndex === 1
+                        }
 
-                    ConfigRules {
-                        id: configRules
-                        visible: lView.currentIndex === 4
-                        defaultLetterSet: configLetter.cbLetterSet.currentIndex > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
+                        ConfigWordCheck {
+                            id: configWordCheck
+                            visible: lView.currentIndex === 2
+                            defaultLetterSet: configLetter.cbLetterSet.currentIndex > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
+                        }
+
+                        ConfigTime {
+                            id: configTime
+                            visible: lView.currentIndex === 3
+                            defaultLetterSet: configLetter.cbLetterSet.currentIndex > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
+                        }
+
+                        ConfigRules {
+                            id: configRules
+                            visible: lView.currentIndex === 4
+                            defaultLetterSet: configLetter.cbLetterSet.currentIndex > -1 ? configLetter.cbLetterSet.currentIndex : defaultLetterSet
+                        }
                     }
                 }
                 ConfigDictionary {

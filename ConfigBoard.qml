@@ -320,10 +320,10 @@ GridLayout {
                 }
             }
 
-            onWidthChanged: {
+            /* onWidthChanged: {
                 scrollView.contentHeight = configBoard.height + 50
-                // lbBonusFields.height = height
-            }
+                lbBonusFields.height = height
+            } */
         }
         InfoTip {
             Layout.alignment: Qt.AlignTop

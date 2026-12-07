@@ -12,6 +12,7 @@ ListView {
     delegate: locViewItem
     boundsMovement: Flickable.StopAtBounds
     currentIndex: -1
+    // onVisibleChanged: if (visible) positionViewAtBeginning()
 
     Menu {
         id: locContextMenu
