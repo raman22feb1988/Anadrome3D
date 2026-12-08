@@ -17,7 +17,7 @@ GridLayout {
         sbJokerPenalty.value = defaults.languages[defaultLetterSet].jokerPenalty
         cbChangeIsPass.checked = defaults.languages[defaultLetterSet].changeIsPass
         cbCambioSecco.checked = defaults.languages[defaultLetterSet].cambioSecco
-        cbBackwardWords.checked = defaults.languages[defaultLetterSet].backwardWords
+        cbBackwardWords.checked = defaults.languages[defaultLetterSet].cbBackwardWords
     }
 
     property alias sbPasses: sbPasses
