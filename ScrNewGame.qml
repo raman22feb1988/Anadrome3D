@@ -183,26 +183,28 @@ Dialog {
                 }
             }
             GridLayout {
-                id: glInfo
+                id: pnRight
                 columns: 2
-                columnSpacing: 8
-                rowSpacing: isMobileUI ? 4 : 6
-                Layout.fillWidth: true
+                rowSpacing: 6
+                Layout.alignment: Qt.AlignTop
+                Layout.fillWidth: isMobileUI
+
+                Label { Layout.columnSpan: 2; text: qsTr("Settings:"); font.bold: true }
 
                 Label { text: qsTr("Board:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
                 Label {
                     text: config.boardName
                     Layout.columnSpan: isMobileUI ? 1 : 2
-                    Layout.fillWidth: true
+                    Layout.fillWidth: isMobileUI
                     elide: Text.ElideRight
                     leftPadding: isMobileUI ? 0 : 12
                 }
 
-                Label { text: qsTr("Letter set:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
+                Label { text: qsTr("Letters:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
                 Label {
                     text: config.lettersetName
                     Layout.columnSpan: isMobileUI ? 1 : 2
-                    Layout.fillWidth: true
+                    Layout.fillWidth: isMobileUI
                     elide: Text.ElideRight
                     leftPadding: isMobileUI ? 0 : 12
                 }
@@ -211,7 +213,7 @@ Dialog {
                 Label {
                     text: config.dictionaryName
                     Layout.columnSpan: isMobileUI ? 1 : 2
-                    Layout.fillWidth: true
+                    Layout.fillWidth: isMobileUI
                     elide: Text.ElideRight
                     leftPadding: isMobileUI ? 0 : 12
                 }
@@ -219,12 +221,27 @@ Dialog {
                 Label { text: qsTr("Time control:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
                 Label {
                     text: config.timeControl === 0
-                          ? qsTr("No limit")
+                          ? qsTr("No time control")
                           : config.timeControl === 1
-                            ? qsTr("Per move (%1)").arg(config.timeControlValue)
-                            : qsTr("Per game (%1)").arg(config.timeControlValue)
+                            ? qsTr("Per Move") + " (" + getTimeString() + ")"
+                            : qsTr("Per Game") + " (" + getTimeString() + ")"
                     Layout.columnSpan: isMobileUI ? 1 : 2
-                    Layout.fillWidth: true
+                    Layout.fillWidth: isMobileUI
+                    elide: Text.ElideRight
+                    leftPadding: isMobileUI ? 0 : 12
+                }
+
+                Label { text: qsTr("Word check mode:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
+                Label {
+                    text: config.wordCheckMode === 0
+                          ? qsTr("Takeback")
+                          : config.wordCheckMode === 1
+                            ? qsTr("Poll")
+                            : qsTr("Challenge") + " (" +
+                              //: unit seconds
+                              config.wordCheckPeriod + qsTr("s") + ")"
+                    Layout.columnSpan: isMobileUI ? 1 : 2
+                    Layout.fillWidth: isMobileUI
                     elide: Text.ElideRight
                     leftPadding: isMobileUI ? 0 : 12
                 }
@@ -233,7 +250,7 @@ Dialog {
                 Label {
                     text: config.cambiosecco ? qsTr("Enabled") : qsTr("Disabled")
                     Layout.columnSpan: isMobileUI ? 1 : 2
-                    Layout.fillWidth: true
+                    Layout.fillWidth: isMobileUI
                     elide: Text.ElideRight
                     leftPadding: isMobileUI ? 0 : 12
                 }
@@ -242,7 +259,7 @@ Dialog {
                 Label {
                     text: config.backwardWords ? qsTr("Enabled") : qsTr("Disabled")
                     Layout.columnSpan: isMobileUI ? 1 : 2
-                    Layout.fillWidth: true
+                    Layout.fillWidth: isMobileUI
                     elide: Text.ElideRight
                     leftPadding: isMobileUI ? 0 : 12
                 }
