@@ -410,12 +410,14 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
         isPass = false;
     if (isPass) {
         m_nPasses++;
-        if (!bIsLoading && nExchange == 0)
-            resetPieces();
+        if (!bIsLoading) {
+            if (nExchange == 0)
+                resetPieces();
             emit placedValueChanged("0");
             m_pMsgModel->addMessage(tr("%1 passes the move.").arg(
                                         m_lPlayerNames[m_nCurrentPlayer]),
                                         static_cast<int>(m_nCurrentPlayer)); // <-- pass int index instead of QString name
+        }
     }
     else
         m_nPasses = 0;
@@ -1593,8 +1595,8 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     settings.endArray();
 
     if (settings.value("game/IsRunning").toBool() == false) {
-        if (m_pMoves.last()->PlacedWord.isEmpty())
-            m_nPasses++;
+        /* if (m_pMoves.last()->PlacedWord.isEmpty())
+            m_nPasses++; */
         nextPlayer(true, true); // adds final move first, then triggers doGameEnd() while m_nCurrentPlayer is still accurate
     }
     if (m_bIsRunning)
