@@ -1407,7 +1407,9 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
 
     settings.beginGroup("extra");
     {
-        settings.setValue("letterset",m_pDictionary->getLetterSet());
+        settings.setValue("letterset", m_pDictionary->getLetterSet());
+        settings.setValue("dictionary", m_pDictionary->fileName());
+        settings.setValue("categories", m_pDictionary->getCheckedCategories());
     }
     settings.endGroup();
 
@@ -1613,13 +1615,31 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         emit activePositionChanged();
     }
 
+    QString sCategories;
     settings.beginGroup("extra");
     {
-        m_pDictionary->setLetterSet( settings.value("letterset").toString() );
+        const QString sDicFile = settings.value("dictionary").toString();
+        sCategories = settings.value("categories").toString();
+
+        if (!sDicFile.isEmpty() && (sDicFile != m_pDictionary->fileName())) {
+            loadDictionary(sDicFile, sCategories);
+        }
+        /* else if (!sCategories.isEmpty()) {
+            const QStringList catList = sCategories.split(",", Qt::SkipEmptyParts);
+            for (int i = 0; i < m_pDictionary->categoryCount(); i++); // or let syncConfigToUI update QML
+            for (const QString &catStr : catList) {
+                bool ok = false;
+                const int idx = catStr.toInt(&ok);
+                if (ok)
+                    m_pDictionary->setCategoryCheckedByIndex(idx, true);
+            }
+            m_pDicListModel->doReset();
+        } */
+        m_pDictionary->setLetterSet(settings.value("letterset").toString());
     }
     settings.endGroup();
 
-    syncConfigToUI(bIs3D, aRackSize); // <-- Syncs loaded game rules to QML ScrConfig
+    syncConfigToUI(bIs3D, aRackSize, sCategories); // <-- Syncs loaded game rules to QML ScrConfig
 
     doSelectedMoveChanged(-1);
     if (m_bIsConnected)
@@ -1677,7 +1697,7 @@ QString GamePlay::getValidWords(QString aString)
     return aList.join(",");
 }
 
-void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize)
+void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize, const QString &categories)
 {
     QVariantMap configData;
     configData["rb3D"] = bIs3D ? "true" : "false";
@@ -1737,6 +1757,9 @@ void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize)
         if (i > 0)
             configData[QString("comp%1").arg(i + 1)] = (m_lPlayerNames[i] == "Computer") ? "true" : "false";
     }
+
+    configData["dictionary"] = m_pDictionary->fileName();
+    configData["categories"] = categories.isEmpty() ? m_pDictionary->getCheckedCategories() : categories;
 
     emit applyConfig(configData);
 }

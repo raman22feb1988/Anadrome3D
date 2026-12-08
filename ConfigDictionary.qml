@@ -32,19 +32,21 @@ ListView {
           + not necessary in local mode since loading the dictionary also applies
             the categories
         **/
-        function setCategories(aCategories) {
-            var catList = Array.isArray(aCategories)
+        var catList = Array.isArray(aCategories)
                           ? aCategories.map(String)
                           : (aCategories !== "" ? String(aCategories).split(",") : [])
 
-            for (var i = 0; i < dictionaryCategories.length; i++) {
-                // Index 0 is always the standard/default category; also check if i or category name is in catList
-                var isChecked = (i === 0)
-                                || (catList.indexOf(String(i)) > -1)
-                                || (catList.indexOf(dictionaryCategories[i]) > -1)
-                GamePlay.setCategoryChecked(dictionaryCategories[i], isChecked, true)
-            }
+        for (var i = 0; i < dictionaryCategories.length; i++) {
+            // Index 0 is always the standard/default category; also check if i or category name is in catList
+            var isChecked = (i === 0)
+                            || (catList.indexOf(String(i)) > -1)
+                            || (catList.indexOf(dictionaryCategories[i]) > -1)
+            GamePlay.setCategoryChecked(dictionaryCategories[i], isChecked, i === dictionaryCategories.length - 1)
         }
+        /* Force category checkboxes in the expanded row to re-evaluate checked state
+        var prevIndex = dictView.currentIndex
+        dictView.currentIndex = -1
+        dictView.currentIndex = prevIndex */
     }
 
     Connections {
