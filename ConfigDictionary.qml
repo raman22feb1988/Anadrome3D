@@ -21,10 +21,10 @@ ListView {
     property string dictionaryFile: "" //used in ScrConfig to load/save config
     property var dictionaryCategories: [] //used in ScrConfig to load/save config; must not be a string!
     property string letterDistribution: "" //submitted to configLetter setLetterSet() in msgDlg()
-    property string pendingExcludedCat: ""
+    property var pendingExcludedCat: null
 
     function applyExcludedCategories(excludedStr) {
-        var excludedList = (excludedStr !== undefined && excludedStr !== "")
+        var excludedList = (excludedStr !== undefined && excludedStr !== null && excludedStr !== "")
                            ? String(excludedStr).split(",").map(function(s) { return s.trim() })
                            : []
 
@@ -81,9 +81,9 @@ ListView {
                 messageDialog.open()
 
             dictionaryCategories = dicInfo.categories
-            if (pendingExcludedCat !== "") {
+            if (pendingExcludedCat !== null) {
                 applyExcludedCategories(pendingExcludedCat)
-                pendingExcludedCat = ""
+                pendingExcludedCat = null
             }
         }
     }

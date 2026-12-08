@@ -224,7 +224,7 @@ Window {
         isApplyingConfig = true
         try {
             function getConfigValue(key, def) {
-                return configData[key] || def
+                return configData[key] !== undefined ? configData[key] : def
             }
 
             //board
@@ -347,6 +347,15 @@ Window {
                 configDictionary.setCategories(
                             aCategories) // same dictionary name but different categories in network mode
             // defaultLetterSet = parseInt(getConfigValue("cbLetterSet", 1))
+
+            // If no saved categories exist (first launch), apply excludedCat for the default letter set:
+            if (configData["categories"] === undefined && configLetter.cbLetterSet.currentIndex >= 0) {
+                var excluded = defaults.languages[configLetter.cbLetterSet.currentIndex].excludedCat
+                if (aFileName !== configDictionary.dictionaryFile)
+                    configDictionary.pendingExcludedCat = excluded
+                else
+                    configDictionary.applyExcludedCategories(excluded)
+            }
         } finally {
             isApplyingConfig = false
         }
