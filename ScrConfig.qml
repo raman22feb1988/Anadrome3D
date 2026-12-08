@@ -56,6 +56,7 @@ Window {
     property string boardName: configBoard.boardName
     property string lettersetName: configLetter.getLetterSetName()
     property string dictionaryName: configDictionary.dictionaryName
+    // property int defaultLetterSet: 1
     Component.onCompleted: {
         //fill color names with random color values and reset later to the default
         var cNames = [qsTr("Start"), qsTr("Regular"), qsTr("Double letter"), qsTr(
@@ -268,7 +269,7 @@ Window {
 
         //letters
         configLetter.cbLetterSet.currentIndex = -1
-        configLetter.cbLetterSet.currentIndex = getConfigValue("cbLetterSet", 0)
+        configLetter.cbLetterSet.currentIndex = getConfigValue("cbLetterSet", 1)
         //load letter set before dictionary to suppress warning of different letter sets
         if (configLetter.cbLetterSet.currentIndex === -1) {
             var aLetters = []
@@ -341,6 +342,7 @@ Window {
         else
             configDictionary.setCategories(
                         aCategories) // same dictionary name but different categories in network mode
+        // defaultLetterSet = parseInt(getConfigValue("cbLetterSet", 1))
     }
 
     ListModel {
