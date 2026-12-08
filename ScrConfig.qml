@@ -206,8 +206,8 @@ Window {
         var selectedCategories = []
         for (i = 0; i < dictionaryCategories.length; i++)
             if (GamePlay.getCategoryChecked(dictionaryCategories[i]))
-                selectedCategories.push(dictionaryCategories[i])
-        configData["categories"] = selectedCategories.toString()
+                selectedCategories.push(i)
+        configData["categories"] = selectedCategories.join(",")
         return configData
     }
     function saveConfig(fileName) {

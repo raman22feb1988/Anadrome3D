@@ -19,7 +19,7 @@ ListView {
 
     property string dictionaryName: "" //used via ScrConfig in ScrNewGame
     property string dictionaryFile: "" //used in ScrConfig to load/save config
-    property string dictionaryCategories: "" //used in ScrConfig to load/save config; must not be a string!
+    property var dictionaryCategories: [] //used in ScrConfig to load/save config; must not be a string!
     property string letterDistribution: "" //submitted to configLetter setLetterSet() in msgDlg()
 
     function setCategories(aCategories) {
@@ -32,9 +32,18 @@ ListView {
           + not necessary in local mode since loading the dictionary also applies
             the categories
         **/
-        for (var i = 0; i < dictionaryCategories.length; i++) {
-            var isChecked = aCategories.indexOf(dictionaryCategories[i]) > -1
-            GamePlay.setCategoryChecked(dictionaryCategories[i], isChecked, true)
+        function setCategories(aCategories) {
+            var catList = Array.isArray(aCategories)
+                          ? aCategories.map(String)
+                          : (aCategories !== "" ? String(aCategories).split(",") : [])
+
+            for (var i = 0; i < dictionaryCategories.length; i++) {
+                // Index 0 is always the standard/default category; also check if i or category name is in catList
+                var isChecked = (i === 0)
+                                || (catList.indexOf(String(i)) > -1)
+                                || (catList.indexOf(dictionaryCategories[i]) > -1)
+                GamePlay.setCategoryChecked(dictionaryCategories[i], isChecked, true)
+            }
         }
     }
 

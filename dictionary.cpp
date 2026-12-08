@@ -170,9 +170,15 @@ void dictionary::doLoad(QString fileName, QString categories)
             aCatInfo.enabled = true;
             m_CategoryNames.insert(0, aCatInfo);
         }
-        QStringList cat = categories.split(",");
-        for (int i = 0; i < cat.count(); i++)
-            setCategoryChecked(cat[i], true);
+        const QStringList cat = categories.split(",", Qt::SkipEmptyParts);
+        for (int i = 0; i < cat.count(); i++) {
+            bool ok = false;
+            const int catIndex = cat[i].toInt(&ok);
+            if (ok && catIndex >= 0 && catIndex < m_CategoryNames.count())
+                m_CategoryNames[catIndex].enabled = true;
+            else
+                setCategoryChecked(cat[i], true);
+        }
 
         emit onLoadingFinished(m_sFileName);
     }
