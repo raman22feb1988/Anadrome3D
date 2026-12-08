@@ -117,7 +117,7 @@ ColumnLayout {
             SpinBox {
                 id: sbBestMoveSpinner
                 to: GamePlay.computeResults
-                enabled: to > 0
+                enabled: (GamePlay.isRunning || GamePlay.isHistory) && (to > 0)
                 editable: true
                 onValueChanged: GamePlay.placeBestMove(value)
                 onToChanged: value = 0

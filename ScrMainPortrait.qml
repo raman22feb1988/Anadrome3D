@@ -65,7 +65,7 @@ ColumnLayout {
                 }
                 Label {
                     id: lbSpinBox
-                    enabled: spinner.max > 0
+                    enabled: (GamePlay.isRunning || GamePlay.isHistory) && (spinner.max > 0)
                     width: 50
                     height: 38
                     font.pixelSize: 20
