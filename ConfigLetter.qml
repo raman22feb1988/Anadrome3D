@@ -113,6 +113,17 @@ GridLayout {
                         = defaults.languages[currentIndex].readingDirection === Qt.LeftToRight
                 rbReadingDirectionRTL.checked
                         = defaults.languages[currentIndex].readingDirection === Qt.RightToLeft
+
+                if (!config.isApplyingConfig) {
+                    var targetDic = defaults.languages[currentIndex].dicFile
+                    var excludedCat = defaults.languages[currentIndex].excludedCat
+                    if (targetDic !== "" && configDictionary.dictionaryFile === targetDic) {
+                        configDictionary.applyExcludedCategories(excludedCat)
+                    } else if (targetDic !== "") {
+                        configDictionary.pendingExcludedCat = excludedCat
+                        GamePlay.loadDictionary(targetDic, "")
+                    }
+                }
             }
         }
     }

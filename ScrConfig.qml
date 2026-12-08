@@ -56,6 +56,7 @@ Window {
     property string boardName: configBoard.boardName
     property string lettersetName: configLetter.getLetterSetName()
     property string dictionaryName: configDictionary.dictionaryName
+    property bool isApplyingConfig: false
     // property int defaultLetterSet: 1
     Component.onCompleted: {
         //fill color names with random color values and reset later to the default
@@ -218,131 +219,146 @@ Window {
         //reset calls applyConfig({})
         applyConfig(GamePlay.loadConfig(fileName))
     }
+    // Wrap applyConfig(configData) in try / finally:
     function applyConfig(configData) {
-        function getConfigValue(key, def) {
-            return configData[key] || def
-        }
+        isApplyingConfig = true
+        try {
+            function getConfigValue(key, def) {
+                return configData[key] !== undefined ? configData[key] : def
+            }
 
-        //board
-        configBoard.cbMarkers.checked = getConfigValue("cbMarkers",
-                                                       "true") === "true"
-        if (getConfigValue("rb3D", "false") === "true")
-            configBoard.rb3D.checked = true
-        else
-            configBoard.rb2D.checked = true
-        board = []
-        board = getConfigValue(
-                    "board",
-                    "6,1,1,2,1,1,1,6,1,1,1,2,1,1,6,1,5,1,1,1,3,1,1,1,3,1,1,1,5,1,1,1,5,1,1,1,2,1,2,1,1,1,5,1,1,2,1,1,5,1,1,1,2,1,1,1,5,1,1,2,1,1,1,1,5,1,1,1,1,1,5,1,1,1,1,1,3,1,1,1,3,1,1,1,3,1,1,1,3,1,1,1,2,1,1,1,2,1,2,1,1,1,2,1,1,6,1,1,2,1,1,1,0,1,1,1,2,1,1,6,1,1,2,1,1,1,2,1,2,1,1,1,2,1,1,1,3,1,1,1,3,1,1,1,3,1,1,1,3,1,1,1,1,1,5,1,1,1,1,1,5,1,1,1,1,2,1,1,5,1,1,1,2,1,1,1,5,1,1,2,1,1,5,1,1,1,2,1,2,1,1,1,5,1,1,1,5,1,1,1,3,1,1,1,3,1,1,1,5,1,6,1,1,2,1,1,1,6,1,1,1,2,1,1,6").split(
-                    ",").map(function (t) {
-                        return parseInt(t)
-                    })
-        configBoard.checkDefault()
-        if (configBoard.rb2D.checked)
-            configBoard.sbSize.value = Math.sqrt(config.board.length)
-        else
-            configBoard.sbSize.value = Math.round(Math.cbrt(
-                                                      config.board.length))
-        var aColors = getConfigValue("colors", "#c0c0c0,#a3a3a3,#6ab6dc,#1b8cc5,#105172,
-        #dc6ad3,#c51bb7,#72106a,#6adc6a,#1bc51b,#1b1bc5,#107210,#6a6adc,#101072,#7d7d7d,
-        #dc6a6a,#c51b1b,#721010,#dcdc6a,#c5c51b,#727210,#363636,#eec9a5,#eeeea5,#c9eea5,
-        #a5eea5,#a5eec9,#a5eeee,#a5c9ee,#a5a5ee,#c9a5ee,#eea5ee,#eea5c9,#f0f0f0,#a36adc,
-        #701bc5,#411072,#6adcb6,#1bc58c,#107251,#000000,#ffff00").split(",")
-        if (scrColors.count === aColors.length) {
-            for (var i = 0; i < scrColors.count; ++i)
-                scrColors.setProperty(i, "itemColor",
-                                      Qt.color(aColors[i].trim()))
-        } else
-            console.warn("Unexpected number of colors in configuration")
+            //board
+            configBoard.cbMarkers.checked = getConfigValue("cbMarkers",
+                                                           "true") === "true"
+            if (getConfigValue("rb3D", "false") === "true")
+                configBoard.rb3D.checked = true
+            else
+                configBoard.rb2D.checked = true
+            board = []
+            board = getConfigValue(
+                        "board",
+                        "6,1,1,2,1,1,1,6,1,1,1,2,1,1,6,1,5,1,1,1,3,1,1,1,3,1,1,1,5,1,1,1,5,1,1,1,2,1,2,1,1,1,5,1,1,2,1,1,5,1,1,1,2,1,1,1,5,1,1,2,1,1,1,1,5,1,1,1,1,1,5,1,1,1,1,1,3,1,1,1,3,1,1,1,3,1,1,1,3,1,1,1,2,1,1,1,2,1,2,1,1,1,2,1,1,6,1,1,2,1,1,1,0,1,1,1,2,1,1,6,1,1,2,1,1,1,2,1,2,1,1,1,2,1,1,1,3,1,1,1,3,1,1,1,3,1,1,1,3,1,1,1,1,1,5,1,1,1,1,1,5,1,1,1,1,2,1,1,5,1,1,1,2,1,1,1,5,1,1,2,1,1,5,1,1,1,2,1,2,1,1,1,5,1,1,1,5,1,1,1,3,1,1,1,3,1,1,1,5,1,6,1,1,2,1,1,1,6,1,1,1,2,1,1,6").split(
+                        ",").map(function (t) {
+                            return parseInt(t)
+                        })
+            configBoard.checkDefault()
+            if (configBoard.rb2D.checked)
+                configBoard.sbSize.value = Math.sqrt(config.board.length)
+            else
+                configBoard.sbSize.value = Math.round(Math.cbrt(
+                                                          config.board.length))
+            var aColors = getConfigValue("colors", "#c0c0c0,#a3a3a3,#6ab6dc,#1b8cc5,#105172,
+            #dc6ad3,#c51bb7,#72106a,#6adc6a,#1bc51b,#1b1bc5,#107210,#6a6adc,#101072,#7d7d7d,
+            #dc6a6a,#c51b1b,#721010,#dcdc6a,#c5c51b,#727210,#363636,#eec9a5,#eeeea5,#c9eea5,
+            #a5eea5,#a5eec9,#a5eeee,#a5c9ee,#a5a5ee,#c9a5ee,#eea5ee,#eea5c9,#f0f0f0,#a36adc,
+            #701bc5,#411072,#6adcb6,#1bc58c,#107251,#000000,#ffff00").split(",")
+            if (scrColors.count === aColors.length) {
+                for (var i = 0; i < scrColors.count; ++i)
+                    scrColors.setProperty(i, "itemColor",
+                                          Qt.color(aColors[i].trim()))
+            } else
+                console.warn("Unexpected number of colors in configuration")
 
-        aColors = getConfigValue("playercolors",
-                                 "#ff0000,#00ff00,#0000ff,#a77a00").split(",")
-        if (scrPlayerColors.count === aColors.length) {
-            for (i = 0; i < scrPlayerColors.count; ++i)
-                scrPlayerColors.setProperty(i, "itemColor",
-                                            Qt.color(aColors[i].trim()))
-        } else
-            console.warn("Unexpected number of player colors in configuration")
+            aColors = getConfigValue("playercolors",
+                                     "#ff0000,#00ff00,#0000ff,#a77a00").split(",")
+            if (scrPlayerColors.count === aColors.length) {
+                for (i = 0; i < scrPlayerColors.count; ++i)
+                    scrPlayerColors.setProperty(i, "itemColor",
+                                                Qt.color(aColors[i].trim()))
+            } else
+                console.warn("Unexpected number of player colors in configuration")
 
-        configBoard.cbPlayerColors.checked = getConfigValue("cbPlayerColors",
-                                                            "true") === "true"
+            configBoard.cbPlayerColors.checked = getConfigValue("cbPlayerColors",
+                                                                "true") === "true"
 
-        //letters
-        configLetter.cbLetterSet.currentIndex = -1
-        configLetter.cbLetterSet.currentIndex = getConfigValue("cbLetterSet", 1)
-        //load letter set before dictionary to suppress warning of different letter sets
-        if (configLetter.cbLetterSet.currentIndex === -1) {
-            var aLetters = []
-            aLetters = getConfigValue("cbLetterSetData", "").split(",")
-            if (aLetters.length > 0)
-                configLetter.setLetterSet(aLetters)
-        }
+            //letters
+            configLetter.cbLetterSet.currentIndex = -1
+            configLetter.cbLetterSet.currentIndex = getConfigValue("cbLetterSet", 1)
+            //load letter set before dictionary to suppress warning of different letter sets
+            if (configLetter.cbLetterSet.currentIndex === -1) {
+                var aLetters = []
+                aLetters = getConfigValue("cbLetterSetData", "").split(",")
+                if (aLetters.length > 0)
+                    configLetter.setLetterSet(aLetters)
+            }
 
-        configLetter.sbJoker.value = getConfigValue("sbJokers", 2)
-        configLetter.sbPieces.value = getConfigValue("sbPieces", 7)
-        configLetter.sbRandoms.value = getConfigValue("sbRandoms", 0)
-        configLetter.rbReadingDirectionLTR.checked = getConfigValue(
-                    "rbReadingDirectionLTR", "true") === "true"
-        configLetter.rbReadingDirectionRTL.checked = getConfigValue(
-                    "rbReadingDirectionLTR", "true") !== "true"
+            configLetter.sbJoker.value = getConfigValue("sbJokers", 2)
+            configLetter.sbPieces.value = getConfigValue("sbPieces", 7)
+            configLetter.sbRandoms.value = getConfigValue("sbRandoms", 0)
+            configLetter.rbReadingDirectionLTR.checked = getConfigValue(
+                        "rbReadingDirectionLTR", "true") === "true"
+            configLetter.rbReadingDirectionRTL.checked = getConfigValue(
+                        "rbReadingDirectionLTR", "true") !== "true"
 
-        //configWordCheck
-        configWordCheck.rbTakeback.checked = getConfigValue("rbTakeback",
-                                                            "true") === "true"
-        configWordCheck.rbPoll.checked = getConfigValue("rbPoll",
-                                                        "false") === "true"
-        configWordCheck.rbChallenge.checked = getConfigValue("rbChallenge",
-                                                             "false") === "true"
-        configWordCheck.sbPeriod.value = getConfigValue("sbPeriod", 10)
-        configWordCheck.sbPenalty.value = getConfigValue("sbPenalty", 10)
-        configWordCheck.sbBonus.value = getConfigValue("sbBonus", 0)
-        configWordCheck.cbClabbers.checked = getConfigValue("cbClabbers",
+            //configWordCheck
+            configWordCheck.rbTakeback.checked = getConfigValue("rbTakeback",
+                                                                "true") === "true"
+            configWordCheck.rbPoll.checked = getConfigValue("rbPoll",
                                                             "false") === "true"
+            configWordCheck.rbChallenge.checked = getConfigValue("rbChallenge",
+                                                                 "false") === "true"
+            configWordCheck.sbPeriod.value = getConfigValue("sbPeriod", 10)
+            configWordCheck.sbPenalty.value = getConfigValue("sbPenalty", 10)
+            configWordCheck.sbBonus.value = getConfigValue("sbBonus", 0)
+            configWordCheck.cbClabbers.checked = getConfigValue("cbClabbers",
+                                                                "false") === "true"
 
-        //time
-        configTime.rbNoLimit.checked = getConfigValue("rbNoLimit",
-                                                      "false") === "true"
-        configTime.rbPerMove.checked = getConfigValue("rbPerMove",
-                                                      "false") === "true"
-        configTime.tiPerMove.text = getConfigValue("tiPerMove", "0:01:00")
-        configTime.rbPerGame.checked = getConfigValue("rbPerGame",
-                                                      "true") === "true"
-        configTime.tiPerGame.text = getConfigValue("tiPerGame", "0:50:00")
-        configTime.rbGameEnd.checked = getConfigValue("rbGameEnd",
-                                                      "false") === "true"
-        configTime.rbPenalty.checked = getConfigValue("rbPenalty",
-                                                      "true") === "true"
-        configTime.sbPenaltyPoints.value = getConfigValue("sbPenaltyPoints", 10)
-        configTime.sbPenaltyCount.value = getConfigValue("sbPenaltyCount", 10)
-        configTime.cbGameEnd.checked = getConfigValue("cbGameEnd",
-                                                      "true") === "true"
-
-        //rules
-        configRules.sbPasses.value = getConfigValue("sbPasses", 3)
-        configRules.sbBingo.value = getConfigValue("sbBingo", 50)
-        configRules.sbGameEnd.value = getConfigValue("sbGameEnd", 0)
-        configRules.sbJokerPenalty.value = getConfigValue("sbJokerPenalty", 0)
-        configRules.cbAddLetters.checked = getConfigValue("cbAddLetters",
+            //time
+            configTime.rbNoLimit.checked = getConfigValue("rbNoLimit",
+                                                          "false") === "true"
+            configTime.rbPerMove.checked = getConfigValue("rbPerMove",
+                                                          "false") === "true"
+            configTime.tiPerMove.text = getConfigValue("tiPerMove", "0:01:00")
+            configTime.rbPerGame.checked = getConfigValue("rbPerGame",
                                                           "true") === "true"
-        configRules.cbSubtractLetters.checked = getConfigValue(
-                    "cbSubtractLetters", getConfigValue("cbSubstractLetters", "true")) === "true"
-        configRules.cbChangeIsPass.checked = getConfigValue("cbChangeIsPass",
-                                                            "false") === "true"
-        configRules.cbCambioSecco.checked = getConfigValue("cbCambioSecco",
-                                                           "false") === "true"
-        configRules.cbBackwardWords.checked = getConfigValue("cbBackwardWords",
-                                                            "false") === "true"
-        configRules.slPerformance.value = getConfigValue("slPerformance", 10)
+            configTime.tiPerGame.text = getConfigValue("tiPerGame", "0:50:00")
+            configTime.rbGameEnd.checked = getConfigValue("rbGameEnd",
+                                                          "false") === "true"
+            configTime.rbPenalty.checked = getConfigValue("rbPenalty",
+                                                          "true") === "true"
+            configTime.sbPenaltyPoints.value = getConfigValue("sbPenaltyPoints", 10)
+            configTime.sbPenaltyCount.value = getConfigValue("sbPenaltyCount", 10)
+            configTime.cbGameEnd.checked = getConfigValue("cbGameEnd",
+                                                          "true") === "true"
 
-        // dictionary
-        var aFileName = getConfigValue("dictionary", "")
-        var aCategories = getConfigValue("categories", "")
-        if (aFileName !== configDictionary.dictionaryFile)
-            GamePlay.loadDictionary(aFileName, aCategories)
-        else
-            configDictionary.setCategories(
-                        aCategories) // same dictionary name but different categories in network mode
-        // defaultLetterSet = parseInt(getConfigValue("cbLetterSet", 1))
+            //rules
+            configRules.sbPasses.value = getConfigValue("sbPasses", 3)
+            configRules.sbBingo.value = getConfigValue("sbBingo", 50)
+            configRules.sbGameEnd.value = getConfigValue("sbGameEnd", 0)
+            configRules.sbJokerPenalty.value = getConfigValue("sbJokerPenalty", 0)
+            configRules.cbAddLetters.checked = getConfigValue("cbAddLetters",
+                                                              "true") === "true"
+            configRules.cbSubtractLetters.checked = getConfigValue(
+                        "cbSubtractLetters", getConfigValue("cbSubstractLetters", "true")) === "true"
+            configRules.cbChangeIsPass.checked = getConfigValue("cbChangeIsPass",
+                                                                "false") === "true"
+            configRules.cbCambioSecco.checked = getConfigValue("cbCambioSecco",
+                                                               "false") === "true"
+            configRules.cbBackwardWords.checked = getConfigValue("cbBackwardWords",
+                                                                "false") === "true"
+            configRules.slPerformance.value = getConfigValue("slPerformance", 10)
+
+            // dictionary
+            var aFileName = getConfigValue("dictionary", "")
+            var aCategories = getConfigValue("categories", "")
+            if (aFileName !== configDictionary.dictionaryFile)
+                GamePlay.loadDictionary(aFileName, aCategories)
+            else
+                configDictionary.setCategories(
+                            aCategories) // same dictionary name but different categories in network mode
+            // defaultLetterSet = parseInt(getConfigValue("cbLetterSet", 1))
+
+            // If no saved categories exist (first launch), apply excludedCat for the default letter set:
+            if (configData["categories"] === undefined && configLetter.cbLetterSet.currentIndex >= 0) {
+                var excluded = defaults.languages[configLetter.cbLetterSet.currentIndex].excludedCat
+                if (aFileName !== configDictionary.dictionaryFile)
+                    configDictionary.pendingExcludedCat = excluded
+                else
+                    configDictionary.applyExcludedCategories(excluded)
+            }
+        } finally {
+            isApplyingConfig = false
+        }
     }
 
     ListModel {

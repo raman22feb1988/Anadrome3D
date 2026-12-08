@@ -21,6 +21,19 @@ ListView {
     property string dictionaryFile: "" //used in ScrConfig to load/save config
     property var dictionaryCategories: [] //used in ScrConfig to load/save config; must not be a string!
     property string letterDistribution: "" //submitted to configLetter setLetterSet() in msgDlg()
+    property var pendingExcludedCat: null
+
+    function applyExcludedCategories(excludedStr) {
+        var excludedList = (excludedStr !== undefined && excludedStr !== null && excludedStr !== "")
+                           ? String(excludedStr).split(",").map(function(s) { return s.trim() })
+                           : []
+
+        for (var i = 0; i < dictionaryCategories.length; i++) {
+            // Index 0 (standard category) stays checked; indices in excludedList are unchecked, all others checked
+            var isChecked = (i === 0) || (excludedList.indexOf(String(i)) === -1)
+            GamePlay.setCategoryChecked(dictionaryCategories[i], isChecked, i === dictionaryCategories.length - 1)
+        }
+    }
 
     function setCategories(aCategories) {
         /**
@@ -66,6 +79,12 @@ ListView {
                  (config.visible === true) && // do not ask on initial loading
                  (letterDistribution !== "") )  // do not ask if nothing is stored
                 messageDialog.open()
+
+            dictionaryCategories = dicInfo.categories
+            if (pendingExcludedCat !== null) {
+                applyExcludedCategories(pendingExcludedCat)
+                pendingExcludedCat = null
+            }
         }
     }
     MessageDialog {
