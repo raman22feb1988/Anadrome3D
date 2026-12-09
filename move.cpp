@@ -1,4 +1,50 @@
 #include "move.h"
+#include <vector>
+
+namespace {
+const mpz_class& cachedFactorial(const unsigned int n)
+{
+    constexpr unsigned int MAX_FAC = 1200; // 1200! has 3,176 digits (~0.8 MB total)
+
+    static const std::vector<mpz_class> table = []() {
+        std::vector<mpz_class> v(MAX_FAC + 1);
+        v[0] = 1;
+        for (unsigned int i = 1; i <= MAX_FAC; ++i)
+            v[i] = v[i - 1] * i;
+        return v;
+    }();
+
+    if (n <= MAX_FAC)
+        return table[n];
+
+    thread_local mpz_class fallback;
+    mpz_fac_ui(fallback.get_mpz_t(), n);
+    return fallback;
+}
+
+const mpz_class& cachedPow(const unsigned int base, const unsigned int exp)
+{
+    constexpr unsigned int MAX_BASE = 200;
+    constexpr unsigned int MAX_EXP = 50;
+
+    static const std::vector<std::vector<mpz_class>> table = []() {
+        std::vector<std::vector<mpz_class>> t(MAX_BASE + 1, std::vector<mpz_class>(MAX_EXP + 1));
+        for (unsigned int b = 0; b <= MAX_BASE; ++b) {
+            t[b][0] = 1;
+            for (unsigned int e = 1; e <= MAX_EXP; ++e)
+                t[b][e] = t[b][e - 1] * b;
+        }
+        return t;
+    }();
+
+    if (base <= MAX_BASE && exp <= MAX_EXP)
+        return table[base][exp];
+
+    thread_local mpz_class fallback;
+    mpz_ui_pow_ui(fallback.get_mpz_t(), base, exp);
+    return fallback;
+}
+} // namespace
 
 move::move(bool IsFirstMove, board* aBoard, dictionary* aDictionary, bool aBackwardWords)
     : m_Dimension(dmAbscissa),
@@ -580,11 +626,12 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                       case ftDoubleLetter: aLetterBonus = aSingleLetterBonus * 2; break;
                       case ftTripleLetter: aLetterBonus = aSingleLetterBonus * 3; break;
                       case ftQuadrupleLetter: aLetterBonus = aSingleLetterBonus * 4; break;
-                      case ftLetterSquare: mpz_pow_ui(aLetterBonus.get_mpz_t(), aSingleLetterBonus.get_mpz_t(), 2); break;
-                      case ftFactorial: mpz_fac_ui(aLetterBonus.get_mpz_t(), m_pBoard->getLetter(z).getRevalue()); break;
+                      case ftLetterSquare: aLetterBonus = aSingleLetterBonus * aSingleLetterBonus; break;
+                      case ftFactorial: aLetterBonus = cachedFactorial(m_pBoard->getLetter(z).getRevalue()); break;
                       case ftPlus: aLetterBonus = aSingleLetterBonus + m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue(); break;
                       case ftTimes: aLetterBonus = aSingleLetterBonus * m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue(); break;
-                      case ftPower: mpz_pow_ui(aLetterBonus.get_mpz_t(), aSingleLetterBonus.get_mpz_t(), m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue()); break;
+                      case ftPower: aLetterBonus = cachedPow(m_pBoard->getLetter(z).getRevalue(),
+                                                   m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue()); break;
                       case ftMimic: aLetterBonus = m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue(); break;
                       case ftSum: aLetterBonus = aSum; break;
                       case ftDoubleWord: aLetterBonus = aSingleLetterBonus; aWordBonus += 2; break;
@@ -600,9 +647,21 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                         aValue *= aLetterBonus;
                 }
             }
-            mpz_class aPower;
-            mpz_pow_ui(aPower.get_mpz_t(), aValue.get_mpz_t(), std::max(aProduct, 1u));
-            m_Value += (aPower * std::max(aWordBonus, 1u)) + (std::pow(aWord.length(), 2) * aWordLengthSquare);
+
+            const unsigned int exponent = std::max(aProduct, 1u);
+            const unsigned int wordBonus = std::max(aWordBonus, 1u);
+            const auto len = static_cast<unsigned long>(aWord.length());
+            const unsigned long wordLengthBonus = len * len * aWordLengthSquare;
+
+            if (exponent == 1) {
+                m_Value += (aValue * wordBonus) + wordLengthBonus;
+            } else if (aValue >= 0 && aValue <= 200) {
+                m_Value += (cachedPow(static_cast<unsigned int>(aValue.get_ui()), exponent) * wordBonus) + wordLengthBonus;
+            } else {
+                mpz_class aPower;
+                mpz_pow_ui(aPower.get_mpz_t(), aValue.get_mpz_t(), exponent);
+                m_Value += (aPower * wordBonus) + wordLengthBonus;
+            }
         }
         else if (!m_bBackwardWords || m_pDictionary->isWordInDictionary(reversedString(aWord), &aIndex) != m_pDictionary->srMatch)
         {
