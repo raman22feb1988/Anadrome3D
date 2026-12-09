@@ -41,6 +41,7 @@ public:
     void setCategoryChecked(const QString catName, const bool isChecked);
     bool getCategoryChecked(const QString catName) const;
     void setBackwardWords(const bool aBackwardWords) { m_bBackwardWords = aBackwardWords; }
+    int categoryCount() const { return m_CategoryNames.count(); }
 
     QString getCheckedCategories() const {
         QStringList indices;
@@ -51,10 +52,10 @@ public:
         return indices.join(",");
     }
 
-    /* void setCategoryCheckedByIndex(const int index, const bool isChecked) {
+    void setCategoryCheckedByIndex(const int index, const bool isChecked) {
         if (index >= 0 && index < m_CategoryNames.count())
             m_CategoryNames[index].enabled = isChecked;
-    } */
+    }
 
 signals:
     void onLoadingFinished(QString fileName);

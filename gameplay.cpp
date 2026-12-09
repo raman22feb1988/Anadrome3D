@@ -1537,6 +1537,33 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     }
     settings.endArray();
 
+    QString sCategories;
+    settings.beginGroup("extra");
+    {
+        const QString sDicFile = settings.value("dictionary").toString();
+        if (!sDicFile.isEmpty() && (sDicFile != m_pDictionary->fileName())) {
+            m_pMsgModel->addMessage(tr("Game was played with another dictionary: %1.").arg(sDicFile));
+        } else {
+            sCategories = settings.value("categories").toString();
+            if (!sCategories.isEmpty()) {
+                // Reset all categories (index 0 stays enabled) and enable saved indices
+                for (int i = 1; i < m_pDictionary->categoryCount(); i++)
+                    m_pDictionary->setCategoryCheckedByIndex(i, false);
+
+                const QStringList catList = sCategories.split(",", Qt::SkipEmptyParts);
+                for (const QString &catStr : catList) {
+                    bool ok = false;
+                    const int idx = catStr.toInt(&ok);
+                    if (ok)
+                        m_pDictionary->setCategoryCheckedByIndex(idx, true);
+                }
+                m_pDicListModel->doReset();
+            }
+        }
+        m_pDictionary->setLetterSet(settings.value("letterset").toString());
+    }
+    settings.endGroup();
+
     m_bIsAccepted = true;
     int nMoves = settings.beginReadArray("moves");
     {
@@ -1614,30 +1641,6 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         setActivePosition(settings.value("ActivePosition").toInt());
         emit activePositionChanged();
     }
-
-    QString sCategories;
-    settings.beginGroup("extra");
-    {
-        const QString sDicFile = settings.value("dictionary").toString();
-        sCategories = settings.value("categories").toString();
-
-        if (!sDicFile.isEmpty() && (sDicFile != m_pDictionary->fileName())) {
-            loadDictionary(sDicFile, sCategories);
-        }
-        /* else if (!sCategories.isEmpty()) {
-            const QStringList catList = sCategories.split(",", Qt::SkipEmptyParts);
-            for (int i = 0; i < m_pDictionary->categoryCount(); i++); // or let syncConfigToUI update QML
-            for (const QString &catStr : catList) {
-                bool ok = false;
-                const int idx = catStr.toInt(&ok);
-                if (ok)
-                    m_pDictionary->setCategoryCheckedByIndex(idx, true);
-            }
-            m_pDicListModel->doReset();
-        } */
-        m_pDictionary->setLetterSet(settings.value("letterset").toString());
-    }
-    settings.endGroup();
 
     syncConfigToUI(bIs3D, aRackSize, sCategories); // <-- Syncs loaded game rules to QML ScrConfig
 

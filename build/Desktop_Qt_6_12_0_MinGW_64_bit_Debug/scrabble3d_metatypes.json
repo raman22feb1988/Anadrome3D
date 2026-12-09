@@ -120,7 +120,7 @@
                             }
                         ],
                         "index": 0,
-                        "lineNumber": 60,
+                        "lineNumber": 61,
                         "name": "onLoadingFinished",
                         "returnType": "void"
                     },
@@ -133,7 +133,7 @@
                             }
                         ],
                         "index": 1,
-                        "lineNumber": 61,
+                        "lineNumber": 62,
                         "name": "onProgress",
                         "returnType": "void"
                     },
@@ -146,7 +146,7 @@
                             }
                         ],
                         "index": 2,
-                        "lineNumber": 62,
+                        "lineNumber": 63,
                         "name": "onDownload",
                         "returnType": "void"
                     }
@@ -155,7 +155,7 @@
                     {
                         "access": "public",
                         "index": 3,
-                        "lineNumber": 65,
+                        "lineNumber": 66,
                         "name": "doClear",
                         "returnType": "void"
                     }
