@@ -22,7 +22,7 @@ const mpz_class& cachedFactorial(const unsigned int n)
     return fallback;
 }
 
-const mpz_class& cachedPow(const unsigned int base, const unsigned int exp)
+const mpz_class& cachedPower(const unsigned int base, const unsigned int exp)
 {
     constexpr unsigned int MAX_BASE = 200;
     constexpr unsigned int MAX_EXP = 50;
@@ -606,7 +606,7 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                       case ftFactorial: aLetterBonus = cachedFactorial(m_pBoard->getLetter(z).getRevalue()); break;
                       case ftPlus: aLetterBonus = aSingleLetterBonus + m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue(); break;
                       case ftTimes: aLetterBonus = aSingleLetterBonus * m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue(); break;
-                      case ftPower: aLetterBonus = cachedPow(m_pBoard->getLetter(z).getRevalue(),
+                      case ftPower: aLetterBonus = cachedPower(m_pBoard->getLetter(z).getRevalue(),
                                                    m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue()); break;
                       case ftMimic: aLetterBonus = m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue(); break;
                       case ftSum: aLetterBonus = aSum; break;
@@ -631,7 +631,7 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
             if (exponent == 1) {
                 m_Value += (aValue * wordBonus) + wordLengthBonus;
             } else if (aValue >= 0 && aValue <= 200) {
-                m_Value += (cachedPow(static_cast<unsigned int>(aValue.get_ui()), exponent) * wordBonus) + wordLengthBonus;
+                m_Value += (cachedPower(static_cast<unsigned int>(aValue.get_ui()), exponent) * wordBonus) + wordLengthBonus;
             } else {
                 mpz_class aPower;
                 mpz_pow_ui(aPower.get_mpz_t(), aValue.get_mpz_t(), exponent);
