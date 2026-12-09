@@ -521,7 +521,7 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                       case ftTen: aRevaluedLetter.setRevalue(10); break;
                       case ftFifty: aRevaluedLetter.setRevalue(50); break;
                       case ftHundred: aRevaluedLetter.setRevalue(100); break;
-                      case ftInverter: aRevaluedLetter.setRevalue(10 - aRevaluedLetter.Value); break;
+                      case ftInverter: aRevaluedLetter.setRevalue(std::max(10 - static_cast<int>(aRevaluedLetter.Value), 0)); break;
                       case ftPositionInAlphabet: aRevaluedLetter.setRevalue(aRevaluedLetter.What.front().toUpper().unicode() - 64); break;
                       case ftCeiling: aCeiling++; aRevaluedLetter.setRevalue(aRevaluedLetter.Value); break;
                       case ftFloor: aCeiling--; aRevaluedLetter.setRevalue(aRevaluedLetter.Value); break;
