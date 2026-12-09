@@ -460,14 +460,20 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
     bool aReviver = false;
     int aIndex;
 
+    const unsigned int wordLength = nlast - nfirst + 1;
+    std::vector<unsigned int> zIndices;
+    zIndices.reserve(wordLength);
+    // Populate zIndices, build aWord, and evaluate aReviver in a single pass
     for (unsigned int i = nfirst; i <= nlast; i++)
     {
+        unsigned int z = 0;
         switch (eDimension)
         {
         case dmAbscissa: z = m_pBoard->pointToWhere(Point3D(i, nStart.y(), nStart.z())); break;
         case dmOrdinate: z = m_pBoard->pointToWhere(Point3D(nStart.x(), i, nStart.z())); break;
         case dmApplicate: z = m_pBoard->pointToWhere(Point3D(nStart.x(), nStart.y(), i)); break;
         }
+        zIndices.push_back(z);
         aWord += m_pBoard->getLetter(z).What;
         aReviver |= (m_pBoard->getFieldtype(z) == ftReviver);
     }
@@ -494,14 +500,8 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
             unsigned int aMaximum = 0;
             Letter aLetter;
 
-            for (unsigned int i = nfirst; i <= nlast; i++)
+            for (const unsigned int z : zIndices)
             {
-                switch (eDimension)
-                {
-                case dmAbscissa: z = m_pBoard->pointToWhere(Point3D(i, nStart.y(), nStart.z())); break;
-                case dmOrdinate: z = m_pBoard->pointToWhere(Point3D(nStart.x(), i, nStart.z())); break;
-                case dmApplicate: z = m_pBoard->pointToWhere(Point3D(nStart.x(), nStart.y(), i)); break;
-                }
                 Letter aRevaluedLetter = m_pBoard->getLetter(z);
                 if (!aReviver && aRevaluedLetter.State == LetterState::lsPlaced)
                     aRevaluedLetter.setRevalue(aRevaluedLetter.Value);
@@ -542,14 +542,8 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
             if (aProduct > 0)
                 aValue = 1;
 
-            for (unsigned int i = nfirst; i <= nlast; i++)
+            for (const unsigned int z : zIndices)
             {
-                switch (eDimension)
-                {
-                case dmAbscissa: z = m_pBoard->pointToWhere(Point3D(i, nStart.y(), nStart.z())); break;
-                case dmOrdinate: z = m_pBoard->pointToWhere(Point3D(nStart.x(), i, nStart.z())); break;
-                case dmApplicate: z = m_pBoard->pointToWhere(Point3D(nStart.x(), nStart.y(), i)); break;
-                }
                 Letter aCategoryBonusLetter = m_pBoard->getLetter(z);
                 unsigned int aCategoryBonus = (aCeiling == 0 ? aCategoryBonusLetter.getRevalue() : (aCeiling > 0 ? aMaximum : 1));
                 switch (aCategoryBonusLetter.What.front().toUpper().unicode())
@@ -591,28 +585,11 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                 m_pBoard->setLetter(aCategoryBonusLetter);
             }
 
-            for (unsigned int i = nfirst; i <= nlast; i++)
+            for (unsigned int idx = 0; idx < wordLength; ++idx)
             {
-                switch (eDimension)
-                {
-                  case dmAbscissa: z = m_pBoard->pointToWhere(Point3D(i, nStart.y(), nStart.z())); break;
-                  case dmOrdinate: z = m_pBoard->pointToWhere(Point3D(nStart.x(), i, nStart.z())); break;
-                  case dmApplicate: z = m_pBoard->pointToWhere(Point3D(nStart.x(), nStart.y(), i)); break;
-                }
-                unsigned int next_z;
-                switch (eDimension)
-                {
-                    case dmAbscissa: next_z = m_pBoard->pointToWhere(Point3D(i == nlast ? nfirst : i + 1, nStart.y(), nStart.z())); break;
-                    case dmOrdinate: next_z = m_pBoard->pointToWhere(Point3D(nStart.x(), i == nlast ? nfirst : i + 1, nStart.z())); break;
-                    case dmApplicate: next_z = m_pBoard->pointToWhere(Point3D(nStart.x(), nStart.y(), i == nlast ? nfirst : i + 1)); break;
-                }
-                unsigned int previous_z;
-                switch (eDimension)
-                {
-                    case dmAbscissa: previous_z = m_pBoard->pointToWhere(Point3D(i == nfirst ? nlast : i - 1, nStart.y(), nStart.z())); break;
-                    case dmOrdinate: previous_z = m_pBoard->pointToWhere(Point3D(nStart.x(), i == nfirst ? nlast : i - 1, nStart.z())); break;
-                    case dmApplicate: previous_z = m_pBoard->pointToWhere(Point3D(nStart.x(), nStart.y(), i == nfirst ? nlast : i - 1)); break;
-                }
+                const unsigned int z = zIndices[idx];
+                const unsigned int next_z = zIndices[(idx + 1) % wordLength];
+                const unsigned int previous_z = zIndices[(idx + wordLength - 1) % wordLength];
                 if (!aReviver && m_pBoard->getLetter(z).State == LetterState::lsPlaced)
                     if (aProduct == 0)
                         aValue += m_pBoard->getLetter(z).getRevalue();
@@ -650,8 +627,7 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
 
             const unsigned int exponent = std::max(aProduct, 1u);
             const unsigned int wordBonus = std::max(aWordBonus, 1u);
-            const auto len = static_cast<unsigned long>(aWord.length());
-            const unsigned long wordLengthBonus = len * len * aWordLengthSquare;
+            const unsigned long wordLengthBonus = static_cast<unsigned long>(wordLength) * wordLength * aWordLengthSquare;
 
             if (exponent == 1) {
                 m_Value += (aValue * wordBonus) + wordLengthBonus;
