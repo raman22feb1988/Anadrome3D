@@ -456,7 +456,6 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
             break;
     }
 
-    unsigned int z = 0;
     bool aReviver = false;
     int aIndex;
 
