@@ -286,8 +286,8 @@ bool computeWord::hasNeighbors(const QString sWord, const int nBoardPos, const i
                 if (m_pBoard->getLetter(aPoint).State != LetterState::lsEmpty)
                     return true;
             }
-            if (nBoardPos + aWordLength < m_pBoard->getBoardSize() - 1) {
-                aPoint = m_pBoard->pos3D((nBoardPos + aWordLength + 1) * aBoardSize + nColRow); //right of the word
+            if (nBoardPos + aWordLength < aBoardSize) {
+                aPoint = m_pBoard->pos3D((nBoardPos + aWordLength) * aBoardSize + nColRow); //right of the word
                 if (m_pBoard->getLetter(aPoint).State != LetterState::lsEmpty)
                     return true;
             }
@@ -297,8 +297,8 @@ bool computeWord::hasNeighbors(const QString sWord, const int nBoardPos, const i
                 if (m_pBoard->getLetter(aPoint).State != LetterState::lsEmpty)
                     return true;
             }
-            if (nBoardPos + aWordLength < m_pBoard->getBoardSize() - 1) {
-                aPoint = m_pBoard->pos3D(nColRow * aBoardSize + (nBoardPos + aWordLength + 1)); //below of the word
+            if (nBoardPos + aWordLength < aBoardSize) {
+                aPoint = m_pBoard->pos3D(nColRow * aBoardSize + (nBoardPos + aWordLength)); //below of the word
                 if (m_pBoard->getLetter(aPoint).State != LetterState::lsEmpty)
                     return true;
             }
