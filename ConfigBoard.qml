@@ -200,7 +200,7 @@ GridLayout {
                 }
 
                 ToolTip.visible: paletteMouse.containsMouse
-                ToolTip.text: colors.get(index).itemName
+                ToolTip.text: colors.get(index).itemDescription
 
                 MouseArea {
                     id: paletteMouse
