@@ -1802,8 +1802,8 @@ void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize, const QStri
             configData["cbLetterSetData"] = m_sLetterSetData;
     }
 
-    if (aRackSize > 0)
-        configData["sbPieces"] = aRackSize;
+    // if (aRackSize > 0)
+    //     configData["sbPieces"] = aRackSize;
     if (m_nNumberOfJokers >= 0)
         configData["sbJokers"] = m_nNumberOfJokers;
     if (m_nNumberOfRandoms >= 0)

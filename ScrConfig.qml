@@ -285,8 +285,8 @@ Window {
 
             if (Object.keys(configData).length === 0 || configData["sbJokers"] !== undefined)
                 configLetter.sbJoker.value = parseInt(getConfigValue("sbJokers", 2))
-            if (Object.keys(configData).length === 0 || configData["sbPieces"] !== undefined)
-                configLetter.sbPieces.value = parseInt(getConfigValue("sbPieces", 7))
+            // if (Object.keys(configData).length === 0 || configData["sbPieces"] !== undefined)
+            configLetter.sbPieces.value = parseInt(getConfigValue("sbPieces", 7))
             if (Object.keys(configData).length === 0 || configData["sbRandoms"] !== undefined)
                 configLetter.sbRandoms.value = parseInt(getConfigValue("sbRandoms", 0))
             if (Object.keys(configData).length === 0 || configData["rbReadingDirectionLTR"] !== undefined) {
