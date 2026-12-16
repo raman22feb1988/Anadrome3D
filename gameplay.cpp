@@ -1769,7 +1769,7 @@ void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize, const QStri
 
     // Player details and seed for ScrNewGame::setPlayers()
     configData["playerCount"] = m_nPlayerCount;
-    configData["seed"] = m_nSeed;
+    // configData["seed"] = m_nSeed;
     for (int i = 0; i < m_lPlayerNames.count(); i++) {
         configData[QString("player%1").arg(i + 1)] = m_lPlayerNames[i];
         if (i > 0)

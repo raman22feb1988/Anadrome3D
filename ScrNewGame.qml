@@ -48,6 +48,7 @@ Dialog {
     }
     onAboutToShow: {
         if (!GamePlay.isConnected) {
+            seed = "-1"
             var configData = {}
             configData = GamePlay.loadConfig("")
             rbIndex = parseInt(configData["playerCount"]) || 1
