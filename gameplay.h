@@ -320,6 +320,8 @@ private:
     uint m_nPasses;
     uint m_nPlayerCount = 1; // movecount % playercount=0 crashes
     qint64 m_nSeed = -1;
+    int m_nLetterSet = 1;
+    QString m_sLetterSetData;
 
     bool m_bIsRunning = false;
     bool m_bIsComputing = false;

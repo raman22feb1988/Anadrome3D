@@ -241,6 +241,16 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     }
     m_pDictionary->setLetterSet(sChars);
 
+    m_nLetterSet = gameConfig.contains("cbLetterSet") ? gameConfig["cbLetterSet"].toInt() : -1;
+    if (m_nLetterSet == -1) {
+        QStringList listStr;
+        for (const QVariant &v : std::as_const(aLetterList))
+            listStr.append(v.toString());
+        m_sLetterSetData = listStr.join(",");
+    } else {
+        m_sLetterSetData.clear();
+    }
+
     const int nRandom = gameConfig["NumberOfRandoms"].toInt() | 0;
     if (nRandom > 0) {
         QRandomGenerator64 rand(static_cast<quint64>(m_nSeed));
@@ -1410,6 +1420,9 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
         settings.setValue("letterset", m_pDictionary->getLetterSet());
         settings.setValue("dictionary", m_pDictionary->fileName());
         settings.setValue("categories", m_pDictionary->getCheckedCategories());
+        settings.setValue("cbLetterSet", m_nLetterSet);
+        if (m_nLetterSet == -1)
+            settings.setValue("cbLetterSetData", m_sLetterSetData);
     }
     settings.endGroup();
 
@@ -1561,6 +1574,8 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
             }
         }
         m_pDictionary->setLetterSet(settings.value("letterset").toString());
+        m_nLetterSet = settings.value("cbLetterSet", -2).toInt(); // -2 = not present in older save files
+        m_sLetterSetData = settings.value("cbLetterSetData").toString();
     }
     settings.endGroup();
 
@@ -1763,6 +1778,12 @@ void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize, const QStri
 
     configData["dictionary"] = m_pDictionary->fileName();
     configData["categories"] = categories.isEmpty() ? m_pDictionary->getCheckedCategories() : categories;
+
+    if (m_nLetterSet != -2) {
+        configData["cbLetterSet"] = m_nLetterSet;
+        if (m_nLetterSet == -1 && !m_sLetterSetData.isEmpty())
+            configData["cbLetterSetData"] = m_sLetterSetData;
+    }
 
     emit applyConfig(configData);
 }
