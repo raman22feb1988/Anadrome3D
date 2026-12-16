@@ -272,14 +272,15 @@ Window {
                                                                 "true") === "true"
 
             //letters
-            configLetter.cbLetterSet.currentIndex = -1
-            configLetter.cbLetterSet.currentIndex = getConfigValue("cbLetterSet", 1)
-            //load letter set before dictionary to suppress warning of different letter sets
-            if (configLetter.cbLetterSet.currentIndex === -1) {
-                var aLetters = []
-                aLetters = getConfigValue("cbLetterSetData", "").split(",")
-                if (aLetters.length > 0)
-                    configLetter.setLetterSet(aLetters)
+            if (configData["cbLetterSet"] !== undefined || configData["cbLetterSetData"] !== undefined) {
+                configLetter.cbLetterSet.currentIndex = -1
+                configLetter.cbLetterSet.currentIndex = getConfigValue("cbLetterSet", 1)
+                //load letter set before dictionary to suppress warning of different letter sets
+                if (configLetter.cbLetterSet.currentIndex === -1) {
+                    var aLetters = getConfigValue("cbLetterSetData", "").split(",")
+                    if (aLetters.length > 0)
+                        configLetter.setLetterSet(aLetters)
+                }
             }
 
             configLetter.sbJoker.value = getConfigValue("sbJokers", 2)
