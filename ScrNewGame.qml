@@ -311,7 +311,7 @@ Dialog {
         gameConfig["IsCLABBERS"] = config.clabbers
         gameConfig["RandomSequence"] = cbRandomized.checked // -1 = generate
         gameConfig["Seed"] = seed
-        gameConfig["Performance"] = config.performance
+        gameConfig["slPerformance"] = config.performance
 
         if (!GamePlay.isConnected)
             GamePlay.startNewGame(gameConfig)

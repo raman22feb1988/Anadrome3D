@@ -158,12 +158,13 @@ ColumnLayout {
 */
         delegate: Rectangle {
             implicitWidth: parent.width
-            implicitHeight: (connectedWords !== "")
-                            ? tm.height * 2 //we need 2x height in case of connected words
+            implicitHeight: (connectedWords !== "" || bonuswho > -1)
+                            ? tm.height * 2 // 2x height when connected words or end-of-game/challenge bonus is shown
                             : tm.height
             color: GamePlay.gamecourseModel.selectedMove === model.move
                    ? config.myPalette.highlight
                    : config.myPalette.window
+
             ShadowText {
                 id: msgText
                 width: parent.width
@@ -180,33 +181,34 @@ ColumnLayout {
                                   : model.column === 4
                                     ? time
                                     : ""
-                shadowColor: who > -1 && config.bColoredPlayers //color the words according the player, if checked
+                shadowColor: who > -1 && config.bColoredPlayers
                              ? Qt.lighter(config.playercolors.get(who).itemColor)
                              : config.myPalette.windowText
-                shadowPadding: (model.column === 1) ? 6 : 0 //some padding for the word column
+                shadowPadding: (model.column === 1) ? 6 : 0
                 shadowVertAlign: Text.AlignTop
                 shadowHorzAlign: (model.column === 1)
-                                 ? config.ltr ? Text.AlignLeft : Text.AlignRight //word column aligns left
+                                 ? config.ltr ? Text.AlignLeft : Text.AlignRight
                                  : Text.AlignRight
             }
+
             Image {
                 source: "qrc:///resources/bingo.png"
                 visible: (model.column === 2) && isScrabble
                 width: tm.height
                 height: width
             }
+
             Text {
                 id: msgConnected
                 text: (model.column === 1) ? connectedWords :
-                      (model.column === 2) ? bonuswho > -1 ? bonus > 0 ? "+" + bonus : bonus
-                                                           : ""
-                                           : ""
+                      (model.column === 2) ? (bonuswho > -1 ? (bonus > 0 ? "+" + bonus : bonus) : "") : ""
+                // horizontalAlignment: (model.column === 2) ? Text.AlignRight : Text.AlignLeft
                 style: (model.column === 2) && bonuswho > -1 ? Text.Outline : Text.Normal
                 styleColor: (model.column === 2) && bonuswho > -1 ? Qt.lighter(config.playercolors.get(bonuswho).itemColor) : ""
                 color: isDark(config.myPalette.window)
                        ? Qt.lighter(config.myPalette.windowText, 0.8)
                        : Qt.darker(config.myPalette.windowText, 0.8)
-                leftPadding: (model.column === 1) ? 6 : 0 //some padding for the word column
+                leftPadding: (model.column === 1) ? 6 : 0
                 anchors.bottom: parent.bottom
                 width: parent.width
                 elide: Text.ElideRight

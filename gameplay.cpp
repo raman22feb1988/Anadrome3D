@@ -322,7 +322,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     m_bIsInitialized = true;
     m_bIsFirstMove = true;
     m_nPasses = 0;
-    m_nPerformance = gameConfig["Performance"].isNull() ? 0 : gameConfig["Performance"].toUInt() + 1;
+    m_nPerformance = gameConfig["slPerformance"].isNull() ? 0 : gameConfig["slPerformance"].toUInt() + 1;
     m_pMoves.clear();
     m_pMoves.append(sharedMove(new move(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords)));
     m_nCurrentMove = 0;
@@ -1348,7 +1348,7 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
         settings.setValue("ScrabbleBonus", m_nScrabbleBonus);
         settings.setValue("CLABBERS", m_bIsCLABBERS);
         settings.setValue("IsRunning", m_bIsRunning);
-        settings.setValue("Performance", m_nPerformance);
+        settings.setValue("slPerformance", m_nPerformance);
     }
     settings.endGroup();
 
@@ -1499,7 +1499,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
 
         QSettings cfgSettings(config::ini(), QSettings::IniFormat);
         const uint defaultPerf = cfgSettings.value("config/Performance", 0).toUInt() + 1;
-        m_nPerformance = settings.value("Performance", defaultPerf).toUInt();
+        m_nPerformance = settings.value("slPerformance", defaultPerf).toUInt();
         if (m_nPerformance == 0)
             m_nPerformance = 1;
     }
