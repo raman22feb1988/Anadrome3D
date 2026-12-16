@@ -312,6 +312,7 @@ Dialog {
         gameConfig["RandomSequence"] = cbRandomized.checked // -1 = generate
         gameConfig["Seed"] = seed
         gameConfig["slPerformance"] = config.performance
+        gameConfig["ReadingDirectionLTR"] = config.ltr
 
         if (!GamePlay.isConnected)
             GamePlay.startNewGame(gameConfig)

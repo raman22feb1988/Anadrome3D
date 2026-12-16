@@ -283,13 +283,18 @@ Window {
                 }
             }
 
-            configLetter.sbJoker.value = getConfigValue("sbJokers", 2)
-            configLetter.sbPieces.value = getConfigValue("sbPieces", 7)
-            configLetter.sbRandoms.value = getConfigValue("sbRandoms", 0)
-            configLetter.rbReadingDirectionLTR.checked = getConfigValue(
-                        "rbReadingDirectionLTR", "true") === "true"
-            configLetter.rbReadingDirectionRTL.checked = getConfigValue(
-                        "rbReadingDirectionLTR", "true") !== "true"
+            if (Object.keys(configData).length === 0 || configData["sbJokers"] !== undefined)
+                configLetter.sbJoker.value = parseInt(getConfigValue("sbJokers", 2))
+            if (Object.keys(configData).length === 0 || configData["sbPieces"] !== undefined)
+                configLetter.sbPieces.value = parseInt(getConfigValue("sbPieces", 7))
+            if (Object.keys(configData).length === 0 || configData["sbRandoms"] !== undefined)
+                configLetter.sbRandoms.value = parseInt(getConfigValue("sbRandoms", 0))
+            if (Object.keys(configData).length === 0 || configData["rbReadingDirectionLTR"] !== undefined) {
+                configLetter.rbReadingDirectionLTR.checked = getConfigValue(
+                    "rbReadingDirectionLTR", "true") === "true"
+                configLetter.rbReadingDirectionRTL.checked = getConfigValue(
+                    "rbReadingDirectionLTR", "true") !== "true"
+            }
 
             //configWordCheck
             configWordCheck.rbTakeback.checked = getConfigValue("rbTakeback",

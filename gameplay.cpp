@@ -273,6 +273,12 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
         }
     }
 
+    m_nNumberOfRandoms = nRandom;
+    m_nNumberOfJokers = nJoker;
+    m_nReadingDirectionLTR = gameConfig.contains("ReadingDirectionLTR")
+                             ? (gameConfig["ReadingDirectionLTR"].toBool() ? 1 : 0)
+                             : -1;
+
 //    std::random_device rd;
     std::mt19937_64 rng(static_cast<uint64_t>(m_nSeed));
     std::shuffle(m_lBag.begin(), m_lBag.end(), rng);
@@ -1349,6 +1355,12 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
         settings.setValue("CLABBERS", m_bIsCLABBERS);
         settings.setValue("IsRunning", m_bIsRunning);
         settings.setValue("slPerformance", m_nPerformance);
+        if (m_nNumberOfJokers >= 0)
+            settings.setValue("NumberOfJokers", m_nNumberOfJokers);
+        if (m_nNumberOfRandoms >= 0)
+            settings.setValue("NumberOfRandoms", m_nNumberOfRandoms);
+        if (m_nReadingDirectionLTR >= 0)
+            settings.setValue("ReadingDirectionLTR", m_nReadingDirectionLTR == 1);
     }
     settings.endGroup();
 
@@ -1502,6 +1514,11 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         m_nPerformance = settings.value("slPerformance", defaultPerf).toUInt();
         if (m_nPerformance == 0)
             m_nPerformance = 1;
+        m_nNumberOfJokers = settings.contains("NumberOfJokers") ? settings.value("NumberOfJokers").toInt() : -1;
+        m_nNumberOfRandoms = settings.contains("NumberOfRandoms") ? settings.value("NumberOfRandoms").toInt() : -1;
+        m_nReadingDirectionLTR = settings.contains("ReadingDirectionLTR")
+                                 ? (settings.value("ReadingDirectionLTR").toBool() ? 1 : 0)
+                                 : -1;
     }
     settings.endGroup();
 
@@ -1784,6 +1801,15 @@ void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize, const QStri
         if (m_nLetterSet == -1 && !m_sLetterSetData.isEmpty())
             configData["cbLetterSetData"] = m_sLetterSetData;
     }
+
+    if (aRackSize > 0)
+        configData["sbPieces"] = aRackSize;
+    if (m_nNumberOfJokers >= 0)
+        configData["sbJokers"] = m_nNumberOfJokers;
+    if (m_nNumberOfRandoms >= 0)
+        configData["sbRandoms"] = m_nNumberOfRandoms;
+    if (m_nReadingDirectionLTR >= 0)
+        configData["rbReadingDirectionLTR"] = (m_nReadingDirectionLTR == 1) ? "true" : "false";
 
     emit applyConfig(configData);
 }
