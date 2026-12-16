@@ -122,19 +122,26 @@ ColumnLayout {
         Layout.fillHeight: true
         clip: true
         boundsMovement: Flickable.StopAtBounds
+        onWidthChanged: statTable.forceLayout()
 
         columnWidthProvider: function(column) {
             const pad = 12
+            const sbWidth = statVBar.visible ? statVBar.width : 0
             var col = []
             for (var i = 0; i < 5; i++)
             {
                 tm.text = model.headerData(i, Qt.Horizontal)
                 col[i] = tm.width + 2 * pad
             }
-            col[1] = statTable.width - pad - col[0] - col[2] - col[3] - col[4]
+            col[1] = Math.max(40, statTable.width - sbWidth - pad - col[0] - col[2] - col[3] - col[4])
             return col[column]
         }
-        ScrollBar.vertical: ScrollBar { }
+
+        ScrollBar.vertical: ScrollBar {
+            id: statVBar
+            onVisibleChanged: statTable.forceLayout()
+        }
+
         model: sortModel
         columnSpacing: 1
         rowSpacing: 1
