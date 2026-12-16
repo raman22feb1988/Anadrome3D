@@ -142,13 +142,14 @@ ColumnLayout {
             }
 
             ScrollBar.vertical: ScrollBar {
+                id: portraitScoresVBar
                 policy: portraitScoresFlickable.contentHeight > portraitScoresFlickable.height
                         ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
             }
 
             ScrPlayerScores {
                 id: portraitScores
-                width: portraitScoresFlickable.width
+                width: portraitScoresFlickable.width - (portraitScoresVBar.visible ? portraitScoresVBar.width : 0)
             }
         }
     }
