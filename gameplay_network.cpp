@@ -338,23 +338,22 @@ void GamePlay::doNetworkNextPlayer(QVariantMap aMsg)
                     m_pBoard->setLetter(aLetter);
                     m_pBoardModel->updateSquare(aLetter.Point);
                     if (m_pBoard->is3D()) cubeModel()->updateSquare(aLetter.Point);
-                    int targetSlot = aLetter.RackPos;
-                    const Letter currentSlot = m_pRackModel->getLetter(targetSlot);
-                    const QString expectedChar = aLetter.IsJoker ? JokerChar : aLetter.What;
-                    if (currentSlot.IsEmpty() || currentSlot.What != expectedChar) {
-                        for (int slot = 0; slot < m_pRackModel->rackSize(); ++slot) {
-                            if (m_pRackModel->getLetter(slot).What == expectedChar) {
-                                targetSlot = slot;
+                    int rackSlot = aLetter.RackPos;
+                    const QString targetChar = aLetter.IsJoker ? JokerChar : aLetter.What;
+                    if (m_pRackModel->getLetter(rackSlot).What != targetChar) {
+                        for (int s = 0; s < m_pRackModel->rackSize(); ++s) {
+                            if (m_pRackModel->getLetter(s).What == targetChar) {
+                                rackSlot = s;
                                 break;
                             }
                         }
                     }
-                    m_pRackModel->placeLetter(targetSlot);
+                    m_pRackModel->placeLetter(rackSlot);
                     m_pMoves.last()->addLetter(aLetter);
                 }
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
                 else
-                    qWarning() << "Incorrent number of data points " << sLetter;
+                    qWarning() << "Incorrect number of data points " << sLetter;
 #endif
             }
         } else //nLetters == 0
@@ -570,9 +569,9 @@ void GamePlay::doNetworkInfo(QVariantMap aMsg)
         addMessage(tr("You have been kicked because another player logged in with your name."));
     else if (sInfo == "LoadingFinished") {
         addMessage(tr("Game has been loaded successfully."));
-        const int localIdx = m_lPlayerNames.indexOf(m_pNetwork->localPlayerName());
-        if (localIdx > -1)
-            m_pRackModel->setLocalPlayer(localIdx);
+        const int playerIdx = m_lPlayerNames.indexOf(m_pNetwork->localPlayerName());
+        if (playerIdx > -1)
+            m_pRackModel->setLocalPlayer(playerIdx);
         m_pRackModel->setActivePlayer(m_nCurrentPlayer);
         m_pBoardModel->updateAllSquares();
         emit currentPlayerChanged();

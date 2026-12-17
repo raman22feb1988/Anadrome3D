@@ -1410,7 +1410,7 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
             settings.endArray();
             //rack
             QList<Letter> aLetters;
-            if (i < m_pGameCourseModel->rowCount()) { // current move has no history yet
+            if (i < m_pGameCourseModel->rowCount(QModelIndex())) { // current move has no history yet
                 aLetters = m_pGameCourseModel->getRack(i); // includes final move when game has ended
                 settings.beginWriteArray("rack");
                 for (int j = 0; j < aLetters.count(); j++) {
