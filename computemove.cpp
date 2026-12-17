@@ -16,9 +16,23 @@ computemove::computemove(QObject* parent)
     Q_UNUSED(parent);
 }
 
-//sort possible moves by their value
+// sort possible moves by their value (with deterministic tie-breakers so identical moves are adjacent)
 bool sortByValue(sharedMove aMove, sharedMove bMove) {
-    return aMove->Value() > bMove->Value();
+    if (aMove->Value() != bMove->Value())
+        return aMove->Value() > bMove->Value();
+    if (aMove->letterCount() != bMove->letterCount())
+        return aMove->letterCount() < bMove->letterCount();
+    for (int i = 0; i < aMove->letterCount(); i++) {
+        const Letter a = aMove->getLetter(i);
+        const Letter b = bMove->getLetter(i);
+        if (a.Where != b.Where)
+            return a.Where < b.Where;
+        if (a.What != b.What)
+            return a.What < b.What;
+        if (a.IsJoker != b.IsJoker)
+            return a.IsJoker < b.IsJoker;
+    }
+    return false;
 }
 
 //TODO: compute: no letter found -> exchange
