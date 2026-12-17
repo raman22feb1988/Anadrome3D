@@ -105,7 +105,8 @@ void computemove::run(const bool isFirstMove,
                 return false;
             for (int i = 0; i < aMove->letterCount(); i++) {
                 if (aMove->getLetter(i).Where != bMove->getLetter(i).Where
-                    || aMove->getLetter(i).What != bMove->getLetter(i).What)
+                    || aMove->getLetter(i).What != bMove->getLetter(i).What
+                    || aMove->getLetter(i).IsJoker != bMove->getLetter(i).IsJoker)
                     return false;
                 }
             return true;
