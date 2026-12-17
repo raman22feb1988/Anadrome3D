@@ -106,15 +106,15 @@ void rackmodel::setActivePlayer(const int nPlayer)
 
 void rackmodel::setLocalPlayer(const int nPlayer)
 {
-    if (nPlayer < m_nPlayerCount) {
+    if (nPlayer >= 0 && nPlayer < m_nPlayerCount) {
         if (nPlayer != m_nLocalPlayer) {
             beginResetModel();
             m_nLocalPlayer = nPlayer;
             endResetModel();
         }
+    } else {
+        qWarning() << "Local player cannot be set:" << nPlayer << "playerCount:" << m_nPlayerCount;
     }
-    else
-        qFatal("Local player cannot be set");
 }
 
 bool rackmodel::isRackEmpty()

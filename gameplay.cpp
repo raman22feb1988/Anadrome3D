@@ -204,6 +204,8 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     m_lPlayerNames.clear();
     emit numberOfPlayersChanged(); //refresh names in case the number is equal
     m_lPlayerNames = gameConfig["PlayerNames"].toStringList();
+    if (m_lPlayerNames.isEmpty())
+        m_lPlayerNames.append(tr("1st Player"));
 
     bool ok = false;
     m_nSeed = gameConfig["Seed"].toString().toLongLong(&ok);
