@@ -21,7 +21,7 @@ bool sortByValue(sharedMove aMove, sharedMove bMove) {
     if (aMove->Value() != bMove->Value())
         return aMove->Value() > bMove->Value();
     if (aMove->letterCount() != bMove->letterCount())
-        return aMove->letterCount() < bMove->letterCount();
+        return aMove->letterCount() > bMove->letterCount(); // longer moves first on tied score
     for (int i = 0; i < aMove->letterCount(); i++) {
         const Letter a = aMove->getLetter(i);
         const Letter b = bMove->getLetter(i);
