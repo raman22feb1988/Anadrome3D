@@ -358,6 +358,7 @@ QStringList dictionary::variation(const QString aChars, bool aReverse)
             break;
 
     } // while ( (i > letterSet.length()) && (s == "") )
+    // sResults.removeDuplicates();
     return sResults;
 }
 

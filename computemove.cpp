@@ -33,14 +33,20 @@ void computemove::run(const bool isFirstMove,
     clear();
     //progress
     m_nDone = 0;
-    m_nTotal = 2 * aBoard->getBoardSize();
-    if (aBoard->is3D())
-        m_nTotal *= 3 * aBoard->getBoardSize();
+    // Adjust total tasks for 3D (3 unique axis sets instead of 6)
+    const int nBoardSize = aBoard->getBoardSize();
+    m_nTotal = aBoard->is3D() ? (3 * nBoardSize * nBoardSize) : (2 * nBoardSize);
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
     QElapsedTimer timer;
     timer.start();
 #endif
+    // In 3D mode:
+    // - dmAbscissa (dim 0) scans Y (orient 0) and X (orient 1) across all Z planes
+    // - dmOrdinate (dim 1) scans Z (orient 0) across all X planes (skip orient 1, which duplicates Y)
+    // - dmApplicate (dim 2) is skipped completely (duplicates X and Z)
     for (int nDimension = 0; nDimension < 3; nDimension++) { //dx, dy, dz
+        if (aBoard->is3D() && nDimension == 2)
+            continue;
         for (int nPlane = 0; nPlane < aBoard->getBoardSize(); nPlane++) { //plane per dimension
 
             //dont try if just 2D
@@ -53,6 +59,9 @@ void computemove::run(const bool isFirstMove,
 
             //iterate at the active plane
             for (int nOrientation = 0; nOrientation <= 1; nOrientation++) { //horizontal/vertical
+                // Skip duplicate 3D axis scans
+                if (aBoard->is3D() && nDimension == 1 && nOrientation == 1)
+                    continue;
                 for (int nColRow = 0; nColRow<aBoard->getBoardSize(); nColRow++) { //column/row
 
                     computeWord *compute = new computeWord(isFirstMove,
@@ -89,6 +98,18 @@ void computemove::run(const bool isFirstMove,
     QThreadPool::globalInstance()->waitForDone();
 #endif
     std::sort(m_pMoves.begin(), m_pMoves.end(), sortByValue);
+    // Remove duplicate moves (e.g., 1-tile plays found across perpendicular scans)
+    m_pMoves.erase(std::unique(m_pMoves.begin(), m_pMoves.end(),
+        [](const sharedMove &aMove, const sharedMove &bMove) {
+            if (aMove->Value() != bMove->Value() || aMove->letterCount() != bMove->letterCount())
+                return false;
+            for (int i = 0; i < aMove->letterCount(); i++) {
+                if (aMove->getLetter(i).Where != bMove->getLetter(i).Where
+                    || aMove->getLetter(i).What != bMove->getLetter(i).What)
+                    return false;
+                }
+            return true;
+        }), m_pMoves.end());
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
     qDebug() << "Computemove finished in" << timer.elapsed() << "ms";
 #endif
