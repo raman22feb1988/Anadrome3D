@@ -49,7 +49,7 @@ void computemove::run(const bool isFirstMove,
             continue; */
         for (int nPlane = 0; nPlane < aBoard->getBoardSize(); nPlane++) { //plane per dimension
 
-            //dont try if just 2D
+            //don't try if just 2D
             if (!aBoard->is3D() && ((nDimension > 0) || (nPlane > 0)))
                 continue;
 
