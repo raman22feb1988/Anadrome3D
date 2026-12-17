@@ -5,6 +5,7 @@ import Qt.labs.platform //color dialog
 
 RowLayout {
     property ListModel pickerColors:({})
+    property int defaultIndex: 1
 
     ColorComboBox {
         id: cbColors
@@ -89,9 +90,11 @@ RowLayout {
         }
 
         Component.onCompleted: {
-            currentIndex: 1
-            rcColorDot.color = pickerColors.get(1).itemColor
-            lbColorName.text = pickerColors.get(1).itemName
+            currentIndex = defaultIndex
+            if (pickerColors.count > defaultIndex) {
+                rcColorDot.color = pickerColors.get(defaultIndex).itemColor
+                lbColorName.text = pickerColors.get(defaultIndex).itemName
+            }
         }
 
     }

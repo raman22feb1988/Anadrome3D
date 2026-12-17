@@ -383,6 +383,7 @@ GridLayout {
     ColorPicker {
         id: cpPlayerColors
         pickerColors: config.playercolors
+        defaultIndex: 0
     }
     ColorLabel {
         id: lbDummy
