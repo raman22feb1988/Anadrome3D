@@ -44,9 +44,9 @@ void computemove::run(const bool isFirstMove,
     // - dmAbscissa (dim 0) scans Y (orient 0) and X (orient 1) across all Z planes
     // - dmOrdinate (dim 1) scans Z (orient 0) across all X planes (skip orient 1, which duplicates Y)
     // - dmApplicate (dim 2) is skipped completely (duplicates X and Z)
-    for (int nDimension = 0; nDimension < 3; nDimension++) { //dx, dy, dz
-        if (aBoard->is3D() && nDimension == 2)
-            continue;
+    for (int nDimension = 0; nDimension < 2; nDimension++) { //dx, dy, dz
+        /* if (aBoard->is3D() && nDimension == 2)
+            continue; */
         for (int nPlane = 0; nPlane < aBoard->getBoardSize(); nPlane++) { //plane per dimension
 
             //dont try if just 2D
