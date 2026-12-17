@@ -1169,14 +1169,29 @@ void GamePlay::doSelectedMoveChanged(int move)
     emit currentPlayerChanged();
     emit currentMoveChanged();
 
+    m_pRackModel->setActivePlayer(m_nCurrentPlayer);
+    if (!m_bIsConnected)
+        m_pRackModel->setLocalPlayer(m_nCurrentPlayer);
+    emit isLocalPlayerChanged();
+
     // resets the 2D and 3D board models
     m_pBoardModel->updateAllSquares();
     if (m_pBoard->is3D())
         m_pCubeModel->updateSquare(m_pCubeModel->WhatRole);
 
-    // reset rack
+    /* reset rack
     for (int i = 0; i < aLetters.count(); i++)
-        m_pRackModel->setLetter(aLetters[i]);
+        m_pRackModel->setLetter(aLetters[i]); */
+
+    // clear all slots and restore rack for the selected move's player
+    for (int i = 0; i < m_pRackModel->rackSize(); i++) {
+        m_pRackModel->placeLetter(i, false);
+        if (i < aLetters.count() && !aLetters[i].IsEmpty()) {
+            Letter slotLetter = aLetters[i];
+            slotLetter.RackPos = i;
+            m_pRackModel->setLetter(slotLetter);
+        }
+    }
 
     // drop placed letters
     if (m_nMoveHistory > -1) {
@@ -1395,8 +1410,8 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
             settings.endArray();
             //rack
             QList<Letter> aLetters;
-            if (i < m_pMoves.count()-1) { //current move has no history yet
-                aLetters = m_pGameCourseModel->getRack(i);
+            if (i < m_pGameCourseModel->rowCount()) { // current move has no history yet
+                aLetters = m_pGameCourseModel->getRack(i); // includes final move when game has ended
                 settings.beginWriteArray("rack");
                 for (int j = 0; j < aLetters.count(); j++) {
                     settings.setArrayIndex(j);
@@ -1633,7 +1648,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
                 aLetters.append(aLetter);
             }
             settings.endArray();
-            if (i < nMoves-1) //initial rack of very last move is stored in setLocalPlayer()
+            if (i < nMoves-1 || !settings.value("game/IsRunning").toBool()) //initial rack of very last move is stored in setLocalPlayer()
                 m_pRackModel->setInitialRack(aLetters);
 
             if (i < nMoves-1) {

@@ -338,7 +338,18 @@ void GamePlay::doNetworkNextPlayer(QVariantMap aMsg)
                     m_pBoard->setLetter(aLetter);
                     m_pBoardModel->updateSquare(aLetter.Point);
                     if (m_pBoard->is3D()) cubeModel()->updateSquare(aLetter.Point);
-                    m_pRackModel->placeLetter(aLetter.RackPos);
+                    int targetSlot = aLetter.RackPos;
+                    const Letter currentSlot = m_pRackModel->getLetter(targetSlot);
+                    const QString expectedChar = aLetter.IsJoker ? JokerChar : aLetter.What;
+                    if (currentSlot.IsEmpty() || currentSlot.What != expectedChar) {
+                        for (int slot = 0; slot < m_pRackModel->rackSize(); ++slot) {
+                            if (m_pRackModel->getLetter(slot).What == expectedChar) {
+                                targetSlot = slot;
+                                break;
+                            }
+                        }
+                    }
+                    m_pRackModel->placeLetter(targetSlot);
                     m_pMoves.last()->addLetter(aLetter);
                 }
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
@@ -559,6 +570,13 @@ void GamePlay::doNetworkInfo(QVariantMap aMsg)
         addMessage(tr("You have been kicked because another player logged in with your name."));
     else if (sInfo == "LoadingFinished") {
         addMessage(tr("Game has been loaded successfully."));
+        const int localIdx = m_lPlayerNames.indexOf(m_pNetwork->localPlayerName());
+        if (localIdx > -1)
+            m_pRackModel->setLocalPlayer(localIdx);
+        m_pRackModel->setActivePlayer(m_nCurrentPlayer);
+        m_pBoardModel->updateAllSquares();
+        emit currentPlayerChanged();
+        emit isLocalPlayerChanged();
         //block next player action
         m_bIsRunning = !aMsg["IsGameEnd"].toBool();
         emit isRunningChanged();
