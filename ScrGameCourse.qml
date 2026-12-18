@@ -213,8 +213,8 @@ ColumnLayout {
             else if (event.key === Qt.Key_Down)
                 GamePlay.gamecourseModel.selectedMove--;
             positionViewAtRow(GamePlay.gamecourseModel.selectedMove, TableView.Contain | TableView.AlignVCenter)
-            if (GamePlay.is3D)
-                cube.roll()
+            /* if (GamePlay.is3D)
+                cube.roll() */
         }
 
         delegate: Rectangle {
