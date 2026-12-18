@@ -215,17 +215,17 @@ ColumnLayout {
         model: sortModel
         columnSpacing: 1
         rowSpacing: 1
-/*
+
         Keys.onPressed: (event)=> {
-            if (event.key === Qt.Key_Down)
+            if (event.key === Qt.Key_Up)
                 GamePlay.gamecourseModel.selectedMove++;
-            else if (event.key === Qt.Key_Up)
+            else if (event.key === Qt.Key_Down)
                 GamePlay.gamecourseModel.selectedMove--;
             positionViewAtRow(GamePlay.gamecourseModel.selectedMove, TableView.Contain | TableView.AlignVCenter)
             if (GamePlay.is3D)
                 cube.roll()
         }
-*/
+
         delegate: Rectangle {
             id: rowDelegate
             implicitWidth: parent.width
