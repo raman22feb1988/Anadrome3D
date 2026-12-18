@@ -138,6 +138,24 @@ ColumnLayout {
         statTable.forceLayout()
     }
 
+    function resetColumnWidths() {
+        const availableWidth = availableTableWidth()
+        if (availableWidth <= 0) return
+
+        const pad = 12
+        var col = []
+        for (var i = 0; i < 5; i++) {
+            let headerText = String(statTable.model.headerData(i, Qt.Horizontal) ?? "")
+            col[i] = fm.advanceWidth(headerText) + 2 * pad
+        }
+        col[1] = Math.max(40, availableWidth - col[0] - col[2] - col[3] - col[4])
+
+        root.columnWidths = col
+        root.widthsInitialized = true
+        statTable.lastAvailableWidth = availableWidth
+        statTable.forceLayout()
+    }
+
     // TODO: SortFilterProxyModel needs to be on the Qt side
     // no key up/down when sorted possible, no true selection,
     // adding items when sorted not at the right position
@@ -231,15 +249,32 @@ ColumnLayout {
         syncView: statTable
         boundsMovement: Flickable.StopAtBounds
 
+        Menu {
+            id: headerContextMenu
+            MenuItem {
+                text: qsTr("Reset Column Widths")
+                onTriggered: root.resetColumnWidths()
+            }
+        }
+
         delegate: HorizontalHeaderViewDelegate {
             id: headerDel
 
             TapHandler {
+                acceptedButtons: Qt.LeftButton
                 onTapped: {
                     if (index == _sortIndex)
                         _sortOrder ^= 1
                     else
                         _sortIndex = index
+                }
+            }
+
+            TapHandler {
+                acceptedButtons: Qt.RightButton
+                onTapped: (eventPoint) => {
+                    let pos = headerDel.mapToItem(tableHeader, eventPoint.position.x, eventPoint.position.y)
+                    headerContextMenu.popup(tableHeader, pos.x, pos.y)
                 }
             }
 
