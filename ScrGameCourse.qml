@@ -3,11 +3,14 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 ColumnLayout {
+    id: root
     Layout.fillHeight: true
     Layout.fillWidth: true
 
     TextMetrics { id: tm }
 
+    property var columnWidths: []
+    property bool widthsInitialized: false
     property var _roleName: ["move", "word", "value", "best", "time"]
     property int _sortIndex: 0
     property int _sortOrder: 0
@@ -104,13 +107,48 @@ ColumnLayout {
         Layout.fillWidth: true
         syncView: statTable
         boundsMovement: Flickable.StopAtBounds
+
         delegate: HorizontalHeaderViewDelegate {
+            id: headerDel
+
             TapHandler {
                 onTapped: {
                     if (index == _sortIndex)
                         _sortOrder ^= 1
                     else
                         _sortIndex = index
+                }
+            }
+
+            // Resize handle on the right edge of each column header
+            Item {
+                width: 8
+                height: parent.height
+                anchors.right: parent.right
+                z: 1
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.SplitHCursor
+                    preventStealing: true
+
+                    property real startX: 0
+                    property real startWidth: 0
+
+                    onPressed: (mouse) => {
+                        startX = mapToItem(tableHeader, mouse.x, 0).x
+                        startWidth = root.columnWidths[index]
+                    }
+
+                    onPositionChanged: (mouse) => {
+                        if (!pressed) return
+                        let currentX = mapToItem(tableHeader, mouse.x, 0).x
+                        let delta = currentX - startX
+                        let newWidths = root.columnWidths.slice()
+                        newWidths[index] = Math.max(30, startWidth + delta) // 30px minimum width
+                        root.columnWidths = newWidths
+                        statTable.forceLayout()
+                    }
                 }
             }
         }
@@ -122,19 +160,28 @@ ColumnLayout {
         Layout.fillHeight: true
         clip: true
         boundsMovement: Flickable.StopAtBounds
-        onWidthChanged: Qt.callLater(statTable.forceLayout)
+
+        onWidthChanged: {
+            if (!root.widthsInitialized && width > 0) {
+                const pad = 12
+                const sbWidth = statVBar.visible ? statVBar.width : 0
+                var col = []
+                for (var i = 0; i < 5; i++) {
+                    tm.text = model.headerData(i, Qt.Horizontal)
+                    col[i] = tm.width + 2 * pad
+                }
+                col[1] = Math.max(40, width - sbWidth - pad - col[0] - col[2] - col[3] - col[4])
+                root.columnWidths = col
+                root.widthsInitialized = true
+            }
+            Qt.callLater(statTable.forceLayout)
+        }
 
         columnWidthProvider: function(column) {
-            const pad = 12
-            const sbWidth = statVBar.visible ? statVBar.width : 0
-            var col = []
-            for (var i = 0; i < 5; i++)
-            {
-                tm.text = model.headerData(i, Qt.Horizontal)
-                col[i] = tm.width + 2 * pad
+            if (root.widthsInitialized && column < root.columnWidths.length) {
+                return root.columnWidths[column]
             }
-            col[1] = Math.max(40, statTable.width - sbWidth - pad - col[0] - col[2] - col[3] - col[4])
-            return col[column]
+            return 60 // Fallback before initial width calculation
         }
 
         ScrollBar.vertical: ScrollBar {
