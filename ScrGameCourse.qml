@@ -317,6 +317,32 @@ ColumnLayout {
         syncView: statTable
         boundsMovement: Flickable.StopAtBounds
 
+        WheelHandler {
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+            onWheel: (event) => {
+                // Support Shift + vertical wheel as well as native horizontal wheel/trackpad gestures
+                let delta = (event.modifiers & Qt.ShiftModifier)
+                            ? (event.angleDelta.x !== 0 ? event.angleDelta.x : event.angleDelta.y)
+                            : event.angleDelta.x
+
+                if (delta === 0) {
+                    event.accepted = false
+                    return
+                }
+
+                let maxContentX = Math.max(0, statTable.contentWidth - statTable.width)
+                if (maxContentX <= 0) {
+                    event.accepted = false
+                    return
+                }
+
+                // Standard mouse wheel notch is 120 units; scale to ~40px per notch
+                let step = (delta / 120.0) * 40
+                statTable.contentX = Math.max(0, Math.min(maxContentX, statTable.contentX - step))
+                event.accepted = true
+            }
+        }
+
         Menu {
             id: headerContextMenu
             MenuItem {
