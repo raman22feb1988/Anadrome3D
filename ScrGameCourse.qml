@@ -15,6 +15,24 @@ ColumnLayout {
     property int _sortIndex: 0
     property int _sortOrder: 0
 
+    function bonusFitsOnFirstLine(valueStr, bonusVal, bonusWhoVal, isScrabbleVal) {
+        if (bonusWhoVal <= -1) return true // No bonus to display
+
+        let colWidth = (root.widthsInitialized && root.columnWidths.length > 2)
+                       ? root.columnWidths[2]
+                       : 60
+
+        let bonusStr = " " + (bonusVal > 0 ? "+" + bonusVal : bonusVal)
+        tm.text = String(valueStr) + bonusStr
+        let requiredWidth = tm.width + 6 // 6px horizontal padding buffer
+
+        if (isScrabbleVal) {
+            requiredWidth += tm.height + 4 // Account for the bingo icon width + 4px gap so it doesn't overlap
+        }
+
+        return requiredWidth <= colWidth
+    }
+
     // TODO: SortFilterProxyModel needs to be on the Qt side
     // no key up/down when sorted possible, no true selection,
     // adding items when sorted not at the right position
@@ -204,10 +222,16 @@ ColumnLayout {
         }
 */
         delegate: Rectangle {
+            id: rowDelegate
             implicitWidth: parent.width
-            implicitHeight: (connectedWords !== "" || bonuswho > -1)
+
+            readonly property bool bonusOnFirstLine: root.bonusFitsOnFirstLine(value, bonus, bonuswho, isScrabble)
+            readonly property string bonusText: bonuswho > -1 ? (bonus > 0 ? "+" + bonus : String(bonus)) : ""
+
+            implicitHeight: (connectedWords !== "" || (bonuswho > -1 && !bonusOnFirstLine))
                             ? tm.height * 2 // 2x height when connected words or end-of-game/challenge bonus is shown
                             : tm.height
+
             color: GamePlay.gamecourseModel.selectedMove === model.move
                    ? config.myPalette.highlight
                    : config.myPalette.window
@@ -222,7 +246,7 @@ ColumnLayout {
                             : model.column === 1
                               ? word
                               : model.column === 2
-                                ? value
+                                ? (bonuswho > -1 && bonusOnFirstLine ? value + " " + bonusText : value)
                                 : model.column === 3
                                   ? best
                                   : model.column === 4
@@ -248,7 +272,7 @@ ColumnLayout {
             Text {
                 id: msgConnected
                 text: (model.column === 1) ? connectedWords :
-                      (model.column === 2) ? (bonuswho > -1 ? (bonus > 0 ? "+" + bonus : bonus) : "") : ""
+                      (model.column === 2 && !bonusOnFirstLine) ? bonusText : ""
                 // horizontalAlignment: (model.column === 2) ? Text.AlignRight : Text.AlignLeft
                 style: (model.column === 2) && bonuswho > -1 ? Text.Outline : Text.Normal
                 styleColor: (model.column === 2) && bonuswho > -1 ? Qt.lighter(config.playercolors.get(bonuswho).itemColor) : ""
