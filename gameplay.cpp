@@ -1044,9 +1044,20 @@ int GamePlay::removeLetter(Letter aLetter)
         if (aLetter.IsJoker) aLetter.What = JokerChar;
         aLetter.Point = Point3D(0,0,0);
 
+        // If the original RackPos is already occupied (e.g., player shuffled rack), use the first empty slot
+        if (aLetter.RackPos < 0 || aLetter.RackPos >= m_pRackModel->rackSize()
+            || !m_pRackModel->getLetter(aLetter.RackPos).IsEmpty()) {
+            for (int s = 0; s < m_pRackModel->rackSize(); ++s) {
+                if (m_pRackModel->getLetter(s).IsEmpty()) {
+                    aLetter.RackPos = s;
+                    break;
+                }
+            }
+        }
+
         m_pBoard->removeLetter(z);
         m_pBoardModel->updateSquare(aPoint);
-        if (m_pBoard->is3D()) cubeModel()->updateSquare(aPoint);//aIndex);
+        if (m_pBoard->is3D()) cubeModel()->updateSquare(aPoint); // aIndex);
 
         m_pRackModel->setLetter(aLetter);
 
@@ -1208,11 +1219,10 @@ void GamePlay::doSelectedMoveChanged(int move)
             const QString targetChar = aLetter.IsJoker ? JokerChar : aLetter.What;
             int rackSlot = aLetter.RackPos;
             Letter directSlot = (rackSlot >= 0 && rackSlot < m_pRackModel->rackSize())
-                                ? m_pRackModel->getLetter(rackSlot)
-                                : EmptyLetter;
+                                    ? m_pRackModel->getLetter(rackSlot)
+                                    : EmptyLetter;
 
             if (directSlot.IsEmpty() || directSlot.What != targetChar || directSlot.IsJoker != aLetter.IsJoker) {
-                rackSlot = -1;
                 for (int s = 0; s < m_pRackModel->rackSize(); ++s) {
                     Letter candidate = m_pRackModel->getLetter(s);
                     if (!candidate.IsEmpty() && candidate.What == targetChar && candidate.IsJoker == aLetter.IsJoker) {
@@ -1222,18 +1232,19 @@ void GamePlay::doSelectedMoveChanged(int move)
                 }
             }
 
-            if (rackSlot >= 0) {
-                aLetter.RackPos = rackSlot;
-                m_pRackModel->placeLetter(rackSlot);
+            const int originalRackPos = aLetter.RackPos;
+            if (rackSlot >= 0 && rackSlot < m_pRackModel->rackSize()) {
+                dropLetter(rackSlot, m_pBoard->pointToPlane(aLetter.Point));
+                if (aLetter.IsJoker) {
+                    m_pBoard->setJokerLetter(aLetter.Where, aLetter.What);
+                    m_pBoardModel->updateSquare(aLetter.Point);
+                }
+                if (originalRackPos >= 0 && originalRackPos < m_pRackModel->rackSize()) {
+                    Letter boardLetter = m_pBoard->getLetter(aLetter.Where);
+                    boardLetter.RackPos = originalRackPos;
+                    m_pBoard->setLetter(boardLetter);
+                }
             }
-
-            aLetter.State = LetterState::lsBoard;
-            aLetter.When = m_nMoveHistory;
-            aLetter.Who = m_nCurrentPlayer;
-            m_pBoard->setLetter(aLetter);
-            m_pBoardModel->updateSquare(aLetter.Point);
-            if (m_pBoard->is3D())
-                cubeModel()->updateSquare(aLetter.Point);
         }
         emit placedValueChanged(QString::fromStdString((m_pMoves[m_nMoveHistory - 1]->Value()).get_str()));
     }
