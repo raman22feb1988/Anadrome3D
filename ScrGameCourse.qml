@@ -57,6 +57,49 @@ ColumnLayout {
         return requiredWidth <= colWidth // Account for the bingo icon width + 4px gap so it doesn't overlap
     }
 
+    function autoFitColumn(colIndex) {
+        if (colIndex < 0 || colIndex >= 5) return
+
+        const pad = 12
+        let headerText = String(statTable.model.headerData(colIndex, Qt.Horizontal) ?? "")
+        let maxWidth = fm.advanceWidth(headerText) + 2 * pad
+
+        let role = _roleName[colIndex]
+        let rowCount = sortModel.rowCount()
+
+        for (let r = 0; r < rowCount; r++) {
+            let idx = sortModel.index(r, 0)
+            let cellText = String(sortModel.data(idx, sortModel.roleForName(role)) ?? "")
+            let cellWidth = fm.advanceWidth(cellText) + pad
+
+            if (colIndex === 2) {
+                let isBingo = Boolean(sortModel.data(idx, sortModel.roleForName("isScrabble")))
+                let bWho = Number(sortModel.data(idx, sortModel.roleForName("bonuswho")) ?? -1)
+                let bVal = Number(sortModel.data(idx, sortModel.roleForName("bonus")) ?? 0)
+                let conn = String(sortModel.data(idx, sortModel.roleForName("connectedWords")) ?? "")
+
+                if (isBingo) {
+                    cellWidth += root.lineHeight + 4
+                }
+                // Include inline bonus width if it isn't forced to line 2 by connectedWords
+                if (bWho > -1 && conn === "") {
+                    let bStr = bVal > 0 ? "+" + bVal : String(bVal)
+                    cellWidth += fm.advanceWidth(bStr) + 6
+                }
+            }
+
+            if (cellWidth > maxWidth) {
+                maxWidth = cellWidth
+            }
+        }
+
+        let newWidths = root.columnWidths.slice()
+        newWidths[colIndex] = Math.max(30, Math.ceil(maxWidth))
+        root.columnWidths = newWidths
+        statTable.lastAvailableWidth = newWidths.reduce((sum, w) => sum + w, 0)
+        statTable.forceLayout()
+    }
+
     // TODO: SortFilterProxyModel needs to be on the Qt side
     // no key up/down when sorted possible, no true selection,
     // adding items when sorted not at the right position
@@ -177,6 +220,11 @@ ColumnLayout {
                     property real startX: 0
                     property real startWidth: 0
 
+                    onDoubleClicked: (mouse) => {
+                        mouse.accepted = true
+                        root.autoFitColumn(index)
+                    }
+
                     onPressed: (mouse) => {
                         startX = mapToItem(tableHeader, mouse.x, 0).x
                         startWidth = root.columnWidths[index]
@@ -187,7 +235,7 @@ ColumnLayout {
                         let currentX = mapToItem(tableHeader, mouse.x, 0).x
                         let delta = currentX - startX
                         let newWidths = root.columnWidths.slice()
-                        newWidths[index] = Math.max(30, startWidth + delta) // 30px minimum width
+                        newWidths[index] = Math.max(30, startWidth + delta)
                         root.columnWidths = newWidths
                         statTable.lastAvailableWidth = newWidths.reduce((sum, w) => sum + w, 0)
                         statTable.forceLayout()
