@@ -1200,7 +1200,18 @@ void GamePlay::doSelectedMoveChanged(int move)
         Letter aLetter;
         for (int i = 0; i < m_pMoves[m_nMoveHistory-1]->letterCount(); i++) {
             aLetter = m_pMoves[m_nMoveHistory-1]->getLetter(i);
-            dropLetter(aLetter.RackPos, m_pBoard->pointToPlane(aLetter.Point));
+            int rackSlot = aLetter.RackPos;
+            const QString targetChar = aLetter.IsJoker ? JokerChar : aLetter.What;
+            if (rackSlot < 0 || rackSlot >= m_pRackModel->rackSize()
+                || m_pRackModel->getLetter(rackSlot).What != targetChar) {
+                for (int s = 0; s < m_pRackModel->rackSize(); ++s) {
+                    if (m_pRackModel->getLetter(s).What == targetChar) {
+                        rackSlot = s;
+                        break;
+                    }
+                }
+            }
+            dropLetter(rackSlot, m_pBoard->pointToPlane(aLetter.Point));
             if (aLetter.IsJoker) {
                 m_pBoard->setJokerLetter(aLetter.Where, aLetter.What);
                 m_pBoardModel->updateSquare(aLetter.Point);
