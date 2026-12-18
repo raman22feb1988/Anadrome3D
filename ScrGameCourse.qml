@@ -300,6 +300,11 @@ ColumnLayout {
             onVisibleChanged: Qt.callLater(statTable.forceLayout)
         }
 
+        ScrollBar.horizontal: ScrollBar {
+            id: statHBar
+            policy: ScrollBar.AsNeeded
+        }
+
         model: sortModel
         columnSpacing: 1
         rowSpacing: 1
