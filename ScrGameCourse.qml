@@ -93,10 +93,48 @@ ColumnLayout {
             }
         }
 
-        let newWidths = root.columnWidths.slice()
+        applyColumnWidth(colIndex, Math.ceil(maxWidth))
+
+        /* let newWidths = root.columnWidths.slice()
         newWidths[colIndex] = Math.max(30, Math.ceil(maxWidth))
         root.columnWidths = newWidths
         statTable.lastAvailableWidth = newWidths.reduce((sum, w) => sum + w, 0)
+        statTable.forceLayout() */
+    }
+
+    function availableTableWidth() {
+        const sbWidth = statVBar.visible ? statVBar.width : 0
+        const spacingTotal = statTable.columnSpacing * 4
+        return Math.max(150, statTable.width - sbWidth - spacingTotal)
+    }
+
+    function applyColumnWidth(colIndex, requestedWidth) {
+        if (!root.widthsInitialized || root.columnWidths.length !== 5) return
+
+        const minCol = 30
+        const minWordCol = 40
+        const totalAvail = availableTableWidth()
+        let newWidths = root.columnWidths.slice()
+
+        if (colIndex === 1) {
+            // Dragging/auto-fitting column 1 ("word"): adjust column 2 ("value") to absorb the delta
+            let otherFixed = newWidths[0] + newWidths[3] + newWidths[4]
+            let maxWordWidth = Math.max(minWordCol, totalAvail - otherFixed - minCol)
+            newWidths[1] = Math.min(maxWordWidth, Math.max(minWordCol, requestedWidth))
+            newWidths[2] = Math.max(minCol, totalAvail - otherFixed - newWidths[1])
+        } else {
+            // Dragging/auto-fitting any other column: column 1 ("word") absorbs the delta
+            let otherFixed = 0
+            for (let i = 0; i < 5; i++) {
+                if (i !== 1 && i !== colIndex) otherFixed += newWidths[i]
+            }
+            let maxColWidth = Math.max(minCol, totalAvail - otherFixed - minWordCol)
+            newWidths[colIndex] = Math.min(maxColWidth, Math.max(minCol, requestedWidth))
+            newWidths[1] = Math.max(minWordCol, totalAvail - otherFixed - newWidths[colIndex])
+        }
+
+        root.columnWidths = newWidths
+        statTable.lastAvailableWidth = totalAvail
         statTable.forceLayout()
     }
 
@@ -234,11 +272,13 @@ ColumnLayout {
                         if (!pressed) return
                         let currentX = mapToItem(tableHeader, mouse.x, 0).x
                         let delta = currentX - startX
-                        let newWidths = root.columnWidths.slice()
+                        root.applyColumnWidth(index, startWidth + delta)
+
+                        /* let newWidths = root.columnWidths.slice()
                         newWidths[index] = Math.max(30, startWidth + delta)
                         root.columnWidths = newWidths
                         statTable.lastAvailableWidth = newWidths.reduce((sum, w) => sum + w, 0)
-                        statTable.forceLayout()
+                        statTable.forceLayout() */
                     }
                 }
             }
