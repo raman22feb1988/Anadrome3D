@@ -122,7 +122,7 @@ ColumnLayout {
         Layout.fillHeight: true
         clip: true
         boundsMovement: Flickable.StopAtBounds
-        onWidthChanged: statTable.forceLayout()
+        onWidthChanged: Qt.callLater(statTable.forceLayout)
 
         columnWidthProvider: function(column) {
             const pad = 12
@@ -139,7 +139,7 @@ ColumnLayout {
 
         ScrollBar.vertical: ScrollBar {
             id: statVBar
-            onVisibleChanged: statTable.forceLayout()
+            onVisibleChanged: Qt.callLater(statTable.forceLayout)
         }
 
         model: sortModel
