@@ -1563,6 +1563,21 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     settings.beginGroup("game");
     {
         m_lPlayerNames = settings.value("PlayerNames").toStringList();
+        const QString defaultNames[4] = {
+            tr("1st Player"),
+            tr("2nd Player"),
+            tr("3rd Player"),
+            tr("4th Player")
+        };
+        if (m_lPlayerNames.isEmpty()) {
+            m_lPlayerNames.append(defaultNames[0]);
+        } else {
+            for (int i = 0; i < m_lPlayerNames.count(); ++i) {
+                if (m_lPlayerNames[i].trimmed().isEmpty()) {
+                    m_lPlayerNames[i] = (i < 4) ? defaultNames[i] : tr("Player %1").arg(i + 1);
+                }
+            }
+        }
         m_pMsgModel->playerNames(m_lPlayerNames); // to highlight player messages
         m_nPlayerCount = m_lPlayerNames.count();
         m_nSeed = settings.value("Seed", -1).toLongLong();
