@@ -14,6 +14,7 @@ ColumnLayout {
 
     property var columnWidths: []
     property bool widthsInitialized: false
+    property bool hasManualOverflow: false
     property var _roleName: ["move", "word", "value", "best", "time"]
     property int _sortIndex: 0
     property int _sortOrder: 0
@@ -22,6 +23,7 @@ ColumnLayout {
         id: courseSettings
         category: "ScrGameCourse"
         property string savedColumnWidths: ""
+        property bool savedManualOverflow: false
     }
 
     Component.onCompleted: {
@@ -30,6 +32,7 @@ ColumnLayout {
                 let parsed = JSON.parse(courseSettings.savedColumnWidths)
                 if (Array.isArray(parsed) && parsed.length === 5) {
                     root.columnWidths = parsed
+                    root.hasManualOverflow = courseSettings.savedManualOverflow
                     root.widthsInitialized = true
                 }
             } catch (e) {
@@ -41,6 +44,12 @@ ColumnLayout {
     onColumnWidthsChanged: {
         if (root.widthsInitialized && root.columnWidths.length === 5) {
             courseSettings.savedColumnWidths = JSON.stringify(root.columnWidths)
+        }
+    }
+
+    onHasManualOverflowChanged: {
+        if (root.widthsInitialized) {
+            courseSettings.savedManualOverflow = root.hasManualOverflow
         }
     }
 
@@ -134,7 +143,9 @@ ColumnLayout {
         }
 
         root.columnWidths = newWidths
-        statTable.lastAvailableWidth = newWidths.reduce((sum, w) => sum + w, 0)
+        let totalWidth = newWidths.reduce((sum, w) => sum + w, 0)
+        root.hasManualOverflow = totalWidth > totalAvailable + 0.5
+        statTable.lastAvailableWidth = totalWidth
         statTable.forceLayout()
     }
 
@@ -152,6 +163,7 @@ ColumnLayout {
 
         root.columnWidths = col
         root.widthsInitialized = true
+        root.hasManualOverflow = false
         statTable.lastAvailableWidth = availableWidth
         statTable.forceLayout()
     }
@@ -219,7 +231,9 @@ ColumnLayout {
         newWidths[1] = Math.max(minWordCol, totalAvailable - fixedSum)
 
         root.columnWidths = newWidths
-        statTable.lastAvailableWidth = newWidths.reduce((sum, w) => sum + w, 0)
+        let totalWidth = newWidths.reduce((sum, w) => sum + w, 0)
+        root.hasManualOverflow = totalWidth > totalAvailable + 0.5
+        statTable.lastAvailableWidth = totalWidth
         statTable.forceLayout()
     }
 
@@ -372,7 +386,7 @@ ColumnLayout {
             TapHandler {
                 acceptedButtons: Qt.RightButton
                 onTapped: (eventPoint) => {
-                    let pos = headerDel.mapToItem(tableHeader, eventPoint.position.x, eventPoint.position.y)
+                    // let pos = headerDel.mapToItem(tableHeader, eventPoint.position.x, eventPoint.position.y)
                     headerContextMenu.popup(headerDel, eventPoint.position.x, eventPoint.position.y)
                 }
             }
@@ -472,12 +486,13 @@ ColumnLayout {
             if (root.columnWidths.length === 5) {
                 let total = root.columnWidths.reduce((a, b) => a + b, 0)
                 let base = lastAvailableWidth > 0 ? lastAvailableWidth : total
+                if (total <= availableWidth + 0.5) root.hasManualOverflow = false
 
-                if (base > 0 && base <= availableWidth + 0.5 && Math.abs(availableWidth - base) > 0.5) {
+                if (!root.hasManualOverflow && base > 0 && Math.abs(availableWidth - base) > 0.5) {
                     let ratio = availableWidth / base
                     root.columnWidths = root.columnWidths.map((w, i) => Math.max(i === 1 ? 40 : 30, w * ratio))
                 }
-                lastAvailableWidth = Math.max(availableWidth, root.columnWidths.reduce((a, b) => a + b, 0))
+                lastAvailableWidth = availableWidth
             }
 
             Qt.callLater(statTable.forceLayout)

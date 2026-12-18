@@ -13,7 +13,7 @@ Rectangle {
     property int shadowElide: Text.ElideNone
     property int shadowHeight //content height
     property int shadowWidth  //content width
-    property font font
+    property font font: Qt.application.font
 
     border.width: active ? 1 : 0
     border.color: "red"
