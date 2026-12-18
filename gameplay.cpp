@@ -1651,6 +1651,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
             for (int j=0; j < nLetters; j++) {
                 settings.setArrayIndex(j);
                 aLetter.fromString(settings.value("letter").toStringList());
+                aLetter.State = LetterState::lsBoard;
                 m_pBoard->setLetter(aLetter);
                 m_bIsAccepted = m_pMoves.last()->addLetter(aLetter);
             }
