@@ -8,7 +8,7 @@ ColumnLayout {
     Layout.fillWidth: true
 
     TextMetrics { id: tm }
-    TextMetrics { id: measureTm; font: tm.font }
+    FontMetrics { id: fm; font: tm.font }
     readonly property real lineHeight: tm.height
 
     property var columnWidths: []
@@ -20,10 +20,9 @@ ColumnLayout {
     function bonusFitsOnFirstLine(valueStr, bonusVal, bonusWhoVal, isScrabbleVal) {
         if (bonusWhoVal <= -1) return true // No bonus to display
         let colWidth = (root.widthsInitialized && root.columnWidths.length > 2) ? root.columnWidths[2] : 60
-        measureTm.text = String(valueStr)
-        let scoreWidth = measureTm.width
-        measureTm.text = bonusVal > 0 ? "+" + bonusVal : String(bonusVal)
-        let bonusWidth = measureTm.width
+        let scoreWidth = fm.advanceWidth(String(valueStr))
+        let bonusStr = bonusVal > 0 ? "+" + bonusVal : String(bonusVal)
+        let bonusWidth = fm.advanceWidth(bonusStr)
         // Score + 4px gap + bonus + 6px outer buffer
         let requiredWidth = scoreWidth + 4 + bonusWidth + 6 + (isScrabbleVal ? root.lineHeight + 4 : 0) // 6px horizontal padding buffer
         return requiredWidth <= colWidth // Account for the bingo icon width + 4px gap so it doesn't overlap
@@ -225,8 +224,8 @@ ColumnLayout {
             readonly property string bonusText: bonuswho > -1 ? (bonus > 0 ? "+" + bonus : String(bonus)) : ""
 
             implicitHeight: (connectedWords !== "" || (bonuswho > -1 && !bonusOnFirstLine))
-                            ? tm.height * 2 // 2x height when connected words or end-of-game/challenge bonus is shown
-                            : tm.height
+                            ? root.lineHeight * 2 // 2x height when connected words or end-of-game/challenge bonus is shown
+                            : root.lineHeight
 
             color: GamePlay.gamecourseModel.selectedMove === model.move
                     ? config.myPalette.highlight
@@ -235,7 +234,7 @@ ColumnLayout {
             ShadowText {
                 id: msgText
                 width: parent.width
-                height: tm.height
+                height: root.lineHeight
                 color: parent.color
                 shadowText: model.column === 0
                             ? move
@@ -262,7 +261,7 @@ ColumnLayout {
                     id: bingoIcon
                     source: "qrc:///resources/bingo.png"
                     visible: (model.column === 2) && isScrabble
-                    width: tm.height
+                    width: root.lineHeight
                     height: width
                 }
 
@@ -279,7 +278,7 @@ ColumnLayout {
                            ? Qt.lighter(config.myPalette.windowText, 0.8)
                            : Qt.darker(config.myPalette.windowText, 0.8)
 
-                    height: tm.height
+                    height: root.lineHeight
                     horizontalAlignment: Text.AlignLeft
                     verticalAlignment: Text.AlignVCenter
 
