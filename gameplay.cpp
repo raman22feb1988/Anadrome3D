@@ -1146,12 +1146,12 @@ void GamePlay::doSelectedMoveChanged(int move)
             if (m_pBoard->is3D()) {
                 setActivePosition(m_pMoves.last()->activePosition());
                 emit activePositionChanged();
-                setActiveDimension(m_pMoves.last()->activeDimension()); //move's dimension is also used for position at col/row
+                setActiveDimension(m_pMoves.last()->activeDimension()); // move's dimension is also used for position at col/row
                 emit activeDimensionChanged();
             }
         }
     } else {
-        resetPieces(); //clear last() move
+        // store live board and rack BEFORE resetPieces() clears unconfirmed current-turn tiles
         m_bIsHistory = true; emit isHistoryChanged();
         // store board and rack
         if (m_pTempBoard == nullptr) {
@@ -1161,6 +1161,8 @@ void GamePlay::doSelectedMoveChanged(int move)
             for (int i=0; i<m_pRackModel->rackSize(); i++)
                 m_pTempLetters.append( m_pRackModel->getLetter(i) );
         }
+        // clear current turn's unconfirmed pieces for history view
+        resetPieces(); // clear last() move
         // setup board and rack resp. selected move
         m_pBoard->initialize(m_pTempBoard, m_nMoveHistory-1);
         aLetters = m_pGameCourseModel->getRack(m_nMoveHistory-1);
@@ -1168,7 +1170,7 @@ void GamePlay::doSelectedMoveChanged(int move)
         m_nCurrentPlayer = (m_nMoveHistory-1) % m_nPlayerCount;
         if (m_pBoard->is3D()) {
             setActivePosition(m_pMoves[m_nMoveHistory-1]->activePosition());
-            setActiveDimension(m_pMoves[m_nMoveHistory-1]->activeDimension()); //move's dimension is also used for position at col/row
+            setActiveDimension(m_pMoves[m_nMoveHistory-1]->activeDimension()); // move's dimension is also used for position at col/row
         }
     }
     emit currentPlayerChanged();
