@@ -228,7 +228,7 @@ ColumnLayout {
             implicitHeight: (connectedWords !== "" || (bonuswho > -1 && !bonusOnFirstLine))
                             ? root.lineHeight * 2 // 2x height when connected words or end-of-game/challenge bonus is shown
                             : root.lineHeight
-
+            onImplicitHeightChanged: Qt.callLater(statTable.forceLayout)
             color: GamePlay.gamecourseModel.selectedMove === model.move
                     ? config.myPalette.highlight
                     : config.myPalette.window
@@ -287,8 +287,9 @@ ColumnLayout {
                     leftPadding: (model.column === 1) ? 6 :
                                  (inlineBonus && !bingoIcon.visible) ? 2 : 0
 
-                    anchors.top: inlineBonus ? parent.top : undefined
-                    anchors.bottom: inlineBonus ? undefined : parent.bottom
+                    /* anchors.top: inlineBonus ? parent.top : undefined
+                    anchors.bottom: inlineBonus ? undefined : parent.bottom */
+                    y: inlineBonus ? 0 : root.lineHeight
                     anchors.left: (inlineBonus && bingoIcon.visible) ? bingoIcon.right : parent.left
                     anchors.leftMargin: (inlineBonus && bingoIcon.visible) ? 4 : 0
                     anchors.right: parent.right
