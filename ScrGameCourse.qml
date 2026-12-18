@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtCore
 
 ColumnLayout {
     id: root
@@ -16,6 +17,32 @@ ColumnLayout {
     property var _roleName: ["move", "word", "value", "best", "time"]
     property int _sortIndex: 0
     property int _sortOrder: 0
+
+    Settings {
+        id: courseSettings
+        category: "ScrGameCourse"
+        property string savedColumnWidths: ""
+    }
+
+    Component.onCompleted: {
+        if (courseSettings.savedColumnWidths !== "") {
+            try {
+                let parsed = JSON.parse(courseSettings.savedColumnWidths)
+                if (Array.isArray(parsed) && parsed.length === 5) {
+                    root.columnWidths = parsed
+                    root.widthsInitialized = true
+                }
+            } catch (e) {
+                // Fallback to default width calculation on corrupted data
+            }
+        }
+    }
+
+    onColumnWidthsChanged: {
+        if (root.widthsInitialized && root.columnWidths.length === 5) {
+            courseSettings.savedColumnWidths = JSON.stringify(root.columnWidths)
+        }
+    }
 
     function bonusFitsOnFirstLine(valueStr, bonusVal, bonusWhoVal, isScrabbleVal, connectedStr) {
         if (bonusWhoVal <= -1) return true // No bonus to display
