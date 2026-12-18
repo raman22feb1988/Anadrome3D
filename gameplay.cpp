@@ -812,7 +812,8 @@ void GamePlay::exchangeLetter(const unsigned int rackIndex)
 
 void GamePlay::resetPieces()
 {
-    m_pMoves.last()->clear();
+    if (!m_bIsHistory && m_bIsRunning)
+        m_pMoves.last()->clear();
     Letter aLetter;
     for (int i=0; i<m_pBoard->getFieldSize(); i++)
     {
@@ -1060,7 +1061,8 @@ int GamePlay::removeLetter(Letter aLetter)
         if (m_pBoard->is3D()) cubeModel()->updateSquare(aPoint); // aIndex);
         m_pRackModel->setLetter(aLetter);
 
-        m_bIsAccepted = m_pMoves.last()->deleteLetter(z); // deleteLetter() clears the bonus too
+        if (!m_bIsHistory && m_bIsRunning)
+            m_bIsAccepted = m_pMoves.last()->deleteLetter(z); // deleteLetter() clears the bonus too
 
         emit placedValueChanged(QString::fromStdString((m_pMoves.last()->Value()).get_str()));
         emit isAcceptedChanged();
@@ -1177,6 +1179,29 @@ void GamePlay::doSelectedMoveChanged(int move)
         // setup board and rack resp. selected move
         m_pBoard->initialize(m_pTempBoard, m_nMoveHistory-1);
         aLetters = m_pGameCourseModel->getRack(m_nMoveHistory-1);
+
+        // Align aLetters slots with each played tile's saved RackPos (handles legacy saves where rack order differed)
+        if (!aLetters.isEmpty()) {
+            for (int i = 0; i < m_pMoves[m_nMoveHistory - 1]->letterCount(); i++) {
+                const Letter mvLetter = m_pMoves[m_nMoveHistory - 1]->getLetter(i);
+                const QString targetChar = mvLetter.IsJoker ? JokerChar : mvLetter.What;
+                const int targetPos = static_cast<int>(mvLetter.RackPos);
+                if (targetPos >= 0 && targetPos < aLetters.count()
+                    && (aLetters[targetPos].IsEmpty()
+                        || aLetters[targetPos].What != targetChar
+                        || aLetters[targetPos].IsJoker != mvLetter.IsJoker)) {
+                    for (int s = 0; s < aLetters.count(); ++s) {
+                        if (!aLetters[s].IsEmpty()
+                            && aLetters[s].What == targetChar
+                            && aLetters[s].IsJoker == mvLetter.IsJoker) {
+                            aLetters.swapItemsAt(targetPos, s);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
         m_bIsFirstMove = m_pMoves[m_nMoveHistory-1]->isFirstMove();
         m_nCurrentPlayer = (m_nMoveHistory-1) % m_nPlayerCount;
         if (m_pBoard->is3D()) {
