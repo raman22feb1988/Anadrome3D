@@ -8,6 +8,8 @@ ColumnLayout {
     Layout.fillWidth: true
 
     TextMetrics { id: tm }
+    TextMetrics { id: measureTm; font: tm.font }
+    readonly property real lineHeight: tm.height
 
     property var columnWidths: []
     property bool widthsInitialized: false
@@ -17,25 +19,14 @@ ColumnLayout {
 
     function bonusFitsOnFirstLine(valueStr, bonusVal, bonusWhoVal, isScrabbleVal) {
         if (bonusWhoVal <= -1) return true // No bonus to display
-
-        let colWidth = (root.widthsInitialized && root.columnWidths.length > 2)
-                       ? root.columnWidths[2]
-                       : 60
-
-        tm.text = String(valueStr)
-        let scoreWidth = tm.width
-
-        tm.text = bonusVal > 0 ? "+" + bonusVal : String(bonusVal)
-        let bonusWidth = tm.width
-
+        let colWidth = (root.widthsInitialized && root.columnWidths.length > 2) ? root.columnWidths[2] : 60
+        measureTm.text = String(valueStr)
+        let scoreWidth = measureTm.width
+        measureTm.text = bonusVal > 0 ? "+" + bonusVal : String(bonusVal)
+        let bonusWidth = measureTm.width
         // Score + 4px gap + bonus + 6px outer buffer
-        let requiredWidth = scoreWidth + 4 + bonusWidth + 6 // 6px horizontal padding buffer
-
-        if (isScrabbleVal) {
-            requiredWidth += tm.height + 4 // Account for the bingo icon width + 4px gap so it doesn't overlap
-        }
-
-        return requiredWidth <= colWidth
+        let requiredWidth = scoreWidth + 4 + bonusWidth + 6 + (isScrabbleVal ? root.lineHeight + 4 : 0) // 6px horizontal padding buffer
+        return requiredWidth <= colWidth // Account for the bingo icon width + 4px gap so it doesn't overlap
     }
 
     // TODO: SortFilterProxyModel needs to be on the Qt side
