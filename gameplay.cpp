@@ -1222,6 +1222,7 @@ void GamePlay::doSelectedMoveChanged(int move)
                                     : EmptyLetter;
 
             if (directSlot.IsEmpty() || directSlot.What != targetChar || directSlot.IsJoker != aLetter.IsJoker) {
+                rackSlot = -1;
                 for (int s = 0; s < m_pRackModel->rackSize(); ++s) {
                     Letter candidate = m_pRackModel->getLetter(s);
                     if (!candidate.IsEmpty() && candidate.What == targetChar && candidate.IsJoker == aLetter.IsJoker) {

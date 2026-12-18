@@ -92,6 +92,8 @@ struct Letter
         Point = Point3D(aList[8].toUInt(),aList[9].toUInt(),aList[10].toUInt());
         State = static_cast<LetterState::State>(aList[11].toInt());
         Revalue = (aList.size() > 12 ? aList[12].toUInt() : Value);
+        if (State == LetterState::lsEmpty || What.isEmpty() || What == QString(QChar::Null))
+            *this = Letter{};
     }
     bool IsEmpty()
     {
