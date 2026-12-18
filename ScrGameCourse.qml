@@ -597,7 +597,7 @@ ColumnLayout {
 
             MouseArea {
                 anchors.fill: parent
-                //TODO: gamecourse: history should be avail in network mode too
+                //TODO: gamecourse: history should be available in network mode too
                 onClicked: if (!GamePlay.isConnected) {
                     forceActiveFocus()
                     GamePlay.gamecourseModel.selectedMove = model.move
