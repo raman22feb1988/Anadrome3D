@@ -204,8 +204,21 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     m_lPlayerNames.clear();
     emit numberOfPlayersChanged(); //refresh names in case the number is equal
     m_lPlayerNames = gameConfig["PlayerNames"].toStringList();
-    if (m_lPlayerNames.isEmpty())
-        m_lPlayerNames.append(tr("1st Player"));
+    const QString defaultNames[4] = {
+        tr("1st Player"),
+        tr("2nd Player"),
+        tr("3rd Player"),
+        tr("4th Player")
+    };
+    if (m_lPlayerNames.isEmpty()) {
+        m_lPlayerNames.append(defaultNames[0]);
+    } else {
+        for (int i = 0; i < m_lPlayerNames.count(); ++i) {
+            if (m_lPlayerNames[i].trimmed().isEmpty()) {
+                m_lPlayerNames[i] = (i < 4) ? defaultNames[i] : tr("Player %1").arg(i + 1);
+            }
+        }
+    }
 
     bool ok = false;
     m_nSeed = gameConfig["Seed"].toString().toLongLong(&ok);
