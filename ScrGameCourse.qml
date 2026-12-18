@@ -22,9 +22,14 @@ ColumnLayout {
                        ? root.columnWidths[2]
                        : 60
 
-        let bonusStr = " " + (bonusVal > 0 ? "+" + bonusVal : bonusVal)
-        tm.text = String(valueStr) + bonusStr
-        let requiredWidth = tm.width + 6 // 6px horizontal padding buffer
+        tm.text = String(valueStr)
+        let scoreWidth = tm.width
+
+        tm.text = bonusVal > 0 ? "+" + bonusVal : String(bonusVal)
+        let bonusWidth = tm.width
+
+        // Score + 4px gap + bonus + 6px outer buffer
+        let requiredWidth = scoreWidth + 4 + bonusWidth + 6 // 6px horizontal padding buffer
 
         if (isScrabbleVal) {
             requiredWidth += tm.height + 4 // Account for the bingo icon width + 4px gap so it doesn't overlap
@@ -233,8 +238,8 @@ ColumnLayout {
                             : tm.height
 
             color: GamePlay.gamecourseModel.selectedMove === model.move
-                   ? config.myPalette.highlight
-                   : config.myPalette.window
+                    ? config.myPalette.highlight
+                    : config.myPalette.window
 
             ShadowText {
                 id: msgText
@@ -246,7 +251,7 @@ ColumnLayout {
                             : model.column === 1
                               ? word
                               : model.column === 2
-                                ? (bonuswho > -1 && bonusOnFirstLine ? value + " " + bonusText : value)
+                                ? value
                                 : model.column === 3
                                   ? best
                                   : model.column === 4
@@ -260,30 +265,40 @@ ColumnLayout {
                 shadowHorzAlign: (model.column === 1)
                                  ? config.ltr ? Text.AlignLeft : Text.AlignRight
                                  : Text.AlignRight
-            }
+                }
 
-            Image {
-                source: "qrc:///resources/bingo.png"
-                visible: (model.column === 2) && isScrabble
-                width: tm.height
-                height: width
-            }
+                Image {
+                    id: bingoIcon
+                    source: "qrc:///resources/bingo.png"
+                    visible: (model.column === 2) && isScrabble
+                    width: tm.height
+                    height: width
+                }
 
-            Text {
-                id: msgConnected
-                text: (model.column === 1) ? connectedWords :
-                      (model.column === 2 && !bonusOnFirstLine) ? bonusText : ""
-                // horizontalAlignment: (model.column === 2) ? Text.AlignRight : Text.AlignLeft
-                style: (model.column === 2) && bonuswho > -1 ? Text.Outline : Text.Normal
-                styleColor: (model.column === 2) && bonuswho > -1 ? Qt.lighter(config.playercolors.get(bonuswho).itemColor) : ""
-                color: isDark(config.myPalette.window)
-                       ? Qt.lighter(config.myPalette.windowText, 0.8)
-                       : Qt.darker(config.myPalette.windowText, 0.8)
-                leftPadding: (model.column === 1) ? 6 : 0
-                anchors.bottom: parent.bottom
-                width: parent.width
-                elide: Text.ElideRight
-            }
+                Text {
+                    id: msgConnected
+                    readonly property bool inlineBonus: (model.column === 2) && bonuswho > -1 && bonusOnFirstLine
+
+                    text: (model.column === 1) ? connectedWords :
+                          (model.column === 2) ? bonusText : ""
+                    // horizontalAlignment: (model.column === 2) ? Text.AlignRight : Text.AlignLeft
+                    style: (model.column === 2) && bonuswho > -1 ? Text.Outline : Text.Normal
+                    styleColor: (model.column === 2) && bonuswho > -1 ? Qt.lighter(config.playercolors.get(bonuswho).itemColor) : ""
+                    color: isDark(config.myPalette.window)
+                           ? Qt.lighter(config.myPalette.windowText, 0.8)
+                           : Qt.darker(config.myPalette.windowText, 0.8)
+
+                    leftPadding: (model.column === 1) ? 6 : 0
+                    horizontalAlignment: inlineBonus ? Text.AlignLeft : Text.AlignLeft
+
+                    anchors.top: inlineBonus ? parent.top : undefined
+                    anchors.bottom: inlineBonus ? undefined : parent.bottom
+                    anchors.left: (inlineBonus && bingoIcon.visible) ? bingoIcon.right : parent.left
+                    anchors.leftMargin: (inlineBonus && bingoIcon.visible) ? 4 : 0
+                    anchors.right: parent.right
+
+                    elide: Text.ElideRight
+                }
 
             MouseArea {
                 anchors.fill: parent
