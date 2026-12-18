@@ -350,12 +350,13 @@ ColumnLayout {
                 }
             }
 
-            // Resize handle on the right edge of each column header
+            // Resize handle on the right edge of each column header (hidden on the last column)
             Item {
                 width: 8
                 height: parent.height
                 anchors.right: parent.right
                 z: 1
+                visible: index < 4
 
                 MouseArea {
                     anchors.fill: parent
