@@ -1678,20 +1678,34 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
                     // New save files: exact rack was saved
                     m_pRackModel->setInitialRack(aLetters);
                 } else {
-                    // Older save files: reconstruct final turn's starting rack from remaining rack + played move tiles
-                    QList<Letter> reconstructedRack;
+                    // Older save files: reconstruct final turn's starting rack from remaining rack + played move tiles preserving original slot positions:
+                    QList<Letter> reconstructedRack(m_pRackModel->rackSize(), EmptyLetter);
                     const int finalPlayer = i % m_nPlayerCount;
                     for (int r = 0; r < m_pRackModel->rackSize(); r++) {
                         Letter rem = m_pRackModel->getLetter(r, finalPlayer);
-                        if (!rem.IsEmpty())
-                            reconstructedRack.append(rem);
+                        if (!rem.IsEmpty()) {
+                            rem.RackPos = r;
+                            reconstructedRack[r] = rem;
+                        }
                     }
                     for (int m = 0; m < m_pMoves.last()->letterCount(); m++) {
                         Letter played = m_pMoves.last()->getLetter(m);
                         if (played.IsJoker)
                             played.What = JokerChar;
                         played.State = LetterState::lsRack;
-                        reconstructedRack.append(played);
+                        int slot = played.RackPos;
+                        if (slot < 0 || slot >= reconstructedRack.size() || !reconstructedRack[slot].IsEmpty()) {
+                            for (int s = 0; s < reconstructedRack.size(); ++s) {
+                                if (reconstructedRack[s].IsEmpty()) {
+                                    slot = s;
+                                    break;
+                                }
+                            }
+                        }
+                        if (slot >= 0 && slot < reconstructedRack.size()) {
+                            played.RackPos = slot;
+                            reconstructedRack[slot] = played;
+                        }
                     }
                     m_pRackModel->setInitialRack(reconstructedRack);
                 }
