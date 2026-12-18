@@ -288,8 +288,12 @@ ColumnLayout {
                            ? Qt.lighter(config.myPalette.windowText, 0.8)
                            : Qt.darker(config.myPalette.windowText, 0.8)
 
-                    leftPadding: (model.column === 1) ? 6 : 0
-                    horizontalAlignment: inlineBonus ? Text.AlignLeft : Text.AlignLeft
+                    height: tm.height
+                    horizontalAlignment: Text.AlignLeft
+                    verticalAlignment: Text.AlignVCenter
+
+                    leftPadding: (model.column === 1) ? 6 :
+                                 (inlineBonus && !bingoIcon.visible) ? 2 : 0
 
                     anchors.top: inlineBonus ? parent.top : undefined
                     anchors.bottom: inlineBonus ? undefined : parent.bottom
