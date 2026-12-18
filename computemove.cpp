@@ -428,11 +428,13 @@ bool computeWord::canPlaceWord(const QString sWord, const int nBoardPos,
             aLetter = aBoard->getLetter(nColRow, nBoardPos+nWordPos);
         }
         if ( aLetter.IsEmpty() ) {
+            /* int nRack = getRackLetter(aRackLetter, sWord[nWordPos]);
+            if (nRack == -1) nRack = getRackLetter(aRackLetter, JokerChar); // try joker */
             int nRack = preferJoker ? getRackLetter(aRackLetter, JokerChar)
                                     : getRackLetter(aRackLetter, sWord[nWordPos]);
             if (nRack == -1)
                 nRack = preferJoker ? getRackLetter(aRackLetter, sWord[nWordPos])
-                                    : getRackLetter(aRackLetter, JokerChar); // try joker
+                                    : getRackLetter(aRackLetter, JokerChar);
             if (nRack >= 0) {
                 aLetter = aRackLetter[nRack];
                 if (aLetter.IsJoker) aLetter.What = sWord[nWordPos];

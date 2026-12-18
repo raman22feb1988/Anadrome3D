@@ -1650,8 +1650,35 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
                 aLetters.append(aLetter);
             }
             settings.endArray();
-            if (i < nMoves-1 || !settings.value("game/IsRunning").toBool()) //initial rack of very last move is stored in setLocalPlayer()
+
+            /* if (i < nMoves-1 || !settings.value("game/IsRunning").toBool()) //initial rack of very last move is stored in setLocalPlayer()
+                m_pRackModel->setInitialRack(aLetters); */
+
+            if (i < nMoves - 1) {
                 m_pRackModel->setInitialRack(aLetters);
+            } else if (!settings.value("game/IsRunning").toBool()) {
+                if (!aLetters.isEmpty()) {
+                    // New save files: exact rack was saved
+                    m_pRackModel->setInitialRack(aLetters);
+                } else {
+                    // Older save files: reconstruct final turn's starting rack from remaining rack + played move tiles
+                    QList<Letter> reconstructedRack;
+                    const int finalPlayer = i % m_nPlayerCount;
+                    for (int r = 0; r < m_pRackModel->rackSize(); r++) {
+                        Letter rem = m_pRackModel->getLetter(r, finalPlayer);
+                        if (!rem.IsEmpty())
+                            reconstructedRack.append(rem);
+                    }
+                    for (int m = 0; m < m_pMoves.last()->letterCount(); m++) {
+                        Letter played = m_pMoves.last()->getLetter(m);
+                        if (played.IsJoker)
+                            played.What = JokerChar;
+                        played.State = LetterState::lsRack;
+                        reconstructedRack.append(played);
+                    }
+                    m_pRackModel->setInitialRack(reconstructedRack);
+                }
+            }
 
             if (i < nMoves-1) {
                 nextPlayer(true); //bIsLoading = true; last move when game has ended follows below
