@@ -17,8 +17,10 @@ ColumnLayout {
     property int _sortIndex: 0
     property int _sortOrder: 0
 
-    function bonusFitsOnFirstLine(valueStr, bonusVal, bonusWhoVal, isScrabbleVal) {
+    function bonusFitsOnFirstLine(valueStr, bonusVal, bonusWhoVal, isScrabbleVal, connectedStr) {
         if (bonusWhoVal <= -1) return true // No bonus to display
+        if (connectedStr !== "") return false // Row is already 2 lines tall; place bonus on line 2
+
         let colWidth = (root.widthsInitialized && root.columnWidths.length > 2) ? root.columnWidths[2] : 60
         let scoreWidth = fm.advanceWidth(String(valueStr))
         let bonusStr = bonusVal > 0 ? "+" + bonusVal : String(bonusVal)
@@ -220,7 +222,7 @@ ColumnLayout {
             id: rowDelegate
             implicitWidth: parent.width
 
-            readonly property bool bonusOnFirstLine: root.bonusFitsOnFirstLine(value, bonus, bonuswho, isScrabble)
+            readonly property bool bonusOnFirstLine: root.bonusFitsOnFirstLine(value, bonus, bonuswho, isScrabble, connectedWords)
             readonly property string bonusText: bonuswho > -1 ? (bonus > 0 ? "+" + bonus : String(bonus)) : ""
 
             implicitHeight: (connectedWords !== "" || (bonuswho > -1 && !bonusOnFirstLine))
