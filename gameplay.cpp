@@ -1152,9 +1152,8 @@ void GamePlay::doSelectedMoveChanged(int move)
         }
     } else {
         // store live board and rack BEFORE resetPieces() clears unconfirmed current-turn tiles
-        m_bIsHistory = true; emit isHistoryChanged();
-        // store board and rack
         if (m_pTempBoard == nullptr) {
+            // store board and rack
             m_pTempBoard = new board();
             m_pTempBoard->initialize(m_pBoard);
             m_pTempLetters.clear();
@@ -1162,7 +1161,9 @@ void GamePlay::doSelectedMoveChanged(int move)
                 m_pTempLetters.append( m_pRackModel->getLetter(i) );
         }
         // clear current turn's unconfirmed pieces for history view
-        resetPieces(); // clear last() move
+        if (!m_bIsHistory && m_bIsRunning) // clear last() move
+            resetPieces(); // clear unconfirmed live move only if game is still running
+        m_bIsHistory = true; emit isHistoryChanged();
         // setup board and rack resp. selected move
         m_pBoard->initialize(m_pTempBoard, m_nMoveHistory-1);
         aLetters = m_pGameCourseModel->getRack(m_nMoveHistory-1);
