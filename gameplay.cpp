@@ -974,7 +974,7 @@ QString GamePlay::getAllStat()
 void GamePlay::dropLetter(const uint rackIndex, const uint boardIndex)
 {
     Letter aLetter = m_pRackModel->getLetter(rackIndex);
-
+    aLetter.RackPos = rackIndex;
     aLetter.State = LetterState::lsBoard;
     aLetter.When = m_bIsHistory ? m_nMoveHistory : m_nCurrentMove;
     aLetter.Who = m_nCurrentPlayer;
@@ -1121,6 +1121,9 @@ QString GamePlay::getMeaningAt(const int index)
 
 void GamePlay::doSelectedMoveChanged(int move)
 {
+    if (move == -1 && !m_bIsHistory && m_pTempBoard == nullptr)
+        return;
+
     m_nMoveHistory = move;
     QList<Letter> aLetters;
 
@@ -1728,6 +1731,11 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         setActivePosition(settings.value("ActivePosition").toInt());
         emit activePositionChanged();
     }
+
+    m_bIsHistory = false;
+    delete m_pTempBoard;
+    m_pTempBoard = nullptr;
+    m_pTempLetters.clear();
 
     syncConfigToUI(bIs3D, aRackSize, sCategories); // <-- Syncs loaded game rules to QML ScrConfig
 
