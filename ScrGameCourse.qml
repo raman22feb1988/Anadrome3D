@@ -156,6 +156,73 @@ ColumnLayout {
         statTable.forceLayout()
     }
 
+    function measureColumnContentWidth(colIndex) {
+        const pad = 12
+        let headerText = String(statTable.model.headerData(colIndex, Qt.Horizontal) ?? "")
+        let maxWidth = fm.advanceWidth(headerText) + 2 * pad
+
+        let role = _roleName[colIndex]
+        let rowCount = sortModel.rowCount()
+
+        for (let r = 0; r < rowCount; r++) {
+            let idx = sortModel.index(r, 0)
+            let cellText = String(sortModel.data(idx, sortModel.roleForName(role)) ?? "")
+            let cellWidth = fm.advanceWidth(cellText) + pad
+
+            if (colIndex === 2) {
+                let isBingo = Boolean(sortModel.data(idx, sortModel.roleForName("isScrabble")))
+                let bWho = Number(sortModel.data(idx, sortModel.roleForName("bonuswho")) ?? -1)
+                let bVal = Number(sortModel.data(idx, sortModel.roleForName("bonus")) ?? 0)
+                let conn = String(sortModel.data(idx, sortModel.roleForName("connectedWords")) ?? "")
+
+                if (isBingo) {
+                    cellWidth += root.lineHeight + 4
+                }
+                if (bWho > -1 && conn === "") {
+                    let bStr = bVal > 0 ? "+" + bVal : String(bVal)
+                    cellWidth += fm.advanceWidth(bStr) + 6
+                }
+            }
+
+            if (cellWidth > maxWidth) {
+                maxWidth = cellWidth
+            }
+        }
+
+        return Math.max(30, Math.ceil(maxWidth))
+    }
+
+    function autoFitAllColumns() {
+        const totalAvail = availableTableWidth()
+        if (totalAvail <= 0) return
+
+        const minWordCol = 40
+        let newWidths = [
+            measureColumnContentWidth(0),
+            0,
+            measureColumnContentWidth(2),
+            measureColumnContentWidth(3),
+            measureColumnContentWidth(4)
+        ]
+
+        let fixedSum = newWidths[0] + newWidths[2] + newWidths[3] + newWidths[4]
+
+        // Scale fixed columns down proportionally only if they exceed available space minus minWordCol
+        if (fixedSum > totalAvail - minWordCol) {
+            let scale = (totalAvail - minWordCol) / fixedSum
+            for (let i of [0, 2, 3, 4]) {
+                newWidths[i] = Math.max(30, Math.floor(newWidths[i] * scale))
+            }
+            fixedSum = newWidths[0] + newWidths[2] + newWidths[3] + newWidths[4]
+        }
+
+        newWidths[1] = Math.max(minWordCol, totalAvail - fixedSum)
+
+        root.columnWidths = newWidths
+        statTable.lastAvailableWidth = totalAvail
+        statTable.forceLayout()
+    }
+
     // TODO: SortFilterProxyModel needs to be on the Qt side
     // no key up/down when sorted possible, no true selection,
     // adding items when sorted not at the right position
@@ -251,6 +318,10 @@ ColumnLayout {
 
         Menu {
             id: headerContextMenu
+            MenuItem {
+                text: qsTr("Auto-Fit All Columns")
+                onTriggered: root.autoFitAllColumns()
+            }
             MenuItem {
                 text: qsTr("Reset Column Widths")
                 onTriggered: root.resetColumnWidths()
