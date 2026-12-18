@@ -59,8 +59,9 @@ ColumnLayout {
 
     function autoFitColumn(colIndex) {
         if (colIndex < 0 || colIndex >= 5) return
+        applyColumnWidth(colIndex, measureColumnContentWidth(colIndex))
 
-        const pad = 12
+        /* const pad = 12
         let headerText = String(statTable.model.headerData(colIndex, Qt.Horizontal) ?? "")
         let maxWidth = fm.advanceWidth(headerText) + 2 * pad
 
@@ -95,7 +96,7 @@ ColumnLayout {
 
         applyColumnWidth(colIndex, Math.ceil(maxWidth))
 
-        /* let newWidths = root.columnWidths.slice()
+        let newWidths = root.columnWidths.slice()
         newWidths[colIndex] = Math.max(30, Math.ceil(maxWidth))
         root.columnWidths = newWidths
         statTable.lastAvailableWidth = newWidths.reduce((sum, w) => sum + w, 0)
