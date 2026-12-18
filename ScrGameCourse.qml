@@ -8,9 +8,9 @@ ColumnLayout {
     Layout.fillHeight: true
     Layout.fillWidth: true
 
-    TextMetrics { id: tm }
-    FontMetrics { id: fm; font: tm.font }
-    readonly property real lineHeight: tm.height
+    // TextMetrics { id: tm }
+    FontMetrics { id: fm }
+    readonly property real lineHeight: fm.height
 
     property var columnWidths: []
     property bool widthsInitialized: false
@@ -373,7 +373,7 @@ ColumnLayout {
                 acceptedButtons: Qt.RightButton
                 onTapped: (eventPoint) => {
                     let pos = headerDel.mapToItem(tableHeader, eventPoint.position.x, eventPoint.position.y)
-                    headerContextMenu.popup(tableHeader, pos.x, pos.y)
+                    headerContextMenu.popup(headerDel, eventPoint.position.x, eventPoint.position.y)
                 }
             }
 
@@ -441,6 +441,11 @@ ColumnLayout {
             const availableWidth = Math.max(150, width - sbWidth - spacingTotal)
 
             if (!root.widthsInitialized) {
+                root.resetColumnWidths()
+                return
+            }
+
+            /* {
                 const pad = 12
                 var col = []
                 for (var i = 0; i < 5; i++) {
@@ -458,10 +463,21 @@ ColumnLayout {
 
                 if (baseWidth > 0 && Math.abs(availableWidth - baseWidth) > 0.5) {
                     let scale = availableWidth / baseWidth
-                    let scaled = root.columnWidths.map(w => Math.max(30, w * scale))
+                    let scaled = root.columnWidths.map((w, idx) => Math.max(idx === 1 ? 40 : 30, w * scale))
                     root.columnWidths = scaled
                 }
                 lastAvailableWidth = availableWidth
+            } */
+
+            if (root.columnWidths.length === 5) {
+                let total = root.columnWidths.reduce((a, b) => a + b, 0)
+                let base = lastAvailableWidth > 0 ? lastAvailableWidth : total
+
+                if (base > 0 && base <= availableWidth + 0.5 && Math.abs(availableWidth - base) > 0.5) {
+                    let ratio = availableWidth / base
+                    root.columnWidths = root.columnWidths.map((w, i) => Math.max(i === 1 ? 40 : 30, w * ratio))
+                }
+                lastAvailableWidth = Math.max(availableWidth, root.columnWidths.reduce((a, b) => a + b, 0))
             }
 
             Qt.callLater(statTable.forceLayout)
@@ -515,6 +531,7 @@ ColumnLayout {
 
             ShadowText {
                 id: msgText
+                font: fm.font
                 width: parent.width
                 height: root.lineHeight
                 color: parent.color
@@ -549,6 +566,7 @@ ColumnLayout {
 
                 Text {
                     id: msgConnected
+                    font: fm.font
                     readonly property bool inlineBonus: (model.column === 2) && bonuswho > -1 && bonusOnFirstLine
 
                     text: (model.column === 1) ? connectedWords :

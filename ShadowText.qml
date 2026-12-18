@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 
 Rectangle {
+    id: root
     property string shadowText
     property color shadowColor
     property int shadowPadding: 3
@@ -12,6 +13,7 @@ Rectangle {
     property int shadowElide: Text.ElideNone
     property int shadowHeight //content height
     property int shadowWidth  //content width
+    property font font
 
     border.width: active ? 1 : 0
     border.color: "red"
@@ -27,6 +29,7 @@ Rectangle {
         text: shadowText
         visible: shadowColor != "transparent"
         color: shadowColor
+        font: root.font
     }
     Text {
         verticalAlignment: shadowVertAlign
@@ -38,11 +41,13 @@ Rectangle {
         elide: shadowElide
         text: shadowText
         color: isDark(parent.color) ? "white" : "black"
+        font: root.font
     }
     TextMetrics {
         id: metrics
         elide: shadowElide
         text: shadowText
+        font: root.font
         onTextChanged: {
             shadowHeight = tightBoundingRect.height
             shadowWidth = tightBoundingRect.width + shadowPadding + 1
