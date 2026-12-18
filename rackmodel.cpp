@@ -181,7 +181,7 @@ void rackmodel::setInitialRack()
 {
     m_pInitialRack.clear();
     for (int i = 0; i < m_nRackSize; i++)
-        m_pInitialRack.append(m_lPieces[m_nLocalPlayer][i]);
+        m_pInitialRack.append(m_lPieces[m_nActivePlayer][i]);
 }
 
 void rackmodel::setInitialRack(QList<Letter> aLetters)
