@@ -189,6 +189,7 @@ ColumnLayout {
                         let newWidths = root.columnWidths.slice()
                         newWidths[index] = Math.max(30, startWidth + delta) // 30px minimum width
                         root.columnWidths = newWidths
+                        statTable.lastAvailableWidth = newWidths.reduce((sum, w) => sum + w, 0)
                         statTable.forceLayout()
                     }
                 }
@@ -203,19 +204,39 @@ ColumnLayout {
         clip: true
         boundsMovement: Flickable.StopAtBounds
 
+        property real lastAvailableWidth: 0
+
         onWidthChanged: {
-            if (!root.widthsInitialized && width > 0) {
+            if (width <= 0) return
+
+            const sbWidth = statVBar.visible ? statVBar.width : 0
+            const spacingTotal = columnSpacing * 4 // 4 gaps between 5 columns
+            const availableWidth = Math.max(150, width - sbWidth - spacingTotal)
+
+            if (!root.widthsInitialized) {
                 const pad = 12
-                const sbWidth = statVBar.visible ? statVBar.width : 0
                 var col = []
                 for (var i = 0; i < 5; i++) {
                     tm.text = model.headerData(i, Qt.Horizontal)
                     col[i] = tm.width + 2 * pad
                 }
-                col[1] = Math.max(40, width - sbWidth - pad - col[0] - col[2] - col[3] - col[4])
+                col[1] = Math.max(40, availableWidth - col[0] - col[2] - col[3] - col[4])
                 root.columnWidths = col
                 root.widthsInitialized = true
+                lastAvailableWidth = availableWidth
+            } else if (root.columnWidths.length === 5) {
+                // Use current sum of columns on first resize after restoring from Settings
+                let currentTotal = root.columnWidths.reduce((sum, w) => sum + w, 0)
+                let baseWidth = lastAvailableWidth > 0 ? lastAvailableWidth : currentTotal
+
+                if (baseWidth > 0 && Math.abs(availableWidth - baseWidth) > 0.5) {
+                    let scale = availableWidth / baseWidth
+                    let scaled = root.columnWidths.map(w => Math.max(30, w * scale))
+                    root.columnWidths = scaled
+                }
+                lastAvailableWidth = availableWidth
             }
+
             Qt.callLater(statTable.forceLayout)
         }
 
