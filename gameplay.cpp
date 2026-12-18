@@ -1203,26 +1203,39 @@ void GamePlay::doSelectedMoveChanged(int move)
 
     // drop placed letters
     if (m_nMoveHistory > -1) {
-        Letter aLetter;
-        for (int i = 0; i < m_pMoves[m_nMoveHistory-1]->letterCount(); i++) {
-            aLetter = m_pMoves[m_nMoveHistory-1]->getLetter(i);
-            int rackSlot = aLetter.RackPos;
+        for (int i = 0; i < m_pMoves[m_nMoveHistory - 1]->letterCount(); i++) {
+            Letter aLetter = m_pMoves[m_nMoveHistory - 1]->getLetter(i);
             const QString targetChar = aLetter.IsJoker ? JokerChar : aLetter.What;
-            if (rackSlot < 0 || rackSlot >= m_pRackModel->rackSize()
-                || m_pRackModel->getLetter(rackSlot).What != targetChar) {
+            int rackSlot = aLetter.RackPos;
+            Letter directSlot = (rackSlot >= 0 && rackSlot < m_pRackModel->rackSize())
+                                ? m_pRackModel->getLetter(rackSlot)
+                                : EmptyLetter;
+
+            if (directSlot.IsEmpty() || directSlot.What != targetChar || directSlot.IsJoker != aLetter.IsJoker) {
+                rackSlot = -1;
                 for (int s = 0; s < m_pRackModel->rackSize(); ++s) {
-                    if (m_pRackModel->getLetter(s).What == targetChar) {
+                    Letter candidate = m_pRackModel->getLetter(s);
+                    if (!candidate.IsEmpty() && candidate.What == targetChar && candidate.IsJoker == aLetter.IsJoker) {
                         rackSlot = s;
                         break;
                     }
                 }
             }
-            dropLetter(rackSlot, m_pBoard->pointToPlane(aLetter.Point));
-            if (aLetter.IsJoker) {
-                m_pBoard->setJokerLetter(aLetter.Where, aLetter.What);
-                m_pBoardModel->updateSquare(aLetter.Point);
+
+            if (rackSlot >= 0) {
+                aLetter.RackPos = rackSlot;
+                m_pRackModel->placeLetter(rackSlot);
             }
+
+            aLetter.State = LetterState::lsBoard;
+            aLetter.When = m_nMoveHistory;
+            aLetter.Who = m_nCurrentPlayer;
+            m_pBoard->setLetter(aLetter);
+            m_pBoardModel->updateSquare(aLetter.Point);
+            if (m_pBoard->is3D())
+                cubeModel()->updateSquare(aLetter.Point);
         }
+        emit placedValueChanged(QString::fromStdString((m_pMoves[m_nMoveHistory - 1]->Value()).get_str()));
     }
     m_pComputeMove->clear(); // clear computed moves; allow to recalculate
 }
@@ -1680,6 +1693,9 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
                     m_pRackModel->setInitialRack(aLetters);
                 } else {
                     // Older save files: reconstruct final turn's starting rack from remaining rack + played move tiles preserving original slot positions:
+                    // Reconstruct final turn's starting rack:
+                    // 1. Place unplayed remaining tiles at their saved rack positions
+                    // 2. Place played move tiles at their saved RackPos if available, else first empty slot
                     QList<Letter> reconstructedRack(m_pRackModel->rackSize(), EmptyLetter);
                     const int finalPlayer = i % m_nPlayerCount;
                     for (int r = 0; r < m_pRackModel->rackSize(); r++) {
@@ -1694,8 +1710,10 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
                         if (played.IsJoker)
                             played.What = JokerChar;
                         played.State = LetterState::lsRack;
+
                         int slot = played.RackPos;
                         if (slot < 0 || slot >= reconstructedRack.size() || !reconstructedRack[slot].IsEmpty()) {
+                            slot = -1;
                             for (int s = 0; s < reconstructedRack.size(); ++s) {
                                 if (reconstructedRack[s].IsEmpty()) {
                                     slot = s;
@@ -1703,7 +1721,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
                                 }
                             }
                         }
-                        if (slot >= 0 && slot < reconstructedRack.size()) {
+                        if (slot >= 0) {
                             played.RackPos = slot;
                             reconstructedRack[slot] = played;
                         }
