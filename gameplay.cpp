@@ -1045,10 +1045,10 @@ int GamePlay::removeLetter(Letter aLetter)
         aLetter.Point = Point3D(0,0,0);
 
         // If the original RackPos is already occupied (e.g., player shuffled rack), use the first empty slot
-        if (aLetter.RackPos < 0 || aLetter.RackPos >= m_pRackModel->rackSize()
-            || !m_pRackModel->getLetter(aLetter.RackPos).IsEmpty()) {
+        if (aLetter.RackPos >= static_cast<unsigned int>(m_pRackModel->rackSize())
+            || m_pRackModel->getLetter(aLetter.RackPos).State == LetterState::lsRack) {
             for (int s = 0; s < m_pRackModel->rackSize(); ++s) {
-                if (m_pRackModel->getLetter(s).IsEmpty()) {
+                if (m_pRackModel->getLetter(s).State != LetterState::lsRack) {
                     aLetter.RackPos = s;
                     break;
                 }
@@ -1058,7 +1058,6 @@ int GamePlay::removeLetter(Letter aLetter)
         m_pBoard->removeLetter(z);
         m_pBoardModel->updateSquare(aPoint);
         if (m_pBoard->is3D()) cubeModel()->updateSquare(aPoint); // aIndex);
-
         m_pRackModel->setLetter(aLetter);
 
         m_bIsAccepted = m_pMoves.last()->deleteLetter(z); // deleteLetter() clears the bonus too
@@ -1234,13 +1233,15 @@ void GamePlay::doSelectedMoveChanged(int move)
 
             const int originalRackPos = aLetter.RackPos;
             if (rackSlot >= 0 && rackSlot < m_pRackModel->rackSize()) {
-                dropLetter(rackSlot, m_pBoard->pointToPlane(aLetter.Point));
+                const int planeIndex = m_pBoard->pointToPlane(aLetter.Point);
+                dropLetter(rackSlot, planeIndex);
+                const int boardWhere = m_pBoard->pointToWhere(m_pBoard->pos3D(planeIndex));
                 if (aLetter.IsJoker) {
-                    m_pBoard->setJokerLetter(aLetter.Where, aLetter.What);
+                    m_pBoard->setJokerLetter(boardWhere, aLetter.What);
                     m_pBoardModel->updateSquare(aLetter.Point);
                 }
                 if (originalRackPos >= 0 && originalRackPos < m_pRackModel->rackSize()) {
-                    Letter boardLetter = m_pBoard->getLetter(aLetter.Where);
+                    Letter boardLetter = m_pBoard->getLetter(boardWhere);
                     boardLetter.RackPos = originalRackPos;
                     m_pBoard->setLetter(boardLetter);
                 }
