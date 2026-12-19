@@ -8,7 +8,6 @@ ColumnLayout {
     Layout.fillHeight: true
     Layout.fillWidth: true
 
-    // TextMetrics { id: tm }
     FontMetrics { id: fm }
     readonly property real lineHeight: fm.height
 
@@ -125,7 +124,6 @@ ColumnLayout {
         root.hasManualOverflow = false
         statTable.lastAvailableWidth = availableWidth
         statTable.forceLayout()
-        statTable.contentX = statTable.originX
     }
 
     function measureColumnContentWidth(colIndex) {
@@ -212,17 +210,15 @@ ColumnLayout {
             return
         }
 
-        let maxScroll = Math.max(0, statTable.contentWidth - statTable.width)
-        if (maxScroll <= 0) {
+        let maxContentX = Math.max(0, statTable.contentWidth - statTable.width)
+        if (maxContentX <= 0) {
             event.accepted = false
             return
         }
 
         // Standard mouse wheel notch is 120 units; scale to ~40px per notch
-        let minX = statTable.originX
-        let maxX = statTable.originX + maxScroll
         let step = (delta / 120.0) * 40
-        statTable.contentX = Math.max(minX, Math.min(maxX, statTable.contentX - step))
+        statTable.contentX = Math.max(0, Math.min(maxContentX, statTable.contentX - step))
         event.accepted = true
     }
 
@@ -318,8 +314,6 @@ ColumnLayout {
         Layout.fillWidth: true
         syncView: statTable
         boundsMovement: Flickable.StopAtBounds
-        LayoutMirroring.enabled: !config.ltr
-        LayoutMirroring.childrenInherit: true
 
         WheelHandler {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
@@ -341,20 +335,6 @@ ColumnLayout {
         delegate: HorizontalHeaderViewDelegate {
             id: headerDel
 
-            leftPadding: (index === 1 && config.ltr) ? 6 : 4
-            rightPadding: (index === 1 && !config.ltr) ? 6 : 4
-
-            contentItem: Text {
-                text: headerDel.text
-                font: fm.font
-                color: config.myPalette.windowText
-                verticalAlignment: Text.AlignVCenter
-                horizontalAlignment: (index === 1)
-                                     ? (config.ltr ? Text.AlignLeft : Text.AlignRight)
-                                     : (index === 2 && !config.ltr ? Text.AlignLeft : Text.AlignRight)
-                elide: Text.ElideRight
-            }
-
             TapHandler {
                 acceptedButtons: Qt.LeftButton
                 onTapped: {
@@ -368,12 +348,11 @@ ColumnLayout {
             TapHandler {
                 acceptedButtons: Qt.RightButton
                 onTapped: (eventPoint) => {
-                    // let pos = headerDel.mapToItem(tableHeader, eventPoint.position.x, eventPoint.position.y)
                     headerContextMenu.popup(headerDel, eventPoint.position.x, eventPoint.position.y)
                 }
             }
 
-            // Resize handle on the trailing edge of each column header (shown on the last column)
+            // Resize handle on the right edge of each column header
             Item {
                 width: 8
                 height: parent.height
@@ -401,7 +380,7 @@ ColumnLayout {
                     onPositionChanged: (mouse) => {
                         if (!pressed) return
                         let currentX = mapToItem(tableHeader, mouse.x, 0).x
-                        let delta = config.ltr ? (currentX - startX) : (startX - currentX)
+                        let delta = currentX - startX
                         root.applyColumnWidth(index, startWidth + delta)
                     }
                 }
@@ -415,20 +394,8 @@ ColumnLayout {
         Layout.fillHeight: true
         clip: true
         boundsMovement: Flickable.StopAtBounds
-        LayoutMirroring.enabled: !config.ltr
-        LayoutMirroring.childrenInherit: true
 
         property real lastAvailableWidth: 0
-
-        Connections {
-            target: config
-            function onLtrChanged() {
-                Qt.callLater(() => {
-                    statTable.forceLayout()
-                    statTable.contentX = statTable.originX
-                })
-            }
-        }
 
         WheelHandler {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
@@ -450,10 +417,7 @@ ColumnLayout {
             if (root.columnWidths.length === 5) {
                 let total = root.columnWidths.reduce((a, b) => a + b, 0)
                 let base = lastAvailableWidth > 0 ? lastAvailableWidth : total
-                if (total <= availableWidth + 0.5) {
-                    root.hasManualOverflow = false
-                    statTable.contentX = statTable.originX
-                }
+                if (total <= availableWidth + 0.5) root.hasManualOverflow = false
 
                 if (!root.hasManualOverflow && base > 0 && Math.abs(availableWidth - base) > 0.5) {
                     let ratio = availableWidth / base
@@ -534,15 +498,14 @@ ColumnLayout {
                 shadowPadding: (model.column === 1) ? 6 : 0
                 shadowVertAlign: Text.AlignTop
                 shadowHorzAlign: (model.column === 1)
-                                 ? (config.ltr ? Text.AlignLeft : Text.AlignRight)
-                                 : (model.column === 2 && !config.ltr ? Text.AlignLeft : Text.AlignRight)
+                                 ? config.ltr ? Text.AlignLeft : Text.AlignRight
+                                 : Text.AlignRight
                 }
 
                 Image {
                     id: bingoIcon
                     source: "qrc:///resources/bingo.png"
                     visible: (model.column === 2) && isScrabble
-                    anchors.left: parent.left
                     width: root.lineHeight
                     height: width
                 }
@@ -550,10 +513,7 @@ ColumnLayout {
                 Text {
                     id: msgConnected
                     font: fm.font
-
                     readonly property bool inlineBonus: (model.column === 2) && bonuswho > -1 && bonusOnFirstLine
-                    readonly property bool isRtlCol1: model.column === 1 && !config.ltr
-                    readonly property bool isRtlInline: inlineBonus && !config.ltr
 
                     text: (model.column === 1) ? connectedWords :
                           (model.column === 2) ? bonusText : ""
@@ -564,19 +524,16 @@ ColumnLayout {
                            : Qt.darker(config.myPalette.windowText, 0.8)
 
                     height: root.lineHeight
-                    horizontalAlignment: (isRtlCol1 || isRtlInline) ? Text.AlignRight : Text.AlignLeft
+                    horizontalAlignment: Text.AlignLeft
                     verticalAlignment: Text.AlignVCenter
 
-                    leftPadding: (model.column === 1 && config.ltr) ? 6 : (inlineBonus && config.ltr && !bingoIcon.visible ? 2 : 0)
-                    rightPadding: isRtlCol1 ? 6 : (isRtlInline && !bingoIcon.visible ? 2 : 0)
+                    leftPadding: (model.column === 1) ? 6 :
+                                 (inlineBonus && !bingoIcon.visible) ? 2 : 0
 
-                    /* anchors.top: inlineBonus ? parent.top : undefined
-                    anchors.bottom: inlineBonus ? undefined : parent.bottom */
                     y: inlineBonus ? 0 : root.lineHeight
                     anchors.left: (inlineBonus && bingoIcon.visible) ? bingoIcon.right : parent.left
                     anchors.leftMargin: (inlineBonus && bingoIcon.visible) ? 4 : 0
                     anchors.right: parent.right
-                    anchors.rightMargin: 0
 
                     elide: Text.ElideRight
                 }

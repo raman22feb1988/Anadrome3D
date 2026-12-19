@@ -11,8 +11,8 @@ Rectangle {
     property int shadowVertAlign: Text.AlignVCenter
     property int shadowHorzAlign: Text.AlignLeft
     property int shadowElide: Text.ElideNone
-    property int shadowHeight //content height
-    property int shadowWidth  //content width
+    property int shadowHeight // content height
+    property int shadowWidth // content width
     property font font: Qt.application.font
 
     border.width: active ? 1 : 0
@@ -24,8 +24,7 @@ Rectangle {
         horizontalAlignment: shadowHorzAlign
         width: parent.width
         height: parent.height
-        leftPadding: shadowHorzAlign === Text.AlignLeft ? shadowPadding + 1 : shadowPadding
-        rightPadding: shadowHorzAlign === Text.AlignRight ? shadowPadding : shadowPadding + 1
+        leftPadding: shadowPadding + 1
         clip: true
         elide: shadowElide
         text: shadowText
@@ -41,7 +40,6 @@ Rectangle {
         width: parent.width
         height: parent.height
         leftPadding: shadowPadding
-        rightPadding: shadowPadding + 1
         clip: true
         elide: shadowElide
         text: shadowText
