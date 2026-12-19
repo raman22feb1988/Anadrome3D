@@ -12,7 +12,7 @@
 #include <QDebug>
 #endif
 
-// TODO: Enable sorting for user-defined dic
+// TODO: Enable sorting for user-defined dictionaries
 #undef doSort
 
 //TODO: dicitionary: DAWG / Aho–Corasick algorithm

@@ -902,7 +902,7 @@ void GamePlay::timerEvent(QTimerEvent *event)
     if ( m_pRackModel->isLocalIsActive() && IsTimePerMoveOver() )
         nextPlayer();
 
-    // in network games with wordcheckmode takeback a player may show the
+    // in network games with word check mode takeback a player may show the
     // confirmation dialog which halts the timer for this player;
     // if the time is over it makes no sense to further increase the ticks
     if (!IsTimePerMoveOver())
