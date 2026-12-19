@@ -377,8 +377,7 @@ ColumnLayout {
             Item {
                 width: 8
                 height: parent.height
-                anchors.left: config.ltr ? undefined : parent.left
-                anchors.right: config.ltr ? parent.right : undefined
+                anchors.right: parent.right
                 z: 1
 
                 MouseArea {
@@ -533,10 +532,9 @@ ColumnLayout {
                     id: bingoIcon
                     source: "qrc:///resources/bingo.png"
                     visible: (model.column === 2) && isScrabble
+                    anchors.left: parent.left
                     width: root.lineHeight
                     height: width
-                    anchors.left: config.ltr ? parent.left : undefined
-                    anchors.right: config.ltr ? undefined : parent.right
                 }
 
                 Text {
@@ -559,16 +557,16 @@ ColumnLayout {
                     horizontalAlignment: (isRtlCol1 || isRtlInline) ? Text.AlignRight : Text.AlignLeft
                     verticalAlignment: Text.AlignVCenter
 
-                    leftPadding: (model.column === 1 && config.ltr) ? 6 : (inlineBonus && config.ltr && !bingoIcon.visible ? 2 : 0)
-                    rightPadding: isRtlCol1 ? 6 : (isRtlInline && !bingoIcon.visible ? 2 : 0)
+                    leftPadding: (model.column === 1) ? 6 : (inlineBonus && !bingoIcon.visible ? 2 : 0)
+                    rightPadding: 0
 
                     /* anchors.top: inlineBonus ? parent.top : undefined
                     anchors.bottom: inlineBonus ? undefined : parent.bottom */
                     y: inlineBonus ? 0 : root.lineHeight
-                    anchors.left: (inlineBonus && config.ltr && bingoIcon.visible) ? bingoIcon.right : parent.left
-                    anchors.leftMargin: (inlineBonus && config.ltr && bingoIcon.visible) ? 4 : 0
-                    anchors.right: (isRtlInline && bingoIcon.visible) ? bingoIcon.left : parent.right
-                    anchors.rightMargin: (isRtlInline && bingoIcon.visible) ? 4 : 0
+                    anchors.left: (inlineBonus && bingoIcon.visible) ? bingoIcon.right : parent.left
+                    anchors.leftMargin: (inlineBonus && bingoIcon.visible) ? 4 : 0
+                    anchors.right: parent.right
+                    anchors.rightMargin: 0
 
                     elide: Text.ElideRight
                 }
