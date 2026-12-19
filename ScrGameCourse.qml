@@ -125,6 +125,7 @@ ColumnLayout {
         root.hasManualOverflow = false
         statTable.lastAvailableWidth = availableWidth
         statTable.forceLayout()
+        statTable.contentX = statTable.originX
     }
 
     function measureColumnContentWidth(colIndex) {
@@ -211,15 +212,17 @@ ColumnLayout {
             return
         }
 
-        let maxContentX = Math.max(0, statTable.contentWidth - statTable.width)
-        if (maxContentX <= 0) {
+        let maxScroll = Math.max(0, statTable.contentWidth - statTable.width)
+        if (maxScroll <= 0) {
             event.accepted = false
             return
         }
 
         // Standard mouse wheel notch is 120 units; scale to ~40px per notch
+        let minX = statTable.originX
+        let maxX = statTable.originX + maxScroll
         let step = (delta / 120.0) * 40
-        statTable.contentX = Math.max(0, Math.min(maxContentX, statTable.contentX - step))
+        statTable.contentX = Math.max(minX, Math.min(maxX, statTable.contentX - step))
         event.accepted = true
     }
 
@@ -438,7 +441,10 @@ ColumnLayout {
             if (root.columnWidths.length === 5) {
                 let total = root.columnWidths.reduce((a, b) => a + b, 0)
                 let base = lastAvailableWidth > 0 ? lastAvailableWidth : total
-                if (total <= availableWidth + 0.5) root.hasManualOverflow = false
+                if (total <= availableWidth + 0.5) {
+                    root.hasManualOverflow = false
+                    statTable.contentX = statTable.originX
+                }
 
                 if (!root.hasManualOverflow && base > 0 && Math.abs(availableWidth - base) > 0.5) {
                     let ratio = availableWidth / base
