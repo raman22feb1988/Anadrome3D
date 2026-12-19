@@ -18,13 +18,14 @@ Rectangle {
     border.width: active ? 1 : 0
     border.color: "red"
 
+    // 1. Shadow layer
     Text {
         verticalAlignment: shadowVertAlign
         horizontalAlignment: shadowHorzAlign
         width: parent.width
         height: parent.height
-        leftPadding: shadowPadding + 1
-        rightPadding: shadowPadding
+        leftPadding: shadowHorzAlign === Text.AlignLeft ? shadowPadding + 1 : shadowPadding
+        rightPadding: shadowHorzAlign === Text.AlignRight ? shadowPadding : shadowPadding + 1
         clip: true
         elide: shadowElide
         text: shadowText
@@ -32,6 +33,8 @@ Rectangle {
         color: shadowColor
         font: root.font
     }
+
+    // 2. Foreground layer
     Text {
         verticalAlignment: shadowVertAlign
         horizontalAlignment: shadowHorzAlign
@@ -45,6 +48,7 @@ Rectangle {
         color: isDark(parent.color) ? "white" : "black"
         font: root.font
     }
+
     TextMetrics {
         id: metrics
         elide: shadowElide
