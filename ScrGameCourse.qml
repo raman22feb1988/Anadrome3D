@@ -537,7 +537,7 @@ ColumnLayout {
                     anchors.leftMargin: (inlineBonus && bingoIcon.visible) ? 4 : 0
                     anchors.right: parent.right
 
-                    elide: Text.ElideRight
+                    elide: (model.column === 1 && !config.ltr) ? Text.ElideLeft : Text.ElideRight
                 }
 
             MouseArea {
