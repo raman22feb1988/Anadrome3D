@@ -420,6 +420,16 @@ ColumnLayout {
 
         property real lastAvailableWidth: 0
 
+        Connections {
+            target: config
+            function onLtrChanged() {
+                Qt.callLater(() => {
+                    statTable.forceLayout()
+                    statTable.contentX = statTable.originX
+                })
+            }
+        }
+
         WheelHandler {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
             onWheel: (event) => root.scrollTableHorizontally(event)
@@ -557,8 +567,8 @@ ColumnLayout {
                     horizontalAlignment: (isRtlCol1 || isRtlInline) ? Text.AlignRight : Text.AlignLeft
                     verticalAlignment: Text.AlignVCenter
 
-                    leftPadding: (model.column === 1) ? 6 : (inlineBonus && !bingoIcon.visible ? 2 : 0)
-                    rightPadding: 0
+                    leftPadding: (model.column === 1 && config.ltr) ? 6 : (inlineBonus && config.ltr && !bingoIcon.visible ? 2 : 0)
+                    rightPadding: isRtlCol1 ? 6 : (isRtlInline && !bingoIcon.visible ? 2 : 0)
 
                     /* anchors.top: inlineBonus ? parent.top : undefined
                     anchors.bottom: inlineBonus ? undefined : parent.bottom */
