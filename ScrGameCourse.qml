@@ -133,23 +133,32 @@ ColumnLayout {
         let maxWidth = fm.advanceWidth(headerText) + 2 * pad
 
         let role = _roleName[colIndex]
+        let roles = sortModel.roleNames()
+        let lookup = {}
+        for (let id in roles) lookup[roles[id]] = Number(id)
+
+        let mainRole = lookup[role]
+        if (mainRole === undefined) return Math.max(30, Math.ceil(maxWidth))
+
         let rowCount = sortModel.rowCount()
-
         for (let r = 0; r < rowCount; r++) {
-            let roleMap = {}
-            let names = sortModel.roleNames()
-            for (let k in names) roleMap[names[k]] = Number(k)
-            let targetRole = roleMap[role] ?? Qt.DisplayRole
-
             let idx = sortModel.index(r, 0)
-            let cellText = String(sortModel.data(idx, targetRole) ?? "")
+            let cellText = String(sortModel.data(idx, mainRole) ?? "")
             let cellWidth = fm.advanceWidth(cellText) + pad
 
             if (colIndex === 2) {
-                let isBingo = Boolean(sortModel.data(idx, roleMap["isScrabble"]))
-                let bWho = Number(sortModel.data(idx, roleMap["bonuswho"]) ?? -1)
-                let bVal = Number(sortModel.data(idx, roleMap["bonus"]) ?? 0)
-                let conn = String(sortModel.data(idx, roleMap["connectedWords"]) ?? "")
+                let isBingo = lookup["isScrabble"] !== undefined
+                              ? Boolean(sortModel.data(idx, lookup["isScrabble"]))
+                              : false
+                let bWho = lookup["bonuswho"] !== undefined
+                           ? Number(sortModel.data(idx, lookup["bonuswho"]) ?? -1)
+                           : -1
+                let bVal = lookup["bonus"] !== undefined
+                           ? Number(sortModel.data(idx, lookup["bonus"]) ?? 0)
+                           : 0
+                let conn = lookup["connectedWords"] !== undefined
+                           ? String(sortModel.data(idx, lookup["connectedWords"]) ?? "")
+                           : ""
 
                 if (isBingo) {
                     cellWidth += root.lineHeight + 4
