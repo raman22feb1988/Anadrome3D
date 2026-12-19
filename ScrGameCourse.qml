@@ -524,11 +524,13 @@ ColumnLayout {
                            : Qt.darker(config.myPalette.windowText, 0.8)
 
                     height: root.lineHeight
-                    horizontalAlignment: Text.AlignLeft
+                    horizontalAlignment: (model.column === 1 && !config.ltr)
+                                         ? Text.AlignRight
+                                         : Text.AlignLeft
                     verticalAlignment: Text.AlignVCenter
-
-                    leftPadding: (model.column === 1) ? 6 :
+                    leftPadding: (model.column === 1 && config.ltr) ? 6 :
                                  (inlineBonus && !bingoIcon.visible) ? 2 : 0
+                    rightPadding: (model.column === 1 && !config.ltr) ? 6 : 0
 
                     y: inlineBonus ? 0 : root.lineHeight
                     anchors.left: (inlineBonus && bingoIcon.visible) ? bingoIcon.right : parent.left

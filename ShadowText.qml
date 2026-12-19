@@ -24,7 +24,8 @@ Rectangle {
         horizontalAlignment: shadowHorzAlign
         width: parent.width
         height: parent.height
-        leftPadding: shadowPadding + 1
+        leftPadding: shadowHorzAlign === Text.AlignLeft ? shadowPadding + 1 : shadowPadding
+        rightPadding: shadowHorzAlign === Text.AlignRight ? shadowPadding : shadowPadding + 1
         clip: true
         elide: shadowElide
         text: shadowText
@@ -40,6 +41,7 @@ Rectangle {
         width: parent.width
         height: parent.height
         leftPadding: shadowPadding
+        rightPadding: shadowPadding + 1
         clip: true
         elide: shadowElide
         text: shadowText
