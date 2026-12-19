@@ -69,47 +69,6 @@ ColumnLayout {
     function autoFitColumn(colIndex) {
         if (colIndex < 0 || colIndex >= 5) return
         applyColumnWidth(colIndex, measureColumnContentWidth(colIndex))
-
-        /* const pad = 12
-        let headerText = String(statTable.model.headerData(colIndex, Qt.Horizontal) ?? "")
-        let maxWidth = fm.advanceWidth(headerText) + 2 * pad
-
-        let role = _roleName[colIndex]
-        let rowCount = sortModel.rowCount()
-
-        for (let r = 0; r < rowCount; r++) {
-            let idx = sortModel.index(r, 0)
-            let cellText = String(sortModel.data(idx, sortModel.roleForName(role)) ?? "")
-            let cellWidth = fm.advanceWidth(cellText) + pad
-
-            if (colIndex === 2) {
-                let isBingo = Boolean(sortModel.data(idx, sortModel.roleForName("isScrabble")))
-                let bWho = Number(sortModel.data(idx, sortModel.roleForName("bonuswho")) ?? -1)
-                let bVal = Number(sortModel.data(idx, sortModel.roleForName("bonus")) ?? 0)
-                let conn = String(sortModel.data(idx, sortModel.roleForName("connectedWords")) ?? "")
-
-                if (isBingo) {
-                    cellWidth += root.lineHeight + 4
-                }
-                // Include inline bonus width if it isn't forced to line 2 by connectedWords
-                if (bWho > -1 && conn === "") {
-                    let bStr = bVal > 0 ? "+" + bVal : String(bVal)
-                    cellWidth += fm.advanceWidth(bStr) + 6
-                }
-            }
-
-            if (cellWidth > maxWidth) {
-                maxWidth = cellWidth
-            }
-        }
-
-        applyColumnWidth(colIndex, Math.ceil(maxWidth))
-
-        let newWidths = root.columnWidths.slice()
-        newWidths[colIndex] = Math.max(30, Math.ceil(maxWidth))
-        root.columnWidths = newWidths
-        statTable.lastAvailableWidth = newWidths.reduce((sum, w) => sum + w, 0)
-        statTable.forceLayout() */
     }
 
     function availableTableWidth() {
@@ -218,16 +177,6 @@ ColumnLayout {
         ]
 
         let fixedSum = newWidths[0] + newWidths[2] + newWidths[3] + newWidths[4]
-
-        /* Scale fixed columns down proportionally only if they exceed available space minus minWordCol
-        if (fixedSum > totalAvailable - minWordCol) {
-            let scale = (totalAvailable - minWordCol) / fixedSum
-            for (let i of [0, 2, 3, 4]) {
-                newWidths[i] = Math.max(30, Math.floor(newWidths[i] * scale))
-            }
-            fixedSum = newWidths[0] + newWidths[2] + newWidths[3] + newWidths[4]
-        } */
-
         newWidths[1] = Math.max(minWordCol, totalAvailable - fixedSum)
 
         root.columnWidths = newWidths
@@ -421,12 +370,6 @@ ColumnLayout {
                         let currentX = mapToItem(tableHeader, mouse.x, 0).x
                         let delta = currentX - startX
                         root.applyColumnWidth(index, startWidth + delta)
-
-                        /* let newWidths = root.columnWidths.slice()
-                        newWidths[index] = Math.max(30, startWidth + delta)
-                        root.columnWidths = newWidths
-                        statTable.lastAvailableWidth = newWidths.reduce((sum, w) => sum + w, 0)
-                        statTable.forceLayout() */
                     }
                 }
             }
@@ -458,30 +401,6 @@ ColumnLayout {
                 root.resetColumnWidths()
                 return
             }
-
-            /* {
-                const pad = 12
-                var col = []
-                for (var i = 0; i < 5; i++) {
-                    tm.text = model.headerData(i, Qt.Horizontal)
-                    col[i] = tm.width + 2 * pad
-                }
-                col[1] = Math.max(40, availableWidth - col[0] - col[2] - col[3] - col[4])
-                root.columnWidths = col
-                root.widthsInitialized = true
-                lastAvailableWidth = availableWidth
-            } else if (root.columnWidths.length === 5) {
-                // Use current sum of columns on first resize after restoring from Settings
-                let currentTotal = root.columnWidths.reduce((sum, w) => sum + w, 0)
-                let baseWidth = lastAvailableWidth > 0 ? lastAvailableWidth : currentTotal
-
-                if (baseWidth > 0 && Math.abs(availableWidth - baseWidth) > 0.5) {
-                    let scale = availableWidth / baseWidth
-                    let scaled = root.columnWidths.map((w, idx) => Math.max(idx === 1 ? 40 : 30, w * scale))
-                    root.columnWidths = scaled
-                }
-                lastAvailableWidth = availableWidth
-            } */
 
             if (root.columnWidths.length === 5) {
                 let total = root.columnWidths.reduce((a, b) => a + b, 0)
