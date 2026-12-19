@@ -500,8 +500,8 @@ ColumnLayout {
                 shadowPadding: (model.column === 1) ? 6 : 0
                 shadowVertAlign: Text.AlignTop
                 shadowHorzAlign: (model.column === 1)
-                                 ? config.ltr ? Text.AlignLeft : Text.AlignRight
-                                 : Text.AlignRight
+                                 ? (config.ltr ? Text.AlignLeft : Text.AlignRight)
+                                 : (model.column === 2 && !config.ltr ? Text.AlignLeft : Text.AlignRight)
                 }
 
                 Image {
@@ -510,6 +510,8 @@ ColumnLayout {
                     visible: (model.column === 2) && isScrabble
                     width: root.lineHeight
                     height: width
+                    anchors.left: config.ltr ? parent.left : undefined
+                    anchors.right: config.ltr ? undefined : parent.right
                 }
 
                 Text {
@@ -519,7 +521,6 @@ ColumnLayout {
 
                     text: (model.column === 1) ? connectedWords :
                           (model.column === 2) ? bonusText : ""
-                    // horizontalAlignment: (model.column === 2) ? Text.AlignRight : Text.AlignLeft
                     style: (model.column === 2) && bonuswho > -1 ? Text.Outline : Text.Normal
                     styleColor: (model.column === 2) && bonuswho > -1 ? Qt.lighter(config.playercolors.get(bonuswho).itemColor) : ""
                     color: isDark(config.myPalette.window)
@@ -527,18 +528,23 @@ ColumnLayout {
                            : Qt.darker(config.myPalette.windowText, 0.8)
 
                     height: root.lineHeight
-                    horizontalAlignment: Text.AlignLeft
+                    horizontalAlignment: (inlineBonus && !config.ltr) ? Text.AlignRight :
+                                         (model.column === 1 && !config.ltr) ? Text.AlignRight : Text.AlignLeft
                     verticalAlignment: Text.AlignVCenter
 
-                    leftPadding: (model.column === 1) ? 6 :
+                    leftPadding: (model.column === 1 && config.ltr) ? 6 :
                                  (inlineBonus && !bingoIcon.visible) ? 2 : 0
+                    rightPadding: (model.column === 1 && !config.ltr) ? 6 : 0
 
                     /* anchors.top: inlineBonus ? parent.top : undefined
                     anchors.bottom: inlineBonus ? undefined : parent.bottom */
                     y: inlineBonus ? 0 : root.lineHeight
-                    anchors.left: (inlineBonus && bingoIcon.visible) ? bingoIcon.right : parent.left
-                    anchors.leftMargin: (inlineBonus && bingoIcon.visible) ? 4 : 0
-                    anchors.right: parent.right
+                    anchors.left: (!inlineBonus || config.ltr)
+                                  ? ((inlineBonus && bingoIcon.visible) ? bingoIcon.right : parent.left)
+                                  : parent.left
+                    anchors.leftMargin: (inlineBonus && config.ltr && bingoIcon.visible) ? 4 : 0
+                    anchors.right: (inlineBonus && !config.ltr && bingoIcon.visible) ? bingoIcon.left : parent.right
+                    anchors.rightMargin: (inlineBonus && !config.ltr && bingoIcon.visible) ? 4 : 0
 
                     elide: Text.ElideRight
                 }
