@@ -136,15 +136,20 @@ ColumnLayout {
         let rowCount = sortModel.rowCount()
 
         for (let r = 0; r < rowCount; r++) {
+            let roleMap = {}
+            let names = sortModel.roleNames()
+            for (let k in names) roleMap[names[k]] = Number(k)
+            let targetRole = roleMap[role] ?? Qt.DisplayRole
+
             let idx = sortModel.index(r, 0)
-            let cellText = String(sortModel.data(idx, sortModel.roleForName(role)) ?? "")
+            let cellText = String(sortModel.data(idx, targetRole) ?? "")
             let cellWidth = fm.advanceWidth(cellText) + pad
 
             if (colIndex === 2) {
-                let isBingo = Boolean(sortModel.data(idx, sortModel.roleForName("isScrabble")))
-                let bWho = Number(sortModel.data(idx, sortModel.roleForName("bonuswho")) ?? -1)
-                let bVal = Number(sortModel.data(idx, sortModel.roleForName("bonus")) ?? 0)
-                let conn = String(sortModel.data(idx, sortModel.roleForName("connectedWords")) ?? "")
+                let isBingo = Boolean(sortModel.data(idx, roleMap["isScrabble"]))
+                let bWho = Number(sortModel.data(idx, roleMap["bonuswho"]) ?? -1)
+                let bVal = Number(sortModel.data(idx, roleMap["bonus"]) ?? 0)
+                let conn = String(sortModel.data(idx, roleMap["connectedWords"]) ?? "")
 
                 if (isBingo) {
                     cellWidth += root.lineHeight + 4
