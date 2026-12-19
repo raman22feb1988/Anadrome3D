@@ -24,6 +24,7 @@ Rectangle {
         width: parent.width
         height: parent.height
         leftPadding: shadowPadding + 1
+        rightPadding: shadowPadding
         clip: true
         elide: shadowElide
         text: shadowText
@@ -37,6 +38,7 @@ Rectangle {
         width: parent.width
         height: parent.height
         leftPadding: shadowPadding
+        rightPadding: shadowPadding + 1
         clip: true
         elide: shadowElide
         text: shadowText
