@@ -315,6 +315,8 @@ ColumnLayout {
         Layout.fillWidth: true
         syncView: statTable
         boundsMovement: Flickable.StopAtBounds
+        LayoutMirroring.enabled: !config.ltr
+        LayoutMirroring.childrenInherit: true
 
         WheelHandler {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
@@ -336,6 +338,20 @@ ColumnLayout {
         delegate: HorizontalHeaderViewDelegate {
             id: headerDel
 
+            leftPadding: (index === 1 && config.ltr) ? 6 : 4
+            rightPadding: (index === 1 && !config.ltr) ? 6 : 4
+
+            contentItem: Text {
+                text: headerDel.text
+                font: fm.font
+                color: config.myPalette.windowText
+                verticalAlignment: Text.AlignVCenter
+                horizontalAlignment: (index === 1)
+                                     ? (config.ltr ? Text.AlignLeft : Text.AlignRight)
+                                     : (index === 2 && !config.ltr ? Text.AlignLeft : Text.AlignRight)
+                elide: Text.ElideRight
+            }
+
             TapHandler {
                 acceptedButtons: Qt.LeftButton
                 onTapped: {
@@ -354,11 +370,12 @@ ColumnLayout {
                 }
             }
 
-            // Resize handle on the right edge of each column header (shown on the last column)
+            // Resize handle on the trailing edge of each column header (shown on the last column)
             Item {
                 width: 8
                 height: parent.height
-                anchors.right: parent.right
+                anchors.left: config.ltr ? undefined : parent.left
+                anchors.right: config.ltr ? parent.right : undefined
                 z: 1
 
                 MouseArea {
@@ -382,7 +399,7 @@ ColumnLayout {
                     onPositionChanged: (mouse) => {
                         if (!pressed) return
                         let currentX = mapToItem(tableHeader, mouse.x, 0).x
-                        let delta = currentX - startX
+                        let delta = config.ltr ? (currentX - startX) : (startX - currentX)
                         root.applyColumnWidth(index, startWidth + delta)
                     }
                 }
@@ -396,6 +413,8 @@ ColumnLayout {
         Layout.fillHeight: true
         clip: true
         boundsMovement: Flickable.StopAtBounds
+        LayoutMirroring.enabled: !config.ltr
+        LayoutMirroring.childrenInherit: true
 
         property real lastAvailableWidth: 0
 
