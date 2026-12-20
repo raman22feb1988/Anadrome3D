@@ -749,16 +749,15 @@ bool GamePlay::doCheckWords(const bool bPrevious)
         // msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
         // if (msgBox.exec() == QMessageBox::No)
         msgBox.setStandardButtons(QMessageBox::Ok);
-        if (msgBox.exec() == QMessageBox::Ok) {
-            if (unknownWords.count() == 1) {
-                m_pMsgModel->addMessage(tr("The word %1 is not known.")
-                                            .arg(aInvalid));
-            } else {
-                m_pMsgModel->addMessage(tr("The words %1 are unknown.")
-                                            .arg(aInvalid));
-            }
-            return false;
+        msgBox.exec();
+        if (unknownWords.count() == 1) {
+            m_pMsgModel->addMessage(tr("The word %1 is not known.")
+                                        .arg(aInvalid));
+        } else {
+            m_pMsgModel->addMessage(tr("The words %1 are unknown.")
+                                        .arg(aInvalid));
         }
+        return false;
     }
     return true;
 }
