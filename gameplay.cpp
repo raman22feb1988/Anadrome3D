@@ -722,6 +722,7 @@ bool GamePlay::doCheckWords(const bool bPrevious)
         QMessageBox msgBox;
         msgBox.setWindowTitle("Scrabble3D");
         QString aInvalid = replaceAllLetters(filteredWords.join(","));
+        QString aInvalidWords = replaceAllLetters(unknownWords.join(","));
         const int wordCount = filteredWords.count();
         // const QString unknownHeader = tr("%n unknown word(s):", "", wordCount);
         const QString unknownHeader = (wordCount == 1)
@@ -760,10 +761,10 @@ bool GamePlay::doCheckWords(const bool bPrevious)
         msgBox.exec();
         if (filteredWords.count() == 1) {
             m_pMsgModel->addMessage(tr("The word %1 is not known.")
-                                        .arg(aInvalid));
+                                        .arg(aInvalidWords));
         } else {
             m_pMsgModel->addMessage(tr("The words %1 are unknown.")
-                                        .arg(aInvalid));
+                                        .arg(aInvalidWords));
         }
         return false;
     }
