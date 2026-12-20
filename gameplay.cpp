@@ -759,7 +759,7 @@ bool GamePlay::doCheckWords(const bool bPrevious)
         // if (msgBox.exec() == QMessageBox::No)
         msgBox.setStandardButtons(QMessageBox::Ok);
         msgBox.exec();
-        if (filteredWords.count() == 1) {
+        if (unknownWords.count() == 1) {
             m_pMsgModel->addMessage(tr("The word %1 is not known.")
                                         .arg(aInvalidWords));
         } else {
