@@ -711,10 +711,18 @@ bool GamePlay::doCheckWords(const bool bPrevious)
     QStringList unknownWords = m_pDictionary->checkWords(placed, connected);
     if (!unknownWords.isEmpty())
     {
+        QStringList filteredWords;
+        for (const QString &item : std::as_const(unknownWords)) {
+            QString mirror = item;
+            std::reverse(mirror.begin(), mirror.end());
+            if (!m_bBackwardWords || !filteredWords.contains(mirror))
+                filteredWords.append(item);
+        }
+
         QMessageBox msgBox;
         msgBox.setWindowTitle("Scrabble3D");
-        QString aInvalid = replaceAllLetters(unknownWords.join(","));
-        const int wordCount = unknownWords.count();
+        QString aInvalid = replaceAllLetters(filteredWords.join(","));
+        const int wordCount = filteredWords.count();
         // const QString unknownHeader = tr("%n unknown word(s):", "", wordCount);
         const QString unknownHeader = (wordCount == 1)
                                           ? tr("Unknown word:")
@@ -722,9 +730,9 @@ bool GamePlay::doCheckWords(const bool bPrevious)
 
         if (m_bBackwardWords) {
             QStringList reversedWords;
-            reversedWords.reserve(unknownWords.size());
+            reversedWords.reserve(filteredWords.size());
 
-            std::transform(unknownWords.cbegin(), unknownWords.cend(), std::back_inserter(reversedWords),
+            std::transform(filteredWords.cbegin(), filteredWords.cend(), std::back_inserter(reversedWords),
                            [](QString str) {
                                std::reverse(str.begin(), str.end());
                                return str;
@@ -750,7 +758,7 @@ bool GamePlay::doCheckWords(const bool bPrevious)
         // if (msgBox.exec() == QMessageBox::No)
         msgBox.setStandardButtons(QMessageBox::Ok);
         msgBox.exec();
-        if (unknownWords.count() == 1) {
+        if (filteredWords.count() == 1) {
             m_pMsgModel->addMessage(tr("The word %1 is not known.")
                                         .arg(aInvalid));
         } else {
