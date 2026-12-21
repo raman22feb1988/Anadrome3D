@@ -63,6 +63,7 @@ Window {
     // property int defaultLetterSet: 1
 
     property real leftPaneRatio: 0.28
+    property int activeTabIndex: 0
 
     Settings {
         id: configSettings
@@ -70,6 +71,7 @@ Window {
         property alias width: configRoot.width
         property alias height: configRoot.height
         property alias leftPaneRatio: configRoot.leftPaneRatio
+        property alias activeTabIndex: configRoot.activeTabIndex
     }
 
     Component.onCompleted: {
@@ -199,6 +201,9 @@ Window {
         // Ensure restored dialog dimensions fit within the current screen
         if (configRoot.width > screen.width) configRoot.width = screen.width
         if (configRoot.height > screen.height) configRoot.height = screen.height
+
+        if (configRoot.activeTabIndex < 0 || configRoot.activeTabIndex >= lmCategories.count)
+            configRoot.activeTabIndex = 0
     }
     function getLetterSet(index) {
         return configLetter.getLetterSet(index)
@@ -641,6 +646,13 @@ Window {
                     anchors.fill: parent
                     model: lmCategories
                     delegate: lViewDelegates
+                    currentIndex: configRoot.activeTabIndex
+                    onCurrentIndexChanged: {
+                        if (currentIndex >= 0 && configRoot.activeTabIndex !== currentIndex)
+                            configRoot.activeTabIndex = currentIndex
+                        if (catSelector.currentIndex !== currentIndex)
+                            catSelector.currentIndex = currentIndex
+                    }
                 }
             }
             ColorComboBox {
@@ -648,7 +660,11 @@ Window {
                 visible: mainLoader.state === "portrait"
                 model: lmCategories
                 textRole: "name"
-                onCurrentIndexChanged: lView.currentIndex = currentIndex
+                currentIndex: configRoot.activeTabIndex
+                onCurrentIndexChanged: {
+                    if (currentIndex >= 0 && lView.currentIndex !== currentIndex)
+                        lView.currentIndex = currentIndex
+                }
             }
             Rectangle {
                 id: rightPane
