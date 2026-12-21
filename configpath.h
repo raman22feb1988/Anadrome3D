@@ -7,7 +7,7 @@ class config
 {
 private:
     static const QDir configPath() {
-        QDir aDir = QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + "/4";
+        QDir aDir = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/Scrabble3D/4";
         if (!aDir.exists())
             QDir().mkpath(aDir.path());
         return aDir.path();
