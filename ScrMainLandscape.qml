@@ -174,10 +174,16 @@ ColumnLayout {
                 id: rightPane
                 orientation: Qt.Vertical
 
+                onResizingChanged: {
+                    if (!resizing && cube.visible && height > 0) {
+                        scrabble3D.cubeHeightRatio = Math.max(0.15, Math.min(0.85, cube.height / height))
+                    }
+                }
+
                 ScrCube {
                     id: cube
                     visible: GamePlay.is3D
-                    SplitView.preferredHeight: parent.height * 1 / 3
+                    SplitView.preferredHeight: rightPane.height * scrabble3D.cubeHeightRatio
                 }
 
                 ColumnLayout {
