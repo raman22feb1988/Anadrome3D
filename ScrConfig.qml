@@ -67,6 +67,8 @@ Window {
     Settings {
         id: configSettings
         category: "ScrConfig"
+        property alias width: configRoot.width
+        property alias height: configRoot.height
         property alias leftPaneRatio: configRoot.leftPaneRatio
     }
 
@@ -193,6 +195,10 @@ Window {
 
         //load last session properties
         loadConfig("")
+
+        // Ensure restored dialog dimensions fit within the current screen
+        if (configRoot.width > screen.width) configRoot.width = screen.width
+        if (configRoot.height > screen.height) configRoot.height = screen.height
     }
     function getLetterSet(index) {
         return configLetter.getLetterSet(index)
