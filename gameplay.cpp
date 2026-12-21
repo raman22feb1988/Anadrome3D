@@ -26,8 +26,8 @@ GamePlay::GamePlay(QQmlEngine *engine)
     m_pDownloadManager = new DownloadManager(this);
     QObject::connect(m_pDownloadManager, SIGNAL(onFinished(DlType,QString)),
                      this, SLOT(doDownloadFinished(DlType,QString)));
-    QObject::connect(m_pDownloadManager, &DownloadManager::onMessage,
-                     this, [this](const QString &msg) { m_pMsgModel->addMessage(msg); });
+    QObject::connect(m_pDownloadManager, SIGNAL(onMessage(QString)),
+                     m_pMsgModel, SLOT(addMessage(QString)));
     QObject::connect(m_pDownloadManager, SIGNAL(onProgress(int)),
                      this, SLOT(setComputeProgress(int)));
 
@@ -38,8 +38,8 @@ GamePlay::GamePlay(QQmlEngine *engine)
                      this, SLOT(doDictionaryLoadingFinished(QString)));
     QObject::connect(m_pDicListModel, SIGNAL(onClearDictionary()),
                      m_pDictionary, SLOT(doClear()));
-    QObject::connect(m_pDicListModel, &dictionarymodel::onMessage,
-                     this, [this](const QString &text) { m_pMsgModel->addMessage(text); });
+    QObject::connect(m_pDicListModel, SIGNAL(onMessage(QString)),
+                     m_pMsgModel, SLOT(addMessage(QString)));
     QObject::connect(m_pDictionary, SIGNAL(onProgress(int)),
                      this, SLOT(setComputeProgress(int)));
     QObject::connect(m_pDictionary, SIGNAL(onDownload(QString)),
@@ -48,8 +48,8 @@ GamePlay::GamePlay(QQmlEngine *engine)
 
     //localization
     m_pLocListModel = new locList(this);
-    QObject::connect(m_pLocListModel, &locList::onMessage,
-                     this, [this](const QString &text) { m_pMsgModel->addMessage(text); });
+    QObject::connect(m_pLocListModel, SIGNAL(onMessage(QString)),
+                     m_pMsgModel, SLOT(addMessage(QString)));
     m_pLocListModel->updateList();
 
     //compute
