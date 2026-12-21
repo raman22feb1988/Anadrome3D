@@ -324,6 +324,7 @@ Makefile: ../../QScrabble.pro C:/Qt/6.12.0/mingw_64/mkspecs/win32-g++/qmake.conf
 		C:/Qt/6.12.0/mingw_64/mkspecs/features/yacc.prf \
 		C:/Qt/6.12.0/mingw_64/mkspecs/features/lex.prf \
 		../../QScrabble.pro \
+		C:/Qt/6.12.0/mingw_64/lib/Qt6QuickControls2.prl \
 		C:/Qt/6.12.0/mingw_64/lib/Qt6Quick.prl \
 		C:/Qt/6.12.0/mingw_64/lib/Qt6OpenGL.prl \
 		C:/Qt/6.12.0/mingw_64/lib/Qt6Widgets.prl \
@@ -590,6 +591,7 @@ C:/Qt/6.12.0/mingw_64/mkspecs/features/exceptions.prf:
 C:/Qt/6.12.0/mingw_64/mkspecs/features/yacc.prf:
 C:/Qt/6.12.0/mingw_64/mkspecs/features/lex.prf:
 ../../QScrabble.pro:
+C:/Qt/6.12.0/mingw_64/lib/Qt6QuickControls2.prl:
 C:/Qt/6.12.0/mingw_64/lib/Qt6Quick.prl:
 C:/Qt/6.12.0/mingw_64/lib/Qt6OpenGL.prl:
 C:/Qt/6.12.0/mingw_64/lib/Qt6Widgets.prl:

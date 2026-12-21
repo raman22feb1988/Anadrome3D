@@ -4,6 +4,7 @@
 #include <QIcon>
 
 #include <gameplay.h>
+#include <QQuickStyle>
 // TODO: main: Android splash screen / app icon
 
 // https://bugreports.qt.io/browse/QTBUG-102634
@@ -23,7 +24,7 @@ int main(int argc, char *argv[])
     QThread::currentThread()->setObjectName("Main Thread");
 
     scrabble3D.setWindowIcon(QIcon(":/resources/app.ico"));
-
+    QQuickStyle::setStyle("Fusion"); // or "Basic" or "Material"
     QQmlApplicationEngine engine;
 
     //qml -> qt connections
