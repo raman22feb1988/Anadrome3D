@@ -235,6 +235,17 @@ void computeWord::run()
     QString sRack;
     for (int i=0; i<m_pRack->rackSize(); i++)
         sRack += m_pRack->getLetter(i).What;
+
+    QVector<Letter> initialRack;
+    // initialRack.reserve(m_pRack->rackSize());
+    for (int slot = 0; slot < m_pRack->rackSize(); ++slot)
+        initialRack.append(m_pRack->getLetter(slot));
+
+    auto clearMoveTiles = [&](const QSharedPointer<move>& candidate) {
+        for (int idx = 0; idx < candidate->letterCount(); ++idx)
+            m_pBoard->removeLetter(candidate->getLetter(idx).Where);
+    };
+
     QStringList sWordList = m_pDictionary->variation(sRack + sBoard, m_bBackwardWords);
     QString sWord;
     //try to place words
@@ -253,7 +264,7 @@ void computeWord::run()
             if (hasWalls(sWord, nBoardPos, m_nColRow, m_nOrientation) || (!m_bIsFirstMove && !hasNeighbors(sWord, nBoardPos, m_nColRow, m_nOrientation)))
                 continue;
 
-            //reset temporary board
+            /*reset temporary board
             for (int i=0; i<m_pBoard->getFieldSize(); i++) {
                 aLetter = m_pBoard->getLetter(i);
                 if (aLetter.State == LetterState::lsBoard)
@@ -261,7 +272,9 @@ void computeWord::run()
             }
             //reset rack temporary letters
             for (int nRackPos=0; nRackPos<m_pRack->rackSize(); nRackPos++)
-                aRackLetter.append(m_pRack->getLetter(nRackPos));
+                aRackLetter.append(m_pRack->getLetter(nRackPos)); */
+
+            aRackLetter = initialRack;
 
             //create new move with reference to the temporary board
             QSharedPointer<move> aMove = QSharedPointer<move>(new move(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords));
@@ -281,9 +294,11 @@ void computeWord::run()
             if (canPlace)
                 emit onValidWord(aMove);
 
+            clearMoveTiles(aMove);
+
             // Also test blank substitution if rack holds a joker and a matching regular tile
             if (canPlace && sRack.contains(JokerChar)) {
-                // Re-run placement with preferJoker = true after clearing board/rack temporaries
+                /* Re-run placement with preferJoker = true after clearing board/rack temporaries
                 for (int i = 0; i < m_pBoard->getFieldSize(); i++) {
                     aLetter = m_pBoard->getLetter(i);
                     if (aLetter.State == LetterState::lsBoard)
@@ -292,15 +307,20 @@ void computeWord::run()
                 // Rebuild rack copy and call canPlaceWord(..., true) -> validate -> emit onValidWord
                 aRackLetter.clear();
                 for (int nRackPos = 0; nRackPos < m_pRack->rackSize(); nRackPos++)
-                    aRackLetter.append(m_pRack->getLetter(nRackPos));
+                    aRackLetter.append(m_pRack->getLetter(nRackPos)); */
+
+                aRackLetter = initialRack;
 
                 QSharedPointer<move> aJokerMove = QSharedPointer<move>(new move(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords));
                 bool canPlaceJoker = canPlaceWord(sWord, nBoardPos, m_nColRow, m_nOrientation, aJokerMove, m_pBoard, aRackLetter, true);
                 canPlaceJoker = canPlaceJoker ? (aJokerMove->letterCount() > 0) : false;
                 canPlaceJoker = canPlaceJoker ? aJokerMove->checkMove() : false;
                 canPlaceJoker = canPlaceJoker ? (m_pDictionary->checkWords(aJokerMove->PlacedWord, aJokerMove->ConnectedWords).isEmpty()) : false;
+
                 if (canPlaceJoker)
                     emit onValidWord(aJokerMove);
+
+                clearMoveTiles(aJokerMove);
             }
 
             aRackLetter.clear();
@@ -309,7 +329,7 @@ void computeWord::run()
     sWordList.clear();
 }
 
-int computeWord::getRackLetter(QVector<Letter> aRackLetter, const QString aChar)
+int computeWord::getRackLetter(QVector<Letter>& aRackLetter, const QString& aChar)
 {
     for (int i=0; i<aRackLetter.count(); i++)
         if (aRackLetter[i].What == aChar)
@@ -417,7 +437,7 @@ bool computeWord::hasWalls(const QString sWord, const int nBoardPos, const int n
 
 bool computeWord::canPlaceWord(const QString sWord, const int nBoardPos,
                                const int nColRow, const int dim,
-                               QSharedPointer<move> aMove, board* aBoard, QVector<Letter> aRackLetter, bool preferJoker)
+                               QSharedPointer<move> aMove, board* aBoard, QVector<Letter>& aRackLetter, bool preferJoker)
 {
     Letter aLetter;
     for (int nWordPos = 0; nWordPos < sWord.length(); nWordPos++) {
