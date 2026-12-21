@@ -16,7 +16,8 @@ class msgmodel: public QAbstractTableModel
 
 public:
     enum ModelRoles {
-        WhoRole = Qt::UserRole + 1
+        WhoRole = Qt::UserRole + 1,
+        WhenRole
     };
 
     explicit msgmodel(QObject *parent = nullptr);

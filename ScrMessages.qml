@@ -18,7 +18,7 @@ TableView {
         model: GamePlay.msgModel
         sorters: [
             RoleSorter {
-                roleName: "When"
+                roleName: "when"
                 sortOrder: Qt.DescendingOrder
             }
         ]
@@ -37,8 +37,8 @@ TableView {
     delegate: Rectangle {
         id: delegateRect
         implicitHeight: msgText.height + 2
-        color: who > -1
-               ? Qt.lighter(config.playercolors.get(who).itemColor)
+        color: (model.who !== undefined && model.who > -1)
+               ? Qt.lighter(config.playercolors.get(model.who).itemColor)
                : config.myPalette.window
         Text {
             id: msgText

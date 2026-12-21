@@ -92,4 +92,5 @@ private:
                       const int nColRow, const int dim);
     bool isAtStart(const int pos, const int colrow);
     int getRackLetter(QVector<Letter>& aRackLetter, const QString& aChar);
+    void clearMoveTiles(const sharedMove& candidate);
 };

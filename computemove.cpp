@@ -241,11 +241,6 @@ void computeWord::run()
     for (int slot = 0; slot < m_pRack->rackSize(); ++slot)
         initialRack.append(m_pRack->getLetter(slot));
 
-    auto clearMoveTiles = [&](const QSharedPointer<move>& candidate) {
-        for (int idx = 0; idx < candidate->letterCount(); ++idx)
-            m_pBoard->removeLetter(candidate->getLetter(idx).Where);
-    };
-
     QStringList sWordList = m_pDictionary->variation(sRack + sBoard, m_bBackwardWords);
     QString sWord;
     //try to place words
@@ -335,6 +330,11 @@ int computeWord::getRackLetter(QVector<Letter>& aRackLetter, const QString& aCha
         if (aRackLetter[i].What == aChar)
             return i;
     return -1;
+}
+
+void computeWord::clearMoveTiles(const sharedMove& candidate) {
+    for (int idx = 0; idx < candidate->letterCount(); ++idx)
+        m_pBoard->removeLetter(candidate->getLetter(idx).Where);
 }
 
 bool computeWord::isAtStart(const int pos, const int colrow)

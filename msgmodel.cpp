@@ -21,6 +21,8 @@ QVariant msgmodel::data(const QModelIndex &index, int role) const
       case WhoRole:
         return m_msglist[index.row()].Who;
         break;
+      case WhenRole:
+          return m_msglist[index.row()].When;
     }
 
     return QVariant();
@@ -74,5 +76,6 @@ QHash<int, QByteArray> msgmodel::roleNames() const
     QHash<int, QByteArray> roles;
     roles[Qt::DisplayRole] = "display";
     roles[WhoRole] = "who";
+    roles[WhenRole] = "when";
     return roles;
 }
