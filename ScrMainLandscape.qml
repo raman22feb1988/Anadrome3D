@@ -153,9 +153,15 @@ ColumnLayout {
             SplitView.fillHeight: true
             SplitView.minimumHeight: 150
 
+            onResizingChanged: {
+                if (!resizing && width > 0) {
+                    scrabble3D.leftPaneRatio = Math.max(0.15, Math.min(0.85, leftPane.width / width))
+                }
+            }
+
             Item {
                 id: leftPane
-                SplitView.preferredWidth: parent.width * 5 / 8
+                SplitView.preferredWidth: mainView.width * scrabble3D.leftPaneRatio
                 SplitView.minimumWidth: 100
 
                 ScrBoard {

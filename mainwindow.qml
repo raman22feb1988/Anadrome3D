@@ -19,6 +19,8 @@ ApplicationWindow {
     // property int gcSplitter: -1 //preferredHeight of gamecourse:totalStat
     //FIXME: main: Settings: Failed to initialize QSettings set: QList("organizationName", "organizationDomain")
 
+    property real leftPaneRatio: 0.625
+
     Settings {
         id: settings
         // location: GamePlay.config()
@@ -28,6 +30,7 @@ ApplicationWindow {
         property alias height: scrabble3D.height
         property alias showTips: config.showTips
         // property alias gcSplitter: scrabble3D.gcSplitter
+        property alias leftPaneRatio: scrabble3D.leftPaneRatio
     }
 
     Component.onCompleted: {
