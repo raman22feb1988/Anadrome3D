@@ -3,8 +3,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 TableView {
+    id: msgTable
     Layout.fillHeight: true
     Layout.fillWidth: true
+    clip: true
 
     property bool newMessage: false
 
@@ -13,7 +15,7 @@ TableView {
         text: "01.01.1970" //first column width
     }
 
-    SortFilterProxyModel {
+    /* SortFilterProxyModel {
         id: sortModel
         model: GamePlay.msgModel
         sorters: [
@@ -22,7 +24,7 @@ TableView {
                 sortOrder: Qt.DescendingOrder
             }
         ]
-    }
+    } */
 
     columnWidthProvider: function(column) {
         const colwidth = textMetrics.width
@@ -32,7 +34,7 @@ TableView {
     }
 
     ScrollBar.vertical: ScrollBar { }
-    model: sortModel
+    model: GamePlay.msgModel
 
     delegate: Rectangle {
         id: delegateRect
@@ -63,5 +65,10 @@ TableView {
             }
         }
     }
-    onContentHeightChanged: newMessage = true //show indicator on new messages
+
+    onContentHeightChanged: {
+        newMessage = true
+        if (contentHeight > height)
+            contentY = contentHeight - height
+    } //show indicator on new messages
 }

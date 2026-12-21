@@ -38,6 +38,11 @@ int main(int argc, char *argv[])
             QCoreApplication::exit(-1);
     }, Qt::QueuedConnection);
 
+    QObject::connect(&engine, &QQmlApplicationEngine::warnings, [](const QList<QQmlError> &warnings) {
+        for (const QQmlError &err : warnings)
+            qWarning() << err.toString();
+    });
+
     engine.load(url);
     return scrabble3D.exec();
 }
