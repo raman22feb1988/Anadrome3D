@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Qt.labs.platform //color dialog
+import QtQuick.Dialogs // color dialog
+// import Qt.labs.platform
 
 RowLayout {
     property ListModel pickerColors:({})
@@ -110,10 +111,10 @@ RowLayout {
     ColorDialog {
         id: colorDialog
         title: qsTr("Please choose a color")
-        color: rcColorDot.color
+        selectedColor: rcColorDot.color
         onAccepted: {
-            pickerColors.setProperty(cbColors.currentIndex, "itemColor", colorDialog.color)
-            rcColorDot.color = colorDialog.color
+            pickerColors.setProperty(cbColors.currentIndex, "itemColor", colorDialog.selectedColor)
+            rcColorDot.color = colorDialog.selectedColor
         }
     }
 
