@@ -424,7 +424,7 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                 if (m_pBoard->getLetter(m_pBoard->pointToWhere(Point3D(i, nStart.y(), nStart.z()))).State == LetterState::lsEmpty)
                     break;
                 else nfirst = i;
-            nlast = m_PlacedLetters.last().Point.x();
+            nlast = nStart.x();
             for (int i=nlast+1; i<m_pBoard->getBoardSize(); i++)
                 if (m_pBoard->getLetter(m_pBoard->pointToWhere(Point3D(i, nStart.y(), nStart.z()))).State == LetterState::lsEmpty)
                     break;
@@ -436,7 +436,7 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                 if (m_pBoard->getLetter(m_pBoard->pointToWhere(Point3D(nStart.x(), i, nStart.z()))).State == LetterState::lsEmpty)
                     break;
                 else nfirst = i;
-            nlast = m_PlacedLetters.last().Point.y();
+            nlast = nStart.y();
             for (int i=nlast+1; i<m_pBoard->getBoardSize(); i++)
                 if (m_pBoard->getLetter(m_pBoard->pointToWhere(Point3D(nStart.x(), i, nStart.z()))).State == LetterState::lsEmpty)
                     break;
@@ -448,7 +448,7 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                 if (m_pBoard->getLetter(m_pBoard->pointToWhere(Point3D(nStart.x(), nStart.y(), i))).State == LetterState::lsEmpty)
                     break;
                 else nfirst = i;
-            nlast = m_PlacedLetters.last().Point.z();
+            nlast = nStart.z();
             for (int i=nlast+1; i<m_pBoard->getBoardSize(); i++)
                 if (m_pBoard->getLetter(m_pBoard->pointToWhere(Point3D(nStart.x(), nStart.y(), i))).State == LetterState::lsEmpty)
                     break;
