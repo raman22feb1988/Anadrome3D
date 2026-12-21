@@ -1,8 +1,9 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Qt.labs.platform // native dialogs, instead of import QtQuick.Dialogs
+import QtQuick.Dialogs // native dialogs, instead of import QtQuick.Dialogs
 import QtCore
+// import Qt.labs.platform
 
 ApplicationWindow {
     id: scrabble3D
@@ -106,31 +107,32 @@ ApplicationWindow {
         shortcut: StandardKey.Preferences
         onTriggered: config.show()
     }
+
     Action {
         id: acSaveGame
         text: qsTr("Save As...")
         shortcut: StandardKey.SaveAs
         enabled: GamePlay.isInitialized && !GamePlay.isConnected
         onTriggered: {
-            fileDialog.acceptLabel = qsTr("Save")
             fileDialog.fileMode = FileDialog.SaveFile
             fileDialog.title = qsTr("Save game")
             fileDialog.open()
         }
     }
+
     Action {
         id: acLoadGame
         text: qsTr("Load From...")
         shortcut: StandardKey.Open
         onTriggered:
             if (!GamePlay.isConnected) {
-                fileDialog.acceptLabel = qsTr("Open")
                 fileDialog.fileMode = FileDialog.OpenFile
                 fileDialog.title = qsTr("Load game")
                 fileDialog.open()
             } else
                 GamePlay.getRemoteGames()
     }
+
     Action {
         id: acComputeMove
         text: qsTr("Compute Move")
@@ -223,12 +225,13 @@ ApplicationWindow {
 
     FileDialog {
         id: fileDialog
-        folder: StandardPaths.writableLocation(StandardPaths.DocumentsLocation)
+        currentFolder: StandardPaths.writableLocation(StandardPaths.DocumentsLocation)
         nameFilters: [qsTr("Scrabble3D savegame (*.ssg)"), qsTr("All files (*)")]
         defaultSuffix: "ssg"
         onAccepted: fileMode === FileDialog.OpenFile
-                        ? doLoad(file)
-                        : GamePlay.saveGame(file)}
+                    ? doLoad(selectedFile)
+                    : GamePlay.saveGame(selectedFile)
+    }
 
     ScrDefaults    { id: defaults }
     ScrNewGame     { id: newgame }
