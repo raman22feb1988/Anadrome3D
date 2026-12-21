@@ -16,7 +16,7 @@ RowLayout {
 
         delegate: Rectangle {
             height: 32
-            width: parent.width
+            width: cbColors.width
             color: config.myPalette.button
             Rectangle {
                 id: delegateColorDot
