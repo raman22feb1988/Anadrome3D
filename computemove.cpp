@@ -126,7 +126,7 @@ void computemove::run(const bool isFirstMove,
             return true;
         }), m_pMoves.end());
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
-    qDebug() << "Computemove finished in" << timer.elapsed() << "ms";
+    qDebug() << "Compute move finished in" << timer.elapsed() << "ms";
 #endif
     qApp->processEvents(); // ensure 100% is send before resetting via 0
     emit onComputeResults( m_pMoves.count() );
