@@ -7,6 +7,7 @@ import QtQuick.Dialogs
 
 //Standardpath, native dialog; instead of import QtQuick.Dialogs
 Window {
+    id: configRoot
     visible: false //show per action acConfiguration
     modality: Qt.ApplicationModal
     title: qsTr("Configuration")
@@ -60,6 +61,15 @@ Window {
     property string dictionaryName: configDictionary.dictionaryName
     property bool isApplyingConfig: false
     // property int defaultLetterSet: 1
+
+    property real leftPaneRatio: 0.28
+
+    Settings {
+        id: configSettings
+        category: "ScrConfig"
+        property alias leftPaneRatio: configRoot.leftPaneRatio
+    }
+
     Component.onCompleted: {
         //fill color names with random color values and reset later to the default
         var cNames = [qsTr("Start"), qsTr("Regular"), qsTr("Double letter"), qsTr(
@@ -584,6 +594,12 @@ Window {
         SplitView {
             id: splitView
 
+            onResizingChanged: {
+                if (!resizing && leftPane.visible && width > 0) {
+                    configRoot.leftPaneRatio = Math.max(0.15, Math.min(0.60, leftPane.width / width))
+                }
+            }
+
             //hide the handle left-hand of the splitview
             handle: Rectangle {
                 visible: mainLoader.state === "landscape" && x > 10
@@ -611,7 +627,7 @@ Window {
             Rectangle {
                 id: leftPane
                 visible: mainLoader.state === "landscape"
-                SplitView.preferredWidth: parent.width * 28 / 100
+                SplitView.preferredWidth: splitView.width * configRoot.leftPaneRatio
                 SplitView.minimumWidth: 50
                 color: myPalette.window //"#FF0000" //
                 ListView {
