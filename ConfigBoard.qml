@@ -13,6 +13,7 @@ GridLayout {
 
     //aliases for newgame infobox
     property string boardName: cbDefaultBoard.currentText
+    property bool updatingPreset: false
     columns: 2
     columnSpacing: 8
     rowSpacing: 8
@@ -31,6 +32,7 @@ GridLayout {
     }
 
     function resizeBoard() {
+        if (updatingPreset) return
         var tmp = [] // new Array(sbSize.value * sbSize.value)
         var lastSize
         var i, j, k, z, v
@@ -90,32 +92,38 @@ GridLayout {
                 "Scrabble 3D"), qsTr("Super Scrabble 3D"), qsTr("User-defined")]
 
         onCurrentIndexChanged: {
-            switch (currentIndex) {
-            case 0:
-                config.board = defaults.boardClassicScrabble.slice()
-                rb2D.checked = true
-                break
-            case 1:
-                config.board = defaults.boardSuperScrabble.slice()
-                rb2D.checked = true
-                break
-            case 2:
-                config.board = defaults.boardClassicScrabble3D.slice()
-                rb3D.checked = true
-                break
-            case 3:
-                config.board = defaults.boardSuperScrabble3D.slice()
-                rb3D.checked = true
-                break
-            case 4:
-                break
+            updatingPreset = true
+            try {
+                switch (currentIndex) {
+                case 0:
+                    config.board = defaults.boardClassicScrabble.slice()
+                    rb2D.checked = true
+                    break
+                case 1:
+                    config.board = defaults.boardSuperScrabble.slice()
+                    rb2D.checked = true
+                    break
+                case 2:
+                    config.board = defaults.boardClassicScrabble3D.slice()
+                    rb3D.checked = true
+                    break
+                case 3:
+                    config.board = defaults.boardSuperScrabble3D.slice()
+                    rb3D.checked = true
+                    break
+                case 4:
+                    break
+                }
+                if (currentIndex < 2)
+                    sbSize.value = Math.sqrt(config.board.length)
+                else if (currentIndex < 4)
+                    sbSize.value = Math.round(
+                                   Math.cbrt(
+                                   config.board.length)) // cubic root = 14.99999
             }
-            if (currentIndex < 2)
-                sbSize.value = Math.sqrt(config.board.length)
-            else if (currentIndex < 4)
-                sbSize.value = Math.round(
-                            Math.cbrt(
-                                config.board.length)) //cubic root = 14.99999
+            finally {
+                updatingPreset = false
+            }
         }
     }
     ColorLabel {
