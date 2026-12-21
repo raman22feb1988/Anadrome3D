@@ -30,6 +30,11 @@ ApplicationWindow {
         // property alias gcSplitter: scrabble3D.gcSplitter
     }
 
+    Component.onCompleted: {
+        if (x < 0 || x > Screen.width - 100) x = 50
+        if (y < 0 || y > Screen.height - 100) y = 50
+    }
+
     property alias main: mainLoader.item
 
     property color iconColor: isDark(config.myPalette.window) ? "white" : "black"
