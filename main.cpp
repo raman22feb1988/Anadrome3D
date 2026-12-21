@@ -13,8 +13,8 @@ int main(int argc, char *argv[])
     QApplication scrabble3D(argc, argv);
     scrabble3D.setApplicationName("Scrabble3D");
     // this changes the path for the settings
-//    scrabble3D.setOrganizationName("Scrabble3D"); // .config/Scrabble3D
-//    scrabble3D.setOrganizationDomain("4"); // .config/Scrabble3D/4 - to separate from v3 ini's
+    scrabble3D.setOrganizationName("Scrabble3D"); // .config/Scrabble3D
+    scrabble3D.setOrganizationDomain("4"); // .config/Scrabble3D/4 - to separate from v3 ini's
 //    QSettings::setDefaultFormat(QSettings::IniFormat); // applies to qml as well; but "location" does not work
 
     // macOS messes up with native main menu

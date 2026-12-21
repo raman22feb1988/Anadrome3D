@@ -16,20 +16,20 @@ ApplicationWindow {
         anchors.fill: parent
         color: config.myPalette.window
     }
-    property int gcSplitter: -1 //preferredHeight of gamecourse:totalStat
+    // property int gcSplitter: -1 //preferredHeight of gamecourse:totalStat
     //FIXME: main: Settings: Failed to initialize QSettings set: QList("organizationName", "organizationDomain")
-/*
+
     Settings {
         id: settings
-        location: GamePlay.config()
+        // location: GamePlay.config()
         property alias x: scrabble3D.x
         property alias y: scrabble3D.y
         property alias width: scrabble3D.width
         property alias height: scrabble3D.height
         property alias showTips: config.showTips
-        property alias gcSplitter: scrabble3D.gcSplitter
+        // property alias gcSplitter: scrabble3D.gcSplitter
     }
-*/
+
     property alias main: mainLoader.item
 
     property color iconColor: isDark(config.myPalette.window) ? "white" : "black"
