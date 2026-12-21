@@ -1,7 +1,9 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Qt.labs.platform
+import QtCore
+import QtQuick.Dialogs
+// import Qt.labs.platform
 
 //Standardpath, native dialog; instead of import QtQuick.Dialogs
 Window {
@@ -417,15 +419,14 @@ Window {
         id: scrPlayerColors
         dynamicRoles: true
     }
+
     FileDialog {
         id: fileDialog
-        folder: StandardPaths.writableLocation(StandardPaths.DocumentsLocation)
-        nameFilters: [qsTr("Scrabble3D configuration (*.ssc)"), qsTr(
-                "All files (*)")]
+        currentFolder: StandardPaths.writableLocation(StandardPaths.DocumentsLocation)
+        nameFilters: [qsTr("Scrabble3D configuration (*.ssc)"), qsTr("All files (*)")]
         defaultSuffix: "ssc"
         onAccepted: {
-            fileMode === FileDialog.OpenFile ? loadConfig(
-                                                   file) : saveConfig(file)
+            fileMode === FileDialog.OpenFile ? loadConfig(selectedFile) : saveConfig(selectedFile)
         }
     }
 
@@ -434,28 +435,29 @@ Window {
         text: qsTr("Close")
         onTriggered: config.close()
     }
+
     Action {
         id: acLoadConfig
         text: qsTr("Load")
         icon.source: "qrc:///resources/load.png"
         onTriggered: {
-            fileDialog.acceptLabel = qsTr("Open")
             fileDialog.fileMode = FileDialog.OpenFile
             fileDialog.title = qsTr("Load configuration")
             fileDialog.open()
         }
     }
+
     Action {
         id: acSaveConfig
         text: qsTr("Save")
         icon.source: "qrc:///resources/save.png"
         onTriggered: {
-            fileDialog.acceptLabel = qsTr("Save")
             fileDialog.fileMode = FileDialog.SaveFile
             fileDialog.title = qsTr("Save configuration")
             fileDialog.open()
         }
     }
+
     Action {
         id: acResetConfig
         text: qsTr("Reset")
