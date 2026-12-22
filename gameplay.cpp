@@ -532,7 +532,8 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
     emit currentMoveChanged();
 
     if (m_lBag.count() < m_pRackModel->rackSize())
-        for (int i : std::as_const(m_bCanCambioSecco)) m_bCanCambioSecco[i] = false;
+        for (int idx = 0; idx < m_bCanCambioSecco.count(); ++idx)
+            m_bCanCambioSecco[idx] = false;
     emit cambioSeccoChanged();
 
     //start the timer
@@ -543,6 +544,7 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
     if ( m_bIsConnected && // only in network mode
         (m_eWordCheckMode == wcChallenge) && // if wordcheck mode is active
         !m_bIsFirstMove && // not in case of the first move
+        m_pMoves.count() >= 2 &&
         !m_pMoves[m_pMoves.count()-2]->PlacedWord.isEmpty() ) // if the last move was not a pass
     {
         m_bIsChallenge = true;
@@ -706,6 +708,8 @@ void GamePlay::doUpdateRack()
 
 bool GamePlay::doCheckWords(const bool bPrevious)
 {
+    if (bPrevious && m_pMoves.count() < 2) return true;
+
     const QString placed = bPrevious ? m_pMoves[m_pMoves.count()-2]->PlacedWord
                                      : m_pMoves.last()->PlacedWord;
     const QString connected = bPrevious ? m_pMoves[m_pMoves.count()-2]->ConnectedWords
@@ -849,6 +853,8 @@ void GamePlay::resetPieces()
 
 void GamePlay::rollbackLastMove()
 {
+    if (m_pMoves.count() < 2 || m_nCurrentMove < 1) return;
+
     const int nLastPlayer = (m_nCurrentMove - 1) % m_nPlayerCount;
     m_pMoves[m_pMoves.count() - 2]->clear();
     m_pGameCourseModel->clearLastMove();
@@ -895,6 +901,7 @@ void GamePlay::timerEvent(QTimerEvent *event)
 {
     if ((m_eTimeControlType == tcPerGame) && //time control per game
         (m_nMoveTime >= m_nTimeLeft) &&      //no time left
+        (m_nCurrentPlayer >= 0 && m_nCurrentPlayer < m_nTimePenaltyCount.count()) &&
         (m_nTimePenaltyCount[m_nCurrentPlayer] > 0) && //buying time is possible
         (m_pGameCourseModel->getScore(m_nCurrentPlayer) > int(m_nTimePenaltyValue))) { //player has enough points to buy time
 
@@ -939,7 +946,8 @@ void GamePlay::doCambioSecco()
     doUpdateRack();
     m_pRackModel->setInitialRack(); //update rack for game history; done in first place with setActivePlayer()
 
-    m_bCanCambioSecco[m_nCurrentPlayer] = false;
+    if (m_nCurrentPlayer >= 0 && m_nCurrentPlayer < m_bCanCambioSecco.count())
+        m_bCanCambioSecco[m_nCurrentPlayer] = false;
     emit cambioSeccoChanged();
 }
 
@@ -1625,6 +1633,8 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         m_nTimePenaltyCount.clear();
         for (int i = 0; i < aList.count(); i++)
             m_nTimePenaltyCount.append(aList[i].toUInt());
+        while (static_cast<uint>(m_nTimePenaltyCount.count()) < m_nPlayerCount)
+            m_nTimePenaltyCount.append(0);
         m_bTimeGameLost = settings.value("TimeGameLost").toBool();
         m_eWordCheckMode = static_cast<WordCheckMode>(settings.value("WordCheckMode").toInt());
         m_nWordCheckPeriod = settings.value("WordCheckPeriod").toUInt();

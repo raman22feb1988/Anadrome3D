@@ -140,6 +140,9 @@ void gamecoursemodel::addMove(QString PlacedWord,
                               int moveTime,
                               QList<Letter> rack)
 {
+    if (Who >= MaxPlayers)
+        return;
+
     ModelData aData;
     aData.placedWord = PlacedWord;
     aData.connectedWords = ConnectedWords;
@@ -161,6 +164,9 @@ void gamecoursemodel::addMove(QString PlacedWord,
 
 void gamecoursemodel::clearLastMove()
 {
+    if (m_pData.isEmpty())
+        return;
+
     beginResetModel();
 
     const int nLastMove = m_pData.count() - 1;
@@ -176,9 +182,12 @@ void gamecoursemodel::clearLastMove()
 
 void gamecoursemodel::addBonus(int player, int value, int offset)
 {
+    if (player < 0 || player >= MaxPlayers)
+        return;
+
     beginResetModel();
     const int nLastMove = m_pData.count() - offset - 1;
-    if (nLastMove >= 0) {
+    if (nLastMove >= 0 && nLastMove < m_pData.count()) {
         m_pData[nLastMove].bonuswho = player;
         m_pData[nLastMove].bonus = value;
     }
@@ -188,6 +197,8 @@ void gamecoursemodel::addBonus(int player, int value, int offset)
 
 mpz_class gamecoursemodel::getScore(const int nPlayer)
 {
+    if (nPlayer < 0 || nPlayer >= MaxPlayers)
+        return 0;
     return m_Total[nPlayer];
 }
 
