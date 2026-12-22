@@ -251,8 +251,10 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
         aLetter.What = aLetterList[i].toString();
         sChars += aLetter.What;
         aLetter.Value = aLetterList[i+1].toInt();
-        for (int j=0; j<aLetterList[i+2].toInt(); j++)
+        for (int j=0; j<aLetterList[i+2].toInt(); j++) {
+            aLetter.State = LetterState::lsBag;
             m_lBag.append(aLetter);
+        }
     }
     m_pDictionary->setLetterSet(sChars);
 
@@ -273,6 +275,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
         for (int i = 0; i < nRandom; i++) {
             Letter aLetter = m_lBag[rand.bounded(0, nBagCount)];
             aLetter.IsRandom = true;
+            aLetter.State = LetterState::lsBag;
             m_lBag.append(aLetter);
         }
     }
@@ -284,6 +287,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
             aLetter.IsJoker = true;
             aLetter.What = JokerChar;
             aLetter.Value = 0;
+            aLetter.State = LetterState::lsBag;
             m_lBag.append(aLetter);
         }
     }
@@ -1663,7 +1667,10 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         Letter aLetter;
         for (int i = 0; i < size; ++i) {
             settings.setArrayIndex(i);
-            aLetter.fromString(settings.value("letter").toStringList());
+            QStringList parts = settings.value("letter").toStringList();
+            if (parts.size() > 11 && parts[11] == "0" && !parts[0].isEmpty())
+                parts[11] = QString::number(LetterState::lsBag);
+            aLetter.fromString(parts);
             m_lBag.append(aLetter);
         }
     }
