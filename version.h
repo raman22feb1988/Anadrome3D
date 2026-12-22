@@ -26,7 +26,7 @@ class version
 #define VERSION_BUILD 14
 
 public:
-    version() {};
+    version() {}
 
     static QString current() {
         return QString::number(VERSION_MAJOR) + "." +
