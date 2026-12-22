@@ -58,9 +58,10 @@ void msgmodel::addMessage(const QString aWhat, int aWho)
     aMessage.What = aWhat;
     aMessage.Who = aWho;
     aMessage.When = QTime::currentTime();
-    const int i = m_msglist.count();
-    beginInsertRows(QModelIndex(), i, i);
-    m_msglist.append(aMessage);
+    // const int i = m_msglist.count();
+
+    beginInsertRows(QModelIndex(), 0, 0);
+    m_msglist.prepend(aMessage);
     endInsertRows();
 }
 
