@@ -95,7 +95,7 @@ struct Letter
         if (State == LetterState::lsEmpty || What.isEmpty() || What == QString(QChar::Null))
             *this = Letter{};
     }
-    bool IsEmpty()
+    /* bool IsEmpty()
     {
         bool aResult = true;
         aResult &= What == QString(QChar::Null);
@@ -112,6 +112,12 @@ struct Letter
         aResult &= State == LetterState::lsEmpty;
         aResult &= Revalue == 0;
         return aResult;
+    } */
+    bool IsEmpty() const
+    {
+        return State == LetterState::lsEmpty
+               || What.isEmpty()
+               || What == QString(QChar::Null);
     }
     void setRevalue(unsigned int newValue)
     {
