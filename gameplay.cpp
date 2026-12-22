@@ -1671,7 +1671,8 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
             if (parts.size() > 11 && parts[11] == "0" && !parts[0].isEmpty())
                 parts[11] = QString::number(LetterState::lsBag);
             aLetter.fromString(parts);
-            m_lBag.append(aLetter);
+            if (!aLetter.IsEmpty())
+                m_lBag.append(aLetter);
         }
     }
     settings.endArray();
