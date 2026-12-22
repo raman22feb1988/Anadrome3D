@@ -95,24 +95,6 @@ struct Letter
         if (State == LetterState::lsEmpty || What.isEmpty() || What == QString(QChar::Null))
             *this = Letter{};
     }
-    /* bool IsEmpty()
-    {
-        bool aResult = true;
-        aResult &= What == QString(QChar::Null);
-        aResult &= Value == 0;
-        aResult &= IsJoker == false;
-        aResult &= IsRandom == false;
-        aResult &= When == 0;
-        aResult &= Who == 0;
-        aResult &= RackPos == 0;
-        aResult &= Where == 0;
-        aResult &= Point.x() == 0;
-        aResult &= Point.y() == 0;
-        aResult &= Point.z() == 0;
-        aResult &= State == LetterState::lsEmpty;
-        aResult &= Revalue == 0;
-        return aResult;
-    } */
     bool IsEmpty() const
     {
         return State == LetterState::lsEmpty

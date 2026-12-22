@@ -638,15 +638,14 @@ void GamePlay::doGameEnd()
     } */
 
     QList<int> nWinner;
-    m_pGameCourseModel->getWinner(nWinner);
+    m_pGameCourseModel->getWinner(nWinner, m_nPlayerCount);
     QString sWinner;
     if (nWinner.count() > 1) {
-        sWinner = tr("Draw between")+" ";
-        for (int i = 0; i < nWinner.count(); i++) {
-            sWinner += m_lPlayerNames[nWinner[i]];
-            if (i < nWinner.count()-1)
-                sWinner += " " + tr("and") + " ";
-        }
+        QStringList winners;
+        for (int idx : std::as_const(nWinner))
+            winners.append(m_lPlayerNames[idx]);
+        const QString last = winners.takeLast();
+        sWinner = tr("Draw between %1 and %2").arg(winners.join(", "), last);
     }
     else if (nWinner.count() > 0) //all player score 0 or below
         sWinner = tr("%1 wins the game.").arg(m_lPlayerNames[nWinner[0]]);

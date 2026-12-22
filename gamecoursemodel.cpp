@@ -209,25 +209,25 @@ bool sortByValue(Winner &p1, Winner &p2) {
     return p1.value > p2.value;
 }
 
-void gamecoursemodel::getWinner(QList<int> &result)
+void gamecoursemodel::getWinner(QList<int> &result, const uint nPlayerCount)
 {
     QList<Winner> lWinner;
     Winner aWinner;
-    for (int i=0; i<MaxPlayers; i++) {
+    const int count = qMin(static_cast<int>(nPlayerCount), MaxPlayers);
+    for (int i = 0; i < count; i++) {
         aWinner.player = i;
         aWinner.value = m_Total[i];
-        if (aWinner.value > 0)
-            lWinner.append(aWinner);
+        lWinner.append(aWinner);
     }
-    std::sort(lWinner.begin(),lWinner.end(), sortByValue);
 
-    if (lWinner.count()>0)
+    std::sort(lWinner.begin(), lWinner.end(), sortByValue);
+    if (lWinner.count() > 0)
         result.append(lWinner[0].player);
 
-    //TODO: gamecourse: getWinner draw?
-    if (lWinner.count()>1) {
-        int i=1;
-        while ((lWinner[i].value == lWinner[0].value) && (i<MaxPlayers)) {
+    // TODO: gamecourse: getWinner draw?
+    if (lWinner.count() > 1) {
+        int i = 1;
+        while (i < lWinner.count() && lWinner[i].value == lWinner[0].value) {
             result.append(lWinner[i].player);
             i++;
         }

@@ -42,7 +42,7 @@ public:
     mpz_class getScore(const int nPlayer);
     int timeTotalPerPlayer(const uint nPlayer);
     int timePerMove(const int nMove) { if (nMove < m_pData.count()) return m_pData[nMove].time; else return 0; }
-    void getWinner(QList<int> &result);
+    void getWinner(QList<int> &result, const uint nPlayerCount);
     void clear();
     void zerototal(const uint nPlayer) { m_Total[nPlayer] = 0; }
     QList<Letter> getRack(const int nMove) { return m_pData[nMove].rack; }
@@ -56,7 +56,7 @@ protected:
     QHash<int, QByteArray> roleNames() const Q_DECL_OVERRIDE;
 
 private:
-    static const int MaxPlayers = 4;
+    static constexpr int MaxPlayers = 4;
 
     struct ModelData {
       QString placedWord;
