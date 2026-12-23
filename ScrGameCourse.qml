@@ -27,16 +27,6 @@ ColumnLayout {
         onSavedColumnWidthsChanged: root.restoreSavedWidths()
     }
 
-    Timer {
-        id: courseRelayoutTimer
-        interval: 16
-        repeat: false
-        onTriggered: {
-            statTable.forceLayout()
-            tableHeader.forceLayout()
-        }
-    }
-
     Component.onCompleted: restoreSavedWidths()
 
     onColumnWidthsChanged: {
@@ -85,7 +75,8 @@ ColumnLayout {
         let totalWidth = newWidths.reduce((acc, val) => acc + val, 0)
         root.hasManualOverflow = totalWidth > totalAvailable + 0.5
         statTable.lastAvailableWidth = totalAvailable
-        courseRelayoutTimer.restart()
+        statTable.forceLayout()
+        tableHeader.forceLayout()
     }
 
     function resetColumnWidths() {
@@ -104,7 +95,8 @@ ColumnLayout {
         root.widthsInitialized = true
         root.hasManualOverflow = false
         statTable.lastAvailableWidth = availableWidth
-        courseRelayoutTimer.restart()
+        statTable.forceLayout()
+        tableHeader.forceLayout()
     }
 
     function measureColumnContentWidth(colIndex) {
@@ -170,7 +162,8 @@ ColumnLayout {
         let fixedSum = newWidths.reduce((acc, val) => acc + val, 0)
         root.hasManualOverflow = fixedSum > totalAvailable + 0.5
         statTable.lastAvailableWidth = totalAvailable
-        courseRelayoutTimer.restart()
+        statTable.forceLayout()
+        tableHeader.forceLayout()
     }
 
     function scrollTableHorizontally(event) {
@@ -451,7 +444,8 @@ ColumnLayout {
                 }
                 lastAvailableWidth = availableWidth
             }
-            courseRelayoutTimer.restart()
+            Qt.callLater(statTable.forceLayout)
+            Qt.callLater(tableHeader.forceLayout)
         }
 
         onVisibleChanged: {
@@ -464,7 +458,8 @@ ColumnLayout {
                     root.hasManualOverflow = total > availableWidth + 0.5
                     lastAvailableWidth = availableWidth
                 }
-                courseRelayoutTimer.restart()
+                Qt.callLater(forceLayout)
+                Qt.callLater(tableHeader.forceLayout)
             }
         }
 
@@ -479,7 +474,7 @@ ColumnLayout {
 
         ScrollBar.vertical: ScrollBar {
             id: statVBar
-            onVisibleChanged: courseRelayoutTimer.restart()
+            onVisibleChanged: Qt.callLater(statTable.forceLayout)
         }
 
         ScrollBar.horizontal: ScrollBar {
@@ -511,7 +506,7 @@ ColumnLayout {
             implicitHeight: (connectedWords !== "" || (bonuswho > -1 && !bonusOnFirstLine))
                             ? root.lineHeight * 2 // 2x height when connected words or end-of-game/challenge bonus is shown
                             : root.lineHeight
-            onImplicitHeightChanged: courseRelayoutTimer.restart()
+            onImplicitHeightChanged: Qt.callLater(statTable.forceLayout)
             color: GamePlay.gamecourseModel.selectedMove === model.move
                     ? config.myPalette.highlight
                     : config.myPalette.window
