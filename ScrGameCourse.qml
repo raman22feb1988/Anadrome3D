@@ -104,10 +104,21 @@ ColumnLayout {
 
         let role = _roleName[colIndex]
         let roles = GamePlay.gamecourseModel.roleNames()
-        let lookup = {}
-        for (let id in roles) lookup[roles[id]] = Number(id)
+        const roleMap = {
+            "who": 257,
+            "move": 258,
+            "word": 259,
+            "connectedWords": 260,
+            "value": 261,
+            "isScrabble": 262,
+            "best": 263,
+            "time": 264,
+            "bonuswho": 265,
+            "bonus": 266
+        }
+        for (let id in roles) roleMap[roles[id]] = Number(id)
 
-        let mainRole = lookup[role]
+        let mainRole = roleMap[role]
         if (mainRole === undefined) return Math.max(30, Math.ceil(maxWidth))
 
         let rowCount = sortModel.rowCount()
@@ -117,17 +128,17 @@ ColumnLayout {
             let cellWidth = fm.advanceWidth(cellText) + pad
 
             if (colIndex === 2) {
-                let isBingo = lookup["isScrabble"] !== undefined
-                              ? Boolean(sortModel.data(idx, lookup["isScrabble"]))
+                let isBingo = roleMap["isScrabble"] !== undefined
+                              ? Boolean(sortModel.data(idx, roleMap["isScrabble"]))
                               : false
-                let bWho = lookup["bonuswho"] !== undefined
-                           ? Number(sortModel.data(idx, lookup["bonuswho"]) ?? -1)
+                let bWho = roleMap["bonuswho"] !== undefined
+                           ? Number(sortModel.data(idx, roleMap["bonuswho"]) ?? -1)
                            : -1
-                let bVal = lookup["bonus"] !== undefined
-                           ? Number(sortModel.data(idx, lookup["bonus"]) ?? 0)
+                let bVal = roleMap["bonus"] !== undefined
+                           ? Number(sortModel.data(idx, roleMap["bonus"]) ?? 0)
                            : 0
-                let conn = lookup["connectedWords"] !== undefined
-                           ? String(sortModel.data(idx, lookup["connectedWords"]) ?? "")
+                let conn = roleMap["connectedWords"] !== undefined
+                           ? String(sortModel.data(idx, roleMap["connectedWords"]) ?? "")
                            : ""
 
                 if (isBingo) {
@@ -206,6 +217,7 @@ ColumnLayout {
                         statTable.lastAvailableWidth = availableWidth
                     }
                     Qt.callLater(statTable.forceLayout)
+                    Qt.callLater(tableHeader.forceLayout)
                 }
             } catch (e) {
                 // Fallback to default width calculation on corrupted data
@@ -402,7 +414,11 @@ ColumnLayout {
             const availableWidth = Math.max(150, width - sbWidth - spacingTotal)
 
             if (!root.widthsInitialized) {
-                root.resetColumnWidths()
+                if (courseSettings.savedColumnWidths !== "") {
+                    root.restoreSavedWidths()
+                } else {
+                    root.resetColumnWidths()
+                }
                 return
             }
 
@@ -423,6 +439,7 @@ ColumnLayout {
                 lastAvailableWidth = availableWidth
             }
             Qt.callLater(statTable.forceLayout)
+            Qt.callLater(tableHeader.forceLayout)
         }
 
         onVisibleChanged: {
@@ -436,6 +453,7 @@ ColumnLayout {
                     lastAvailableWidth = availableWidth
                 }
                 Qt.callLater(forceLayout)
+                Qt.callLater(tableHeader.forceLayout)
             }
         }
 
