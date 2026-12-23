@@ -198,6 +198,29 @@ ColumnLayout {
         event.accepted = true
     }
 
+    function restoreSavedWidths() {
+        if (courseSettings.savedColumnWidths !== "") {
+            try {
+                let parsed = JSON.parse(courseSettings.savedColumnWidths)
+                if (Array.isArray(parsed) && parsed.length === 5) {
+                    root.columnWidths = parsed
+                    root.hasManualOverflow = courseSettings.savedManualOverflow
+                    root.widthsInitialized = true
+                    if (statTable.width > 0) {
+                        const sbWidth = statVBar.visible ? statVBar.width : 0
+                        const spacingTotal = statTable.columnSpacing * 4
+                        const availableWidth = Math.max(150, statTable.width - sbWidth - spacingTotal)
+                        let total = parsed.reduce((a, b) => a + b, 0)
+                        root.hasManualOverflow = total > availableWidth + 0.5
+                        statTable.lastAvailableWidth = availableWidth
+                    }
+                    Qt.callLater(statTable.forceLayout)
+                }
+            } catch (e) {
+            }
+        }
+    }
+
     // TODO: SortFilterProxyModel needs to be on the Qt side
     // no key up/down when sorted possible, no true selection,
     // adding items when sorted not at the right position
@@ -407,6 +430,20 @@ ColumnLayout {
                 lastAvailableWidth = availableWidth
             }
             Qt.callLater(statTable.forceLayout)
+        }
+
+        onVisibleChanged: {
+            if (visible && width > 0) {
+                const sbWidth = statVBar.visible ? statVBar.width : 0
+                const spacingTotal = columnSpacing * 4
+                const availableWidth = Math.max(150, width - sbWidth - spacingTotal)
+                if (root.widthsInitialized && root.columnWidths.length === 5) {
+                    let total = root.columnWidths.reduce((a, b) => a + b, 0)
+                    root.hasManualOverflow = total > availableWidth + 0.5
+                    lastAvailableWidth = availableWidth
+                }
+                Qt.callLater(forceLayout)
+            }
         }
 
         Component.onCompleted: Qt.callLater(forceLayout)
