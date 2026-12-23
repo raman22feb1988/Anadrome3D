@@ -381,7 +381,6 @@ ColumnLayout {
 
         onWidthChanged: {
             if (width <= 0) return
-
             const sbWidth = statVBar.visible ? statVBar.width : 0
             const spacingTotal = columnSpacing * 4 // 4 gaps between 5 columns
             const availableWidth = Math.max(150, width - sbWidth - spacingTotal)
@@ -393,18 +392,24 @@ ColumnLayout {
 
             if (root.columnWidths.length === 5) {
                 let total = root.columnWidths.reduce((a, b) => a + b, 0)
-                let base = lastAvailableWidth > 0 ? lastAvailableWidth : total
-                if (total <= availableWidth + 0.5) root.hasManualOverflow = false
-
-                if (!root.hasManualOverflow && base > 0 && Math.abs(availableWidth - base) > 0.5) {
-                    let ratio = availableWidth / base
-                    root.columnWidths = root.columnWidths.map((w, i) => Math.max(i === 1 ? 40 : 30, w * ratio))
+                if (lastAvailableWidth === 0) {
+                    // Initial startup layout: keep restored savedColumnWidths intact
+                    root.hasManualOverflow = total > availableWidth + 0.5
+                } else {
+                    let base = lastAvailableWidth
+                    if (total <= availableWidth + 0.5)
+                        root.hasManualOverflow = false
+                    if (!root.hasManualOverflow && base > 0 && Math.abs(availableWidth - base) > 0.5) {
+                        let ratio = availableWidth / base
+                        root.columnWidths = root.columnWidths.map((w, i) => Math.max(i === 1 ? 40 : 30, w * ratio))
+                    }
                 }
                 lastAvailableWidth = availableWidth
             }
-
             Qt.callLater(statTable.forceLayout)
         }
+
+        Component.onCompleted: Qt.callLater(forceLayout)
 
         columnWidthProvider: function(column) {
             if (root.widthsInitialized && column < root.columnWidths.length) {
