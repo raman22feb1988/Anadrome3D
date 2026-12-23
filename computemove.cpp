@@ -74,7 +74,7 @@ void computemove::run(const bool isFirstMove,
             //iterate at the active plane
             for (int nOrientation = 0; nOrientation <= 1; nOrientation++) { //horizontal/vertical
                 // Skip duplicate 3D axis scans
-                if (aBoard->is3D() && nDimension == 1 && nOrientation == 1)
+                if (nDimension == 1 && nOrientation == 1)
                     continue;
                 for (int nColRow = 0; nColRow<aBoard->getBoardSize(); nColRow++) { //column/row
 
