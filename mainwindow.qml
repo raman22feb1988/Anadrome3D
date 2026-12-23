@@ -267,17 +267,17 @@ ApplicationWindow {
         anchors.fill: parent
         asynchronous: true
         property bool isPortrait: acAutomaticView.checked
-                                  ? (height > width)
+                                  ? (scrabble3D.height > scrabble3D.width)
                                   : acPortraitView.checked
         source: isPortrait ? "ScrMainPortrait.qml" : "ScrMainLandscape.qml"
-        onStatusChanged: {
+        onLoaded: main.board.updateFieldSize() //changing the number of fields should result in resizing
+        /* onStatusChanged: {
             if (status === Loader.Error) {
                 var c = Qt.createComponent(source)
                 console.error("mainLoader FAILED:", source, c.errorString())
             }
         }
         state: height > width ? "portrait" : "landscape"
-        onLoaded: main.board.updateFieldSize() //changing the number of fields should result in resizing
         states:
         [
             State
@@ -296,6 +296,6 @@ ApplicationWindow {
                     source: "ScrMainPortrait.qml"
                 }
             }
-        ]
+        ] */
     }
 }
