@@ -90,7 +90,7 @@ GridLayout {
         standardButtons: Dialog.Yes | Dialog.No
 
         Label {
-            text: qsTr("Overwrite the current user-defined board with the selected tile type?")
+            text: qsTr("Overwrite all squares on the board with the selected tile type?")
         }
 
         onAccepted: fillBoard()
@@ -256,12 +256,7 @@ GridLayout {
         ColorButton {
             id: btnFill
             text: qsTr("Fill")
-            onClicked: {
-                if (cbDefaultBoard.currentIndex === 4)
-                    confirmFillDialog.open()
-                else
-                    fillBoard()
-            }
+            onClicked: confirmFillDialog.open()
         }
 
         ColorCheckBox {
