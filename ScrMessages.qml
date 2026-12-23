@@ -10,6 +10,7 @@ TableView {
     clip: true
 
     property bool newMessage: false
+    property real maxTextWidth: 0
 
     TextMetrics {
         id: textMetrics
@@ -27,11 +28,11 @@ TableView {
         ]
     }
 */
-    columnWidthProvider: function(column) {
-        const colwidth = textMetrics.width
-        return (column === 0)
-                ? colwidth
-                : width - colwidth;
+    ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
+
+    columnWidthProvider: function(col) {
+        const timeCol = textMetrics.width
+        return (col === 0) ? timeCol : Math.max(width - timeCol, maxTextWidth)
     }
 
     ScrollBar.vertical: ScrollBar { }
@@ -59,6 +60,12 @@ TableView {
             linkColor: isDark(config.myPalette.window)
                        ? Qt.lighter("#0000FF")
                        : "#0000FF"
+            onImplicitWidthChanged: {
+                if (model.column === 1 && implicitWidth > msgTable.maxTextWidth) {
+                    msgTable.maxTextWidth = implicitWidth
+                    Qt.callLater(msgTable.forceLayout)
+                }
+            }
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.NoButton
@@ -72,4 +79,6 @@ TableView {
         /* if (contentHeight > height)
             contentY = contentHeight - height */
     } //show indicator on new messages
+
+    onWidthChanged: Qt.callLater(forceLayout)
 }
