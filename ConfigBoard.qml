@@ -230,6 +230,19 @@ GridLayout {
         id: rlSymmetry
         spacing: 12
 
+        ColorButton {
+            id: btnFill
+            text: qsTr("Fill")
+            onClicked: {
+                var tmp = config.board.slice()
+                for (var i = 0; i < tmp.length; i++)
+                    tmp[i] = selectedTileType
+                config.board = tmp
+                checkDefault()
+                config.boardChanged()
+            }
+        }
+
         ColorCheckBox {
             id: cbSymmetryX
             text: qsTr("Abscissa")
