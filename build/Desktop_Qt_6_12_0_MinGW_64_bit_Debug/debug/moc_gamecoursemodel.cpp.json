@@ -6,11 +6,17 @@
             "methods": [
                 {
                     "access": "public",
+                    "arguments": [
+                        {
+                            "name": "name",
+                            "type": "QByteArray"
+                        }
+                    ],
                     "index": 1,
                     "isConst": true,
                     "lineNumber": 31,
-                    "name": "roleNames",
-                    "returnType": "QHash<int,QByteArray>"
+                    "name": "roleForName",
+                    "returnType": "int"
                 }
             ],
             "object": true,

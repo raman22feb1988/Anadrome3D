@@ -105,23 +105,13 @@ ColumnLayout {
         let maxWidth = fm.advanceWidth(headerText) + 2 * pad
 
         let role = _roleName[colIndex]
-        let roles = GamePlay.gamecourseModel.roleNames()
-        const roleMap = {
-            "who": 257,
-            "move": 258,
-            "word": 259,
-            "connectedWords": 260,
-            "value": 261,
-            "isScrabble": 262,
-            "best": 263,
-            "time": 264,
-            "bonuswho": 265,
-            "bonus": 266
-        }
-        for (let id in roles) roleMap[roles[id]] = Number(id)
+        let mainRole = GamePlay.gamecourseModel.roleForName(role)
+        if (mainRole < 0) return Math.max(30, Math.ceil(maxWidth))
 
-        let mainRole = roleMap[role]
-        if (mainRole === undefined) return Math.max(30, Math.ceil(maxWidth))
+        let scrabbleRole = (colIndex === 2) ? GamePlay.gamecourseModel.roleForName("isScrabble") : -1
+        let bonusWhoRole = (colIndex === 2) ? GamePlay.gamecourseModel.roleForName("bonuswho") : -1
+        let bonusRole = (colIndex === 2) ? GamePlay.gamecourseModel.roleForName("bonus") : -1
+        let connRole = (colIndex === 2) ? GamePlay.gamecourseModel.roleForName("connectedWords") : -1
 
         let rowCount = sortModel.rowCount()
         for (let r = 0; r < rowCount; r++) {
@@ -130,19 +120,18 @@ ColumnLayout {
             let cellWidth = fm.advanceWidth(cellText) + pad
 
             if (colIndex === 2) {
-                let isBingo = roleMap["isScrabble"] !== undefined
-                              ? Boolean(sortModel.data(idx, roleMap["isScrabble"]))
-                              : false
-                let bWho = roleMap["bonuswho"] !== undefined
-                           ? Number(sortModel.data(idx, roleMap["bonuswho"]) ?? -1)
-                           : -1
-                let bVal = roleMap["bonus"] !== undefined
-                           ? Number(sortModel.data(idx, roleMap["bonus"]) ?? 0)
-                           : 0
-                let conn = roleMap["connectedWords"] !== undefined
-                           ? String(sortModel.data(idx, roleMap["connectedWords"]) ?? "")
-                           : ""
-
+                let isBingo = scrabbleRole >= 0
+                    ? Boolean(sortModel.data(idx, scrabbleRole))
+                    : false
+                let bWho = bonusWhoRole >= 0
+                    ? Number(sortModel.data(idx, bonusWhoRole) ?? -1)
+                    : -1
+                let bVal = bonusRole >= 0
+                    ? Number(sortModel.data(idx, bonusRole) ?? 0)
+                    : 0
+                let conn = connRole >= 0
+                    ? String(sortModel.data(idx, connRole) ?? "")
+                    : ""
                 if (isBingo) {
                     cellWidth += root.lineHeight + 4
                 }
@@ -151,7 +140,6 @@ ColumnLayout {
                     cellWidth += fm.advanceWidth(bStr) + 6
                 }
             }
-
             if (cellWidth > maxWidth) {
                 maxWidth = cellWidth
             }

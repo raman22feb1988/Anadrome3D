@@ -42,8 +42,8 @@ template <> constexpr inline auto gamecoursemodel::qt_create_metaobjectdata<qt_m
         "onSelectedMoveChanged",
         "",
         "nMove",
-        "roleNames",
-        "QHash<int,QByteArray>",
+        "roleForName",
+        "name",
         "selectedMove"
     };
 
@@ -52,8 +52,10 @@ template <> constexpr inline auto gamecoursemodel::qt_create_metaobjectdata<qt_m
         QtMocHelpers::SignalData<void(int)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::Int, 3 },
         }}),
-        // Method 'roleNames'
-        QtMocHelpers::MethodData<QHash<int,QByteArray>() const>(4, 2, QMC::AccessPublic, 0x80000000 | 5),
+        // Method 'roleForName'
+        QtMocHelpers::MethodData<int(const QByteArray &) const>(4, 2, QMC::AccessPublic, QMetaType::Int, {{
+            { QMetaType::QByteArray, 5 },
+        }}),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'selectedMove'
@@ -80,8 +82,8 @@ void gamecoursemodel::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int 
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->onSelectedMoveChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 1: { QHash<int,QByteArray> _r = _t->roleNames();
-            if (_a[0]) *reinterpret_cast<QHash<int,QByteArray>*>(_a[0]) = std::move(_r); }  break;
+        case 1: { int _r = _t->roleForName((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1])));
+            if (_a[0]) *reinterpret_cast<int*>(_a[0]) = std::move(_r); }  break;
         default: ;
         }
     }

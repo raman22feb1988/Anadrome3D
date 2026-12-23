@@ -28,7 +28,7 @@ public:
     int rowCount(const QModelIndex &parent) const Q_DECL_OVERRIDE;
     int columnCount(const QModelIndex &parent) const Q_DECL_OVERRIDE;
     Q_PROPERTY(int selectedMove READ getSelected WRITE setSelected NOTIFY onSelectedMoveChanged)
-    Q_INVOKABLE QHash<int, QByteArray> roleNames() const Q_DECL_OVERRIDE;
+    Q_INVOKABLE int roleForName(const QByteArray &name) const { return roleNames().key(name, -1); }
 
     void addMove(QString PlacedWord,
                  QString ConnectedWords,
