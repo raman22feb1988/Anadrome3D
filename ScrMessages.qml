@@ -30,9 +30,12 @@ TableView {
 */
     Timer {
         id: relayoutTimer
-        interval: 16
+        interval: 50
         repeat: false
-        onTriggered: msgTable.forceLayout()
+        onTriggered: {
+            if (msgTable.visible && msgTable.width > 0)
+                msgTable.forceLayout()
+        }
     }
 
     columnWidthProvider: function(column) {

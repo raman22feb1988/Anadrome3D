@@ -85,8 +85,7 @@ ColumnLayout {
         let totalWidth = newWidths.reduce((acc, val) => acc + val, 0)
         root.hasManualOverflow = totalWidth > totalAvailable + 0.5
         statTable.lastAvailableWidth = totalAvailable
-        statTable.forceLayout()
-        tableHeader.forceLayout()
+        courseRelayoutTimer.restart()
     }
 
     function resetColumnWidths() {
@@ -105,8 +104,7 @@ ColumnLayout {
         root.widthsInitialized = true
         root.hasManualOverflow = false
         statTable.lastAvailableWidth = availableWidth
-        statTable.forceLayout()
-        tableHeader.forceLayout()
+        courseRelayoutTimer.restart()
     }
 
     function measureColumnContentWidth(colIndex) {
@@ -172,8 +170,7 @@ ColumnLayout {
         let fixedSum = newWidths.reduce((acc, val) => acc + val, 0)
         root.hasManualOverflow = fixedSum > totalAvailable + 0.5
         statTable.lastAvailableWidth = totalAvailable
-        statTable.forceLayout()
-        tableHeader.forceLayout()
+        courseRelayoutTimer.restart()
     }
 
     function scrollTableHorizontally(event) {
