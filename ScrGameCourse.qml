@@ -76,6 +76,7 @@ ColumnLayout {
         root.hasManualOverflow = totalWidth > totalAvailable + 0.5
         statTable.lastAvailableWidth = totalAvailable
         statTable.forceLayout()
+        tableHeader.forceLayout()
     }
 
     function resetColumnWidths() {
@@ -95,6 +96,7 @@ ColumnLayout {
         root.hasManualOverflow = false
         statTable.lastAvailableWidth = availableWidth
         statTable.forceLayout()
+        tableHeader.forceLayout()
     }
 
     function measureColumnContentWidth(colIndex) {
@@ -173,6 +175,7 @@ ColumnLayout {
         root.hasManualOverflow = fixedSum > totalAvailable + 0.5
         statTable.lastAvailableWidth = totalAvailable
         statTable.forceLayout()
+        tableHeader.forceLayout()
     }
 
     function scrollTableHorizontally(event) {
@@ -318,6 +321,7 @@ ColumnLayout {
         Layout.fillWidth: true
         clip: true
         syncView: statTable
+        columnWidthProvider: statTable.columnWidthProvider
         boundsMovement: Flickable.StopAtBounds
 
         WheelHandler {
@@ -399,6 +403,9 @@ ColumnLayout {
         Layout.fillHeight: true
         clip: true
         boundsMovement: Flickable.StopAtBounds
+        contentWidth: rows === 0 && root.widthsInitialized && root.columnWidths.length === 5
+                      ? root.columnWidths.reduce((a, b) => a + b, 0) + columnSpacing * 4
+                      : undefined
 
         property real lastAvailableWidth: 0
 
