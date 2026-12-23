@@ -184,14 +184,14 @@ ApplicationWindow {
             checked: Qt.platform.os !== "android"
             checkable: true
             text: qsTr("Desktop")
-            onCheckedChanged: if (acLandscapeView.checked) mainLoader.state = "landscape"
+            // onCheckedChanged: if (acLandscapeView.checked) mainLoader.state = "landscape"
         }
         Action {
             id: acPortraitView
             checked: false
             checkable: true
             text: qsTr("Mobile")
-            onCheckedChanged: if (acPortraitView.checked) mainLoader.state = "portrait"
+            // onCheckedChanged: if (acPortraitView.checked) mainLoader.state = "portrait"
         }
     }
     Action {
@@ -251,11 +251,11 @@ ApplicationWindow {
     ScrRemoteGames { id: remotegames}
     ScrConfig      { id: config } //needs to come last trigger system palette change
 
-    onWidthChanged: if (acAutomaticView.checked) {
+    /* onWidthChanged: if (acAutomaticView.checked) {
         height > width
             ? mainLoader.state = "portrait"
             : mainLoader.state = "landscape"
-    }
+    } */
 
     onClosing: {
         if (!GamePlay.isConnected)
@@ -266,6 +266,10 @@ ApplicationWindow {
         id: mainLoader
         anchors.fill: parent
         asynchronous: true
+        property bool isPortrait: acAutomaticView.checked
+                                  ? (height > width)
+                                  : acPortraitView.checked
+        source: isPortrait ? "ScrMainPortrait.qml" : "ScrMainLandscape.qml"
         onStatusChanged: {
             if (status === Loader.Error) {
                 var c = Qt.createComponent(source)
