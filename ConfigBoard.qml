@@ -28,7 +28,7 @@ GridLayout {
         else if (comp === JSON.stringify(defaults.boardSuperScrabble3D))
             cbDefaultBoard.currentIndex = 3
         else
-            cbDefaultBoard.currentIndex = 4
+            cbDefaultBoard.currentIndex = cbDefaultBoard.count - 1
     }
 
     function resizeBoard() {
@@ -134,15 +134,14 @@ GridLayout {
                     config.board = defaults.boardSuperScrabble3D.slice()
                     rb3D.checked = true
                     break
-                case 4:
+                default:
                     break
                 }
-                if (currentIndex < 2)
-                    sbSize.value = Math.sqrt(config.board.length)
-                else if (currentIndex < 4)
-                    sbSize.value = Math.round(
-                                   Math.cbrt(
-                                   config.board.length)) // cubic root = 14.99999
+                if (currentIndex < cbDefaultBoard.count - 1) {
+                    sbSize.value = rb3D.checked
+                        ? Math.round(Math.cbrt(config.board.length)) // cubic root = 14.99999
+                        : Math.sqrt(config.board.length)
+                }
             }
             finally {
                 updatingPreset = false
