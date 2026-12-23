@@ -17,37 +17,26 @@ ColumnLayout {
     property var _roleName: ["move", "word", "value", "best", "time"]
     property int _sortIndex: 0
     property int _sortOrder: 0
+    property bool isRestoringSettings: false
 
     Settings {
         id: courseSettings
         category: "ScrGameCourse"
         property string savedColumnWidths: ""
         property bool savedManualOverflow: false
+        onSavedColumnWidthsChanged: root.restoreSavedWidths()
     }
 
-    Component.onCompleted: {
-        if (courseSettings.savedColumnWidths !== "") {
-            try {
-                let parsed = JSON.parse(courseSettings.savedColumnWidths)
-                if (Array.isArray(parsed) && parsed.length === 5) {
-                    root.columnWidths = parsed
-                    root.hasManualOverflow = courseSettings.savedManualOverflow
-                    root.widthsInitialized = true
-                }
-            } catch (e) {
-                // Fallback to default width calculation on corrupted data
-            }
-        }
-    }
+    Component.onCompleted: restoreSavedWidths()
 
     onColumnWidthsChanged: {
-        if (root.widthsInitialized && root.columnWidths.length === 5) {
+        if (!root.isRestoringSettings && root.widthsInitialized && root.columnWidths.length === 5) {
             courseSettings.savedColumnWidths = JSON.stringify(root.columnWidths)
         }
     }
 
     onHasManualOverflowChanged: {
-        if (root.widthsInitialized) {
+        if (!root.isRestoringSettings && root.widthsInitialized) {
             courseSettings.savedManualOverflow = root.hasManualOverflow
         }
     }
@@ -114,7 +103,7 @@ ColumnLayout {
         let maxWidth = fm.advanceWidth(headerText) + 2 * pad
 
         let role = _roleName[colIndex]
-        let roles = sortModel.roleNames()
+        let roles = GamePlay.gamecourseModel.roleNames()
         let lookup = {}
         for (let id in roles) lookup[roles[id]] = Number(id)
 
@@ -203,9 +192,11 @@ ColumnLayout {
             try {
                 let parsed = JSON.parse(courseSettings.savedColumnWidths)
                 if (Array.isArray(parsed) && parsed.length === 5) {
+                    root.isRestoringSettings = true
                     root.columnWidths = parsed
                     root.hasManualOverflow = courseSettings.savedManualOverflow
                     root.widthsInitialized = true
+                    root.isRestoringSettings = false
                     if (statTable.width > 0) {
                         const sbWidth = statVBar.visible ? statVBar.width : 0
                         const spacingTotal = statTable.columnSpacing * 4
@@ -217,6 +208,8 @@ ColumnLayout {
                     Qt.callLater(statTable.forceLayout)
                 }
             } catch (e) {
+                // Fallback to default width calculation on corrupted data
+                root.isRestoringSettings = false
             }
         }
     }

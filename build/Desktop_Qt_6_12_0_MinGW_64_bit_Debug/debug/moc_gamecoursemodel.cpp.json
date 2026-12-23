@@ -3,6 +3,16 @@
         {
             "className": "gamecoursemodel",
             "lineNumber": 7,
+            "methods": [
+                {
+                    "access": "public",
+                    "index": 1,
+                    "isConst": true,
+                    "lineNumber": 31,
+                    "name": "roleNames",
+                    "returnType": "QHash<int,QByteArray>"
+                }
+            ],
             "object": true,
             "properties": [
                 {
@@ -35,7 +45,7 @@
                         }
                     ],
                     "index": 0,
-                    "lineNumber": 53,
+                    "lineNumber": 54,
                     "name": "onSelectedMoveChanged",
                     "returnType": "void"
                 }
