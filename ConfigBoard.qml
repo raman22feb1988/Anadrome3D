@@ -203,7 +203,7 @@ GridLayout {
         rowSpacing: 2
 
         Repeater {
-            model: colors.count >= 41 ? 41 : 0
+            model: colors.count > 0 ? colors.count - 1 : 0
             Rectangle {
                 property int tileSize: Math.max(24, Math.floor((Math.max(200, rightPane.width - 200)) / 14) - 2)
                 Layout.preferredWidth: tileSize
