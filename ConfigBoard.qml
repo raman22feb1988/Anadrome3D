@@ -73,6 +73,29 @@ GridLayout {
         checkDefault()
     }
 
+    function fillBoard() {
+        var tmp = config.board.slice()
+        for (var i = 0; i < tmp.length; i++)
+            tmp[i] = selectedTileType
+        config.board = tmp
+        checkDefault()
+        config.boardChanged()
+    }
+
+    Dialog {
+        id: confirmFillDialog
+        title: qsTr("Confirm Fill")
+        modal: true
+        anchors.centerIn: Overlay.overlay
+        standardButtons: Dialog.Yes | Dialog.No
+
+        Label {
+            text: qsTr("Overwrite the current user-defined board with the selected tile type?")
+        }
+
+        onAccepted: fillBoard()
+    }
+
     //needed on Android with dark mode
     ColorLabel {
         id: lbPreset
@@ -234,12 +257,10 @@ GridLayout {
             id: btnFill
             text: qsTr("Fill")
             onClicked: {
-                var tmp = config.board.slice()
-                for (var i = 0; i < tmp.length; i++)
-                    tmp[i] = selectedTileType
-                config.board = tmp
-                checkDefault()
-                config.boardChanged()
+                if (cbDefaultBoard.currentIndex === 4)
+                    confirmFillDialog.open()
+                else
+                    fillBoard()
             }
         }
 
