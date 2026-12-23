@@ -30,9 +30,9 @@ TableView {
 */
     ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
 
-    columnWidthProvider: function(col) {
-        const timeCol = textMetrics.width
-        return (col === 0) ? timeCol : Math.max(width - timeCol, maxTextWidth)
+    columnWidthProvider: function(column) {
+        const colwidth = textMetrics.width
+        return (column === 0) ? colwidth : Math.max(width - colwidth, maxTextWidth)
     }
 
     ScrollBar.vertical: ScrollBar { }
@@ -51,9 +51,9 @@ TableView {
             text: display // FEATURE: messages: emoticons :-) = U+1F600
             onLinkActivated: (link)=> Qt.openUrlExternally(link)
             width: delegateRect.width
-            wrapMode: (model.column === 1)
+            /* wrapMode: (model.column === 1)
                        ? Text.WordWrap //wrap only the message
-                       : Text.NoWrap
+                       : Text.NoWrap */
             color: isDark(parent.color) //isDark() in mainwindow.qmlx
                        ? "white"
                        : "black"
