@@ -16,10 +16,12 @@ void myMessageHandler(QtMsgType type, const QMessageLogContext &context, const Q
 {
     Q_UNUSED(type);
     if (msg.contains("Component is not ready")) {
-        fprintf(stderr, "CAUGHT: %s (File: %s, Line: %d)\n",
+        fprintf(stderr, "CAUGHT: %s (File: %s, Line: %d, Category: %s, Function: %s)\n",
                 qPrintable(msg),
                 context.file ? context.file : "unknown",
-                context.line); // <-- Set breakpoint here
+                context.line, // <-- Set breakpoint here
+                context.category ? context.category : "none",
+                context.function ? context.function : "none");
     }
     fprintf(stderr, "%s\n", qPrintable(msg));
     fflush(stderr);

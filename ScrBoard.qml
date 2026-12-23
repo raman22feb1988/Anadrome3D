@@ -121,34 +121,34 @@ Item {
 
             Image {
                 source: aWhat == String.fromCharCode(0)
-                        ? config.colors.get(fieldtype).itemImage : ""
+                        ? (config.colors.get(fieldtype)?.itemImage ?? "") : ""
                 anchors.fill: parent
             }
 
             pieceColor: aWhat == String.fromCharCode(0) // empty?
-                        ? config.colors.get(fieldtype).itemColor // use field color when empty
+                        ? (config.colors.get(fieldtype)?.itemColor ?? "transparent") // use field color when empty
                         : isPlaced && config.bColoredPlayers && ((aCurrentMove - when) < (GamePlay.isRunning ? GamePlay.numberOfPlayers + 1 : GamePlay.numberOfPlayers))
-                            ? Qt.lighter(config.playercolors.get(who).itemColor, 1.75) // use (lighter) player color for the last move, if set in config
+                            ? Qt.lighter(config.playercolors.get(who)?.itemColor ?? "yellow", 1.75) // use (lighter) player color for the last move, if set in config
                             : when === aCurrentMove
-                                ? config.colors.get(config.colors.count - 1).itemColor // use (yellow) field color for non-empty squares
-                                : Qt.lighter(config.colors.get(config.colors.count - 1).itemColor) // ... but a bit lighter when removing is not possible
+                                ? (config.colors.get(config.colors.count - 1)?.itemColor ?? "yellow") // use (yellow) field color for non-empty squares
+                                : Qt.lighter(config.colors.get(config.colors.count - 1)?.itemColor ?? "yellow") // ... but a bit lighter when removing is not possible
 
             pieceLabel: aWhat
             pieceValue: value
             pieceIsJoker: isJoker
             pieceIsRandom: isRandom
             pieceShadow: (isPlaced && config.bColoredPlayers)
-                         ? config.playercolors.get(who).itemColor //colored shadow to show who placed a piece
+                         ? (config.playercolors.get(who)?.itemColor ?? "transparent") // colored shadow to show who placed a piece
                          : "transparent"
 
-            bonusTop:    config.bMarkers && (bonustop > 0)    ? config.colors.get(bonustop).itemColor   : "transparent"
-            bonusBottom: config.bMarkers && (bonusbottom > 0) ? config.colors.get(bonusbottom).itemColor : "transparent"
+            bonusTop: config.bMarkers && (bonustop > 0) ? (config.colors.get(bonustop)?.itemColor ?? "transparent") : "transparent"
+            bonusBottom: config.bMarkers && (bonusbottom > 0) ? (config.colors.get(bonusbottom)?.itemColor ?? "transparent") : "transparent"
             bonusLeft: config.ltr
-                ? config.bMarkers && (bonusleft > 0) ? config.colors.get(bonusleft).itemColor  : "transparent"
-                : config.bMarkers && (bonusright > 0) ? config.colors.get(bonusright).itemColor : "transparent"
+                       ? (config.bMarkers && (bonusleft > 0) ? (config.colors.get(bonusleft)?.itemColor ?? "transparent") : "transparent")
+                       : (config.bMarkers && (bonusright > 0) ? (config.colors.get(bonusright)?.itemColor ?? "transparent") : "transparent")
             bonusRight: config.ltr
-                ? config.bMarkers && (bonusright > 0) ? config.colors.get(bonusright).itemColor : "transparent"
-                : config.bMarkers && (bonusleft > 0) ? config.colors.get(bonusleft).itemColor  : "transparent"
+                        ? (config.bMarkers && (bonusright > 0) ? (config.colors.get(bonusright)?.itemColor ?? "transparent") : "transparent")
+                        : (config.bMarkers && (bonusleft > 0) ? (config.colors.get(bonusleft)?.itemColor ?? "transparent") : "transparent")
 
             ToolTip {
                 id: tipMeaning
@@ -240,8 +240,8 @@ Item {
             height: fieldSize
             border.color: Qt.darker(color)
             pieceColor: (!GamePlay.isLocalPlayer) || isExchange
-                            ? config.colors.get(0).itemColor //start
-                            : config.colors.get(config.colors.count - 1).itemColor //piece
+                        ? (config.colors.get(0)?.itemColor ?? "transparent") // start
+                        : (config.colors.get(config.colors.count - 1)?.itemColor ?? "yellow") // piece
             visible: isVisible //LetterState::lsRack
             pieceLabel: what
             pieceValue: value

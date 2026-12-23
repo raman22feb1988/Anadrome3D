@@ -266,6 +266,12 @@ ApplicationWindow {
         id: mainLoader
         anchors.fill: parent
         asynchronous: true
+        onStatusChanged: {
+            if (status === Loader.Error) {
+                var c = Qt.createComponent(source)
+                console.error("mainLoader FAILED:", source, c.errorString())
+            }
+        }
         state: height > width ? "portrait" : "landscape"
         onLoaded: main.board.updateFieldSize() //changing the number of fields should result in resizing
         states:

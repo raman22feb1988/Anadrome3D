@@ -309,8 +309,8 @@ Column {
                : config.myPalette.alternateBase
         border.width: 1
         border.color: (root.isLastTurn && root.lastTurnPlayer >= 0)
-                      ? config.playercolors.get(root.lastTurnPlayer).itemColor
-                      : config.playercolors.get(GamePlay.currentPlayer).itemColor
+                      ? (config.playercolors.get(root.lastTurnPlayer)?.itemColor ?? "transparent")
+                      : (config.playercolors.get(GamePlay.currentPlayer)?.itemColor ?? "transparent")
     }
 
     // Player score rows
@@ -329,9 +329,9 @@ Column {
             copyRowMenuLabel: qsTr("Copy player row")
             // isBold: index === GamePlay.currentPlayer
             color: (index === GamePlay.currentPlayer)
-                    ? config.playercolors.get(index).itemColor
-                    : "transparent"
-            border.color: config.playercolors.get(index).itemColor
+                   ? (config.playercolors.get(index)?.itemColor ?? "transparent")
+                   : "transparent"
+            border.color: config.playercolors.get(index)?.itemColor ?? "transparent"
         }
     }
 }
