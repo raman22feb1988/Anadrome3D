@@ -321,7 +321,8 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: root.lineHeight + 12
         clip: true
-        model: statTable.model
+        model: GamePlay.gamecourseModel
+        textRole: "display"
         syncView: statTable.rows > 0 ? statTable : null
         columnSpacing: statTable.columnSpacing
         columnWidthProvider: statTable.columnWidthProvider
