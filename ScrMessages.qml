@@ -28,7 +28,12 @@ TableView {
         ]
     }
 */
-    ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
+    Timer {
+        id: relayoutTimer
+        interval: 0
+        repeat: false
+        onTriggered: msgTable.forceLayout()
+    }
 
     columnWidthProvider: function(column) {
         const colwidth = textMetrics.width
@@ -36,6 +41,8 @@ TableView {
     }
 
     ScrollBar.vertical: ScrollBar { }
+    ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
+
     model: GamePlay.msgModel
 
     delegate: Rectangle {
@@ -50,11 +57,11 @@ TableView {
             rightPadding: 4
             text: display // FEATURE: messages: emoticons :-) = U+1F600
             onLinkActivated: (link)=> Qt.openUrlExternally(link)
-            width: delegateRect.width
-            /* wrapMode: (model.column === 1)
+            /* width: delegateRect.width
+            wrapMode: (model.column === 1)
                        ? Text.WordWrap //wrap only the message
                        : Text.NoWrap */
-            color: isDark(parent.color) //isDark() in mainwindow.qmlx
+            color: isDark(parent.color) //isDark() in mainwindow.qml
                        ? "white"
                        : "black"
             linkColor: isDark(config.myPalette.window)
@@ -63,7 +70,7 @@ TableView {
             onImplicitWidthChanged: {
                 if (model.column === 1 && implicitWidth > msgTable.maxTextWidth) {
                     msgTable.maxTextWidth = implicitWidth
-                    Qt.callLater(msgTable.forceLayout)
+                    relayoutTimer.restart()
                 }
             }
             MouseArea {
@@ -80,5 +87,5 @@ TableView {
             contentY = contentHeight - height */
     } //show indicator on new messages
 
-    onWidthChanged: Qt.callLater(forceLayout)
+    onWidthChanged: relayoutTimer.restart()
 }
