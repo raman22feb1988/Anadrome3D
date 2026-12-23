@@ -326,8 +326,14 @@ ColumnLayout {
         syncView: statTable.rows > 0 ? statTable : null
         columnSpacing: statTable.columnSpacing
         columnWidthProvider: statTable.columnWidthProvider
-        contentX: statTable.contentX
         boundsMovement: Flickable.StopAtBounds
+
+        Binding {
+            target: tableHeader
+            property: "contentX"
+            value: statTable.contentX
+            when: statTable.rows === 0
+        }
 
         WheelHandler {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
@@ -408,15 +414,11 @@ ColumnLayout {
         Layout.fillHeight: true
         clip: true
         boundsMovement: Flickable.StopAtBounds
+        contentWidth: root.widthsInitialized && root.columnWidths.length === 5
+                      ? root.columnWidths.reduce((a, b) => a + b, 0) + columnSpacing * 4
+                      : 0
 
         property real lastAvailableWidth: 0
-
-        Binding {
-            target: statTable
-            property: "contentWidth"
-            value: root.columnWidths.reduce((a, b) => a + b, 0) + statTable.columnSpacing * 4
-            when: statTable.rows === 0 && root.widthsInitialized && root.columnWidths.length === 5
-        }
 
         WheelHandler {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
