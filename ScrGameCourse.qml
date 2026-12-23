@@ -288,6 +288,7 @@ ColumnLayout {
     HorizontalHeaderView {
         id: tableHeader
         Layout.fillWidth: true
+        clip: true
         syncView: statTable
         boundsMovement: Flickable.StopAtBounds
 
