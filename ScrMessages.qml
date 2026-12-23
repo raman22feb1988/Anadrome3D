@@ -8,6 +8,7 @@ TableView {
     Layout.fillHeight: true
     Layout.fillWidth: true
     clip: true
+    boundsBehavior: Flickable.StopAtBounds
 
     property bool newMessage: false
     property real maxTextWidth: 0
@@ -28,16 +29,6 @@ TableView {
         ]
     }
 */
-    Timer {
-        id: relayoutTimer
-        interval: 50
-        repeat: false
-        onTriggered: {
-            if (msgTable.visible && msgTable.width > 0)
-                msgTable.forceLayout()
-        }
-    }
-
     columnWidthProvider: function(column) {
         const colwidth = textMetrics.width
         return (column === 0) ? colwidth : Math.max(width - colwidth, maxTextWidth)
@@ -73,7 +64,6 @@ TableView {
             onImplicitWidthChanged: {
                 if (model.column === 1 && implicitWidth > msgTable.maxTextWidth) {
                     msgTable.maxTextWidth = implicitWidth
-                    relayoutTimer.restart()
                 }
             }
             MouseArea {
@@ -89,6 +79,4 @@ TableView {
         /* if (contentHeight > height)
             contentY = contentHeight - height */
     } //show indicator on new messages
-
-    onWidthChanged: relayoutTimer.restart()
 }

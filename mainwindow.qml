@@ -276,26 +276,6 @@ ApplicationWindow {
                 var c = Qt.createComponent(source)
                 console.error("mainLoader FAILED:", source, c.errorString())
             }
-        }
-        state: height > width ? "portrait" : "landscape"
-        states:
-        [
-            State
-            {
-                name: "landscape"
-                PropertyChanges {
-                    target: mainLoader
-                    source: "ScrMainLandscape.qml"
-                }
-            },
-            State
-            {
-                name: "portrait"
-                PropertyChanges {
-                    target: mainLoader
-                    source: "ScrMainPortrait.qml"
-                }
-            }
-        ] */
+        } */
     }
 }
