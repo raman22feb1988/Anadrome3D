@@ -1,4 +1,4 @@
-QT += quick quickcontrols2 quick3d widgets concurrent
+QT += quick quickcontrols2 quickdialogs2 quick3d widgets concurrent
 
 CONFIG += c++17
 CONFIG += qmltypes

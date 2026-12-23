@@ -3,14 +3,30 @@
 #include <QQmlContext>
 #include <QIcon>
 
+#include <QtGlobal>
+#include <QDebug>
+
 #include <gameplay.h>
 #include <QQuickStyle>
 // TODO: main: Android splash screen / app icon
 
 // https://bugreports.qt.io/browse/QTBUG-102634
 // use "set QT_D3D_ADAPTER_INDEX=1" on Windows
+void myMessageHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg)
+{
+    Q_UNUSED(type);
+    if (msg.contains("Component is not ready")) {
+        qWarning() << "CAUGHT Component is not ready:" << msg
+                   << "File:" << context.file << "Line:" << context.line; // <-- Set breakpoint here
+    }
+    fprintf(stderr, "%s\n", qPrintable(msg));
+    fflush(stderr);
+}
+
 int main(int argc, char *argv[])
 {
+    qInstallMessageHandler(myMessageHandler);
+
     QApplication scrabble3D(argc, argv);
     scrabble3D.setApplicationName("Scrabble3D");
     // this changes the path for the settings
