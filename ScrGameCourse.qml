@@ -76,16 +76,16 @@ ColumnLayout {
         return Math.max(150, statTable.width - sbWidth - spacingTotal)
     }
 
-    function applyColumnWidth(idx, reqWidth) {
+    function applyColumnWidth(colIndex, requestedWidth) {
         if (!root.widthsInitialized || root.columnWidths.length !== 5) return
-        const minW = (idx === 1) ? 40 : 30
-        const avail = availableTableWidth()
-        let updated = root.columnWidths.slice()
-        updated[idx] = Math.max(minW, reqWidth)
-        root.columnWidths = updated
-        let sum = updated.reduce((acc, val) => acc + val, 0)
-        root.hasManualOverflow = sum > avail + 0.5
-        statTable.lastAvailableWidth = avail
+        const minCol = (colIndex === 1) ? 40 : 30
+        const totalAvailable = availableTableWidth()
+        let newWidths = root.columnWidths.slice()
+        newWidths[colIndex] = Math.max(minCol, requestedWidth)
+        root.columnWidths = newWidths
+        let totalWidth = newWidths.reduce((acc, val) => acc + val, 0)
+        root.hasManualOverflow = totalWidth > totalAvailable + 0.5
+        statTable.lastAvailableWidth = totalAvailable
         statTable.forceLayout()
     }
 
@@ -159,19 +159,19 @@ ColumnLayout {
     }
 
     function autoFitAllColumns() {
-        const avail = availableTableWidth()
-        if (avail <= 0) return
-        let updated = [
+        const totalAvailable = availableTableWidth()
+        if (totalAvailable <= 0) return
+        let newWidths = [
             measureColumnContentWidth(0),
             measureColumnContentWidth(1),
             measureColumnContentWidth(2),
             measureColumnContentWidth(3),
             measureColumnContentWidth(4)
         ]
-        root.columnWidths = updated
-        let sum = updated.reduce((acc, val) => acc + val, 0)
-        root.hasManualOverflow = sum > avail + 0.5
-        statTable.lastAvailableWidth = avail
+        root.columnWidths = newWidths
+        let fixedSum = newWidths.reduce((acc, val) => acc + val, 0)
+        root.hasManualOverflow = fixedSum > totalAvailable + 0.5
+        statTable.lastAvailableWidth = totalAvailable
         statTable.forceLayout()
     }
 
