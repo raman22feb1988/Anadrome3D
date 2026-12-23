@@ -53,6 +53,9 @@ public:
 signals:
     void onSelectedMoveChanged(int nMove);
 
+protected:
+    QHash<int, QByteArray> roleNames() const Q_DECL_OVERRIDE;
+
 private:
     static constexpr int MaxPlayers = 4;
 
