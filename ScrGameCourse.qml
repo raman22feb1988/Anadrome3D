@@ -76,34 +76,16 @@ ColumnLayout {
         return Math.max(150, statTable.width - sbWidth - spacingTotal)
     }
 
-    function applyColumnWidth(colIndex, requestedWidth) {
+    function applyColumnWidth(idx, reqWidth) {
         if (!root.widthsInitialized || root.columnWidths.length !== 5) return
-
-        const minCol = 30
-        const minWordCol = 40
-        const totalAvailable = availableTableWidth()
-        let newWidths = root.columnWidths.slice()
-
-        if (colIndex === 1) {
-            // Dragging/auto-fitting column 1 ("word"): adjust column 2 ("value") to absorb the delta
-            newWidths[1] = Math.max(minWordCol, requestedWidth)
-            let fixedSum = newWidths[0] + newWidths[3] + newWidths[4]
-            newWidths[2] = Math.max(minCol, totalAvailable - fixedSum - newWidths[1])
-        } else {
-            // Dragging/auto-fitting any other column: column 1 ("word") absorbs the delta
-            newWidths[colIndex] = Math.max(minCol, requestedWidth)
-            let otherFixed = 0
-            for (let i = 0; i < 5; i++) {
-                if (i !== 1 && i !== colIndex) otherFixed += newWidths[i]
-            }
-            // Column 1 ("word") absorbs changes down to minWordCol; beyond that, table overflows horizontally
-            newWidths[1] = Math.max(minWordCol, totalAvailable - otherFixed - newWidths[colIndex])
-        }
-
-        root.columnWidths = newWidths
-        let totalWidth = newWidths.reduce((sum, w) => sum + w, 0)
-        root.hasManualOverflow = totalWidth > totalAvailable + 0.5
-        statTable.lastAvailableWidth = totalWidth
+        const minW = (idx === 1) ? 40 : 30
+        const avail = availableTableWidth()
+        let updated = root.columnWidths.slice()
+        updated[idx] = Math.max(minW, reqWidth)
+        root.columnWidths = updated
+        let sum = updated.reduce((acc, val) => acc + val, 0)
+        root.hasManualOverflow = sum > avail + 0.5
+        statTable.lastAvailableWidth = avail
         statTable.forceLayout()
     }
 
@@ -177,25 +159,19 @@ ColumnLayout {
     }
 
     function autoFitAllColumns() {
-        const totalAvailable = availableTableWidth()
-        if (totalAvailable <= 0) return
-
-        const minWordCol = 40
-        let newWidths = [
+        const avail = availableTableWidth()
+        if (avail <= 0) return
+        let updated = [
             measureColumnContentWidth(0),
-            0,
+            measureColumnContentWidth(1),
             measureColumnContentWidth(2),
             measureColumnContentWidth(3),
             measureColumnContentWidth(4)
         ]
-
-        let fixedSum = newWidths[0] + newWidths[2] + newWidths[3] + newWidths[4]
-        newWidths[1] = Math.max(minWordCol, totalAvailable - fixedSum)
-
-        root.columnWidths = newWidths
-        let totalWidth = newWidths.reduce((sum, w) => sum + w, 0)
-        root.hasManualOverflow = totalWidth > totalAvailable + 0.5
-        statTable.lastAvailableWidth = totalWidth
+        root.columnWidths = updated
+        let sum = updated.reduce((acc, val) => acc + val, 0)
+        root.hasManualOverflow = sum > avail + 0.5
+        statTable.lastAvailableWidth = avail
         statTable.forceLayout()
     }
 
