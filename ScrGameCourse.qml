@@ -27,6 +27,16 @@ ColumnLayout {
         onSavedColumnWidthsChanged: root.restoreSavedWidths()
     }
 
+    Timer {
+        id: courseRelayoutTimer
+        interval: 16
+        repeat: false
+        onTriggered: {
+            statTable.forceLayout()
+            tableHeader.forceLayout()
+        }
+    }
+
     Component.onCompleted: restoreSavedWidths()
 
     onColumnWidthsChanged: {
@@ -444,8 +454,7 @@ ColumnLayout {
                 }
                 lastAvailableWidth = availableWidth
             }
-            Qt.callLater(statTable.forceLayout)
-            Qt.callLater(tableHeader.forceLayout)
+            courseRelayoutTimer.restart()
         }
 
         onVisibleChanged: {
@@ -458,8 +467,7 @@ ColumnLayout {
                     root.hasManualOverflow = total > availableWidth + 0.5
                     lastAvailableWidth = availableWidth
                 }
-                Qt.callLater(forceLayout)
-                Qt.callLater(tableHeader.forceLayout)
+                courseRelayoutTimer.restart()
             }
         }
 
@@ -474,7 +482,7 @@ ColumnLayout {
 
         ScrollBar.vertical: ScrollBar {
             id: statVBar
-            onVisibleChanged: Qt.callLater(statTable.forceLayout)
+            onVisibleChanged: courseRelayoutTimer.restart()
         }
 
         ScrollBar.horizontal: ScrollBar {
@@ -506,7 +514,7 @@ ColumnLayout {
             implicitHeight: (connectedWords !== "" || (bonuswho > -1 && !bonusOnFirstLine))
                             ? root.lineHeight * 2 // 2x height when connected words or end-of-game/challenge bonus is shown
                             : root.lineHeight
-            onImplicitHeightChanged: Qt.callLater(statTable.forceLayout)
+            onImplicitHeightChanged: courseRelayoutTimer.restart()
             color: GamePlay.gamecourseModel.selectedMove === model.move
                     ? config.myPalette.highlight
                     : config.myPalette.window

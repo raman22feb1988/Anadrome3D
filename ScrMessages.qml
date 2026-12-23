@@ -30,7 +30,7 @@ TableView {
 */
     Timer {
         id: relayoutTimer
-        interval: 0
+        interval: 16
         repeat: false
         onTriggered: msgTable.forceLayout()
     }
