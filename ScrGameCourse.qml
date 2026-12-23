@@ -319,9 +319,13 @@ ColumnLayout {
     HorizontalHeaderView {
         id: tableHeader
         Layout.fillWidth: true
+        implicitHeight: root.lineHeight + 12
         clip: true
-        syncView: statTable
+        model: statTable.model
+        syncView: statTable.rows > 0 ? statTable : null
+        columnSpacing: statTable.columnSpacing
         columnWidthProvider: statTable.columnWidthProvider
+        contentX: statTable.contentX
         boundsMovement: Flickable.StopAtBounds
 
         WheelHandler {
@@ -403,11 +407,15 @@ ColumnLayout {
         Layout.fillHeight: true
         clip: true
         boundsMovement: Flickable.StopAtBounds
-        contentWidth: rows === 0 && root.widthsInitialized && root.columnWidths.length === 5
-                      ? root.columnWidths.reduce((a, b) => a + b, 0) + columnSpacing * 4
-                      : undefined
 
         property real lastAvailableWidth: 0
+
+        Binding {
+            target: statTable
+            property: "contentWidth"
+            value: root.columnWidths.reduce((a, b) => a + b, 0) + statTable.columnSpacing * 4
+            when: statTable.rows === 0 && root.widthsInitialized && root.columnWidths.length === 5
+        }
 
         WheelHandler {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
