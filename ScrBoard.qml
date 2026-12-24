@@ -208,19 +208,25 @@ Item {
                             rackIndex = GamePlay.removeLetter(index)
                             var p = mapToItem(rackList, mouseX, mouseY)
                             rackItem = rackList.itemAtIndex(rackIndex)
-                            rackItem.dragStartedAt = Qt.point(rackItem.x, rackItem.y)
-                            rackItem.x = p.x - fieldSize / 2
-                            rackItem.y = p.y - fieldSize / 2
-                            rackItem.z = Infinity
-                            drag.target = rackItem
-                            rackItem.Drag.active = true
+                            if (rackItem) {
+                                rackItem.dragStartedAt = Qt.point(rackIndex * (fieldSize + 1), 0)
+                                rackItem.hasDragOrigin = true
+                                rackItem.x = p.x - fieldSize / 2
+                                rackItem.y = p.y - fieldSize / 2
+                                rackItem.z = Infinity
+                                drag.target = rackItem
+                                rackItem.Drag.active = true
+                            }
                          }
                      }
                  }
-                onReleased: (mouse)=> {
-                    if ((mouse.button === Qt.LeftButton) &&
-                        (Drag.source.rackItem !== undefined))
+                onReleased: (mouse) => {
+                    if ((mouse.button === Qt.LeftButton) && rackItem) {
+                        rackItem.Drag.active = false
+                        drag.target = null
                         rackItem.maRack.released(mouse)
+                        rackItem = null
+                    }
                 }
             }
             TapHandler {
@@ -248,7 +254,8 @@ Item {
             pieceIsJoker: isJoker
             pieceIsRandom: isRandom
             property bool dragAccept: false
-            property point dragStartedAt: Qt.point(0,0)
+            property bool hasDragOrigin: false
+            property point dragStartedAt: Qt.point(0, 0)
             Drag.active: maRack.drag.active
             Drag.keys: "scrPiece"
             DropArea {
@@ -266,26 +273,30 @@ Item {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onPressed: (mouse) => {
                     if (mouse.button === Qt.RightButton) {
-                       rcPiece.dragStartedAt = Qt.point(0,0) //block back animation on release
-                       GamePlay.exchangeLetter(index)
-                    } else
-                    if ((mouse.button === Qt.LeftButton) && GamePlay.canDrag()) {
-                       drag.target = parent
-                       rcPiece.dragStartedAt = Qt.point(rcPiece.x, rcPiece.y)
-                       rcPiece.z = Infinity //topmost z-order
+                        rcPiece.hasDragOrigin = false // block back animation on release
+                        GamePlay.exchangeLetter(index)
+                    } else if ((mouse.button === Qt.LeftButton) && GamePlay.canDrag()) {
+                        drag.target = parent
+                        rcPiece.dragStartedAt = Qt.point(rackIndex * (fieldSize + 1), 0)
+                        rcPiece.hasDragOrigin = true
+                        rcPiece.z = Infinity // topmost z-order
                     }
                 }
-                onPressAndHold: GamePlay.exchangeLetter(index)
+                onPressAndHold: {
+                    rcPiece.hasDragOrigin = false
+                    GamePlay.exchangeLetter(index)
+                }
                 onReleased: (drag) => {
-                    rcPiece.z = rackIndex //original z-order
+                    rcPiece.z = rackIndex // original z-order
                     if (rcPiece.dragAccept) {
+                        rcPiece.hasDragOrigin = false
                         rcPiece.Drag.drop()
-                    } else
-                    if (dragStartedAt !== Qt.point(0,0)) {
-                        backAnimX.from = rcPiece.x;
-                        backAnimX.to = dragStartedAt.x;
-                        backAnimY.from = rcPiece.y;
-                        backAnimY.to = dragStartedAt.y;
+                    } else if (rcPiece.hasDragOrigin) {
+                        rcPiece.hasDragOrigin = false
+                        backAnimX.from = rcPiece.x
+                        backAnimX.to = rcPiece.dragStartedAt.x
+                        backAnimY.from = rcPiece.y
+                        backAnimY.to = rcPiece.dragStartedAt.y
                         backAnim.start()
                     }
                 }
