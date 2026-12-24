@@ -95,6 +95,41 @@ class MT19937_64:
         return x & self.MASK
 
 
+def _seed_seq_mt19937(words: list[int]) -> MT19937_32:
+    """Exact C++11 std::seed_seq initialization for std::mt19937 (used by Qt 6 QRandomGenerator)."""
+    N = 624
+    s = len(words)
+    state = [0x8B8B8B8B] * N
+    k = max(s + 1, N)
+    for i in range(k):
+        i_mod = i % N
+        i_prev = (i - 1) % N
+        i_mid = (i + 306) % N
+        i_hop = (i + 317) % N
+        val = state[i_mod] ^ state[i_mid] ^ state[i_prev]
+        r1 = ((val ^ (val >> 27)) * 1664525) & 0xFFFFFFFF
+        extra = (words[0] if i == 0 else (words[i - 1] + (i - 1) if i <= s else (i - 1))) & 0xFFFFFFFF
+        r2 = (r1 + extra) & 0xFFFFFFFF
+        state[i_mid] = (state[i_mid] + r1) & 0xFFFFFFFF
+        state[i_hop] = (state[i_hop] + r2) & 0xFFFFFFFF
+        state[i_mod] = r2
+    for i in range(k, k + N):
+        i_mod = i % N
+        i_prev = (i - 1) % N
+        i_mid = (i + 306) % N
+        i_hop = (i + 317) % N
+        val = (state[i_mod] + state[i_mid] + state[i_prev]) & 0xFFFFFFFF
+        r1 = ((val ^ (val >> 27)) * 1566083941) & 0xFFFFFFFF
+        r2 = (r1 - i_mod) & 0xFFFFFFFF
+        state[i_mid] ^= r1
+        state[i_hop] ^= r2
+        state[i_mod] = r2
+    rng = MT19937_32(0)
+    rng.mt = state
+    rng.mti = N
+    return rng
+
+
 def _uniform_int_libstdcpp(urange: int, rng) -> int:
     max_val = rng.MASK
     scaling = max_val // urange
@@ -328,7 +363,7 @@ def print_full_draw_sequence(
     random_sequence: bool = False,
     player_names: list[str] | None = None,
     random_mode: str = "bag",
-    random_rng: str = "qt",
+    random_rng: str = "qt32",
 ):
     rng_cls = MT19937_32 if bits == 32 else MT19937_64
     shuffle_fn = SHUFFLE_MODES[shuffle_mode]
@@ -346,18 +381,17 @@ def print_full_draw_sequence(
     # Matches QRandomGenerator64 rand(static_cast<quint64>(m_nSeed)) in startNewGame()
     added_randoms = []
     if num_randoms > 0:
-        if random_rng == "qt":
-            qrand = MT19937_32(seed)
-            pick_idx = lambda upper: _qt_bounded_u32(upper, qrand)
-        elif random_rng == "qt64":
-            qrand64 = MT19937_64(seed)
-            pick_idx = lambda upper: _qt_bounded_u32(upper, lambda: qrand64() & 0xFFFFFFFF)
-        elif random_rng == "std":
-            gen32 = MT19937_32(seed)
-            pick_idx = lambda upper: _uniform_int_libstdcpp(upper, gen32)
-        else:  # std64
-            gen64 = MT19937_64(seed)
-            pick_idx = lambda upper: _uniform_int_libstdcpp(upper, gen64)
+        lo32 = seed & 0xFFFFFFFF
+        hi32 = (seed >> 32) & 0xFFFFFFFF
+        builders = {
+            "qt32":  lambda: (lambda u, r=_seed_seq_mt19937([lo32]): _qt_bounded_u32(u, r)),
+            "qt64":  lambda: (lambda u, r=_seed_seq_mt19937([lo32, hi32]): _qt_bounded_u32(u, r)),
+            "std32": lambda: (lambda u, r=MT19937_32(seed): _uniform_int_libstdcpp(u, r)),
+            "std64": lambda: (lambda u, r=MT19937_64(seed): _uniform_int_libstdcpp(u, r)),
+            "raw32": lambda: (lambda u, r=MT19937_32(seed): _qt_bounded_u32(u, r)),
+            "raw64": lambda: (lambda u, r=MT19937_64(seed): _qt_bounded_u32(u, lambda: r() & 0xFFFFFFFF)),
+        }
+        pick_idx = builders[random_rng]()
 
         if random_mode == "bag" and bag:
             pool_size = len(bag)
@@ -430,10 +464,14 @@ if __name__ == "__main__":
     parser.add_argument("-q", "--random-sequence", action="store_true", help="Shuffle player turn order using seed")
     parser.add_argument("-r", "--random-mode", choices=["entries", "bag"], default="bag",
                         help="Random letter source: 'entries' (uniform across distribution rows, includes zero-count) or 'bag' (legacy weighted bag)")
-    parser.add_argument("-g", "--random-rng", choices=["qt", "qt64", "std", "std64"], default="qt",
-                        help="PRNG for random letters: 'qt' (QRandomGenerator::bounded, upstream default), "
-                        "'qt64' (QRandomGenerator64::bounded), 'std' (std::mt19937 + uniform_int_distribution), "
-                        "or 'std64' (std::mt19937_64 + uniform_int_distribution)")
+    parser.add_argument("-g", "--random-rng", choices=["qt32", "qt64", "std32", "std64", "raw32", "raw64"], default="qt32",
+                        help="PRNG for random letters: "
+                        "'qt32' (QRandomGenerator::bounded, upstream default), "
+                        "'qt64' (QRandomGenerator64::bounded), "
+                        "'std32' (std::mt19937 + uniform_int_distribution), "
+                        "'std64' (std::mt19937_64 + uniform_int_distribution), "
+                        "'raw32' (raw std::mt19937 + Lemire bounded), or "
+                        "'raw64' (raw std::mt19937_64 low-32 + Lemire bounded)")
 
     letter_group = parser.add_mutually_exclusive_group()
     letter_group.add_argument(
