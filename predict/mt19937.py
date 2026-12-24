@@ -316,6 +316,7 @@ def print_full_draw_sequence(
     rack_size: int = 7,
     random_sequence: bool = False,
     player_names: list[str] | None = None,
+    random_mode: str = "bag",
 ):
     rng_cls = MT19937_32 if bits == 32 else MT19937_64
     shuffle_fn = SHUFFLE_MODES[shuffle_mode]
@@ -445,5 +446,5 @@ if __name__ == "__main__":
         rack_size=args.rack_size,
         random_sequence=args.random_sequence,
         player_names=args.players,
-        random_mode: str = "bag"
+        random_mode=args.random_mode
     )
