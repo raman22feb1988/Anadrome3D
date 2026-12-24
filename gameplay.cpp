@@ -268,19 +268,22 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
         m_sLetterSetData.clear();
     }
 
-    const int nRandom = gameConfig["NumberOfRandoms"].toInt() | 0;
-    if (nRandom > 0) {
+    const int nRandom = gameConfig["NumberOfRandoms"].toInt();
+    const int nEntries = aLetterList.count() / 3;
+    if (nRandom > 0 && nEntries > 0) {
         QRandomGenerator64 rand(static_cast<quint64>(m_nSeed));
-        const int nBagCount = m_lBag.count();
         for (int i = 0; i < nRandom; i++) {
-            Letter aLetter = m_lBag[rand.bounded(0, nBagCount)];
-            aLetter.IsRandom = true;
-            aLetter.State = LetterState::lsBag;
-            m_lBag.append(aLetter);
+            const int entryIdx = rand.bounded(0, nEntries) * 3;
+            Letter randomTile;
+            randomTile.What = aLetterList[entryIdx].toString();
+            randomTile.Value = aLetterList[entryIdx + 1].toInt();
+            randomTile.IsRandom = true;
+            randomTile.State = LetterState::lsBag;
+            m_lBag.append(randomTile);
         }
     }
 
-    const int nJoker = gameConfig["NumberOfJokers"].toInt() | 0;
+    const int nJoker = gameConfig["NumberOfJokers"].toInt();
     if (nJoker > 0) {
         for (int i = 0; i < nJoker; i++) {
             Letter aLetter;
