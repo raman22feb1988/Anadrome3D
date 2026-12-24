@@ -565,7 +565,7 @@ Window {
     Component {
         id: lViewDelegates
         Rectangle {
-            width: parent.width
+            width: ListView.view ? ListView.view.width : 0
             height: 48 + 12
             color: ListView.isCurrentItem ? myPalette.highlight : "transparent"
             Image {
@@ -613,7 +613,7 @@ Window {
 
             //hide the handle left-hand of the splitview
             handle: Rectangle {
-                visible: mainLoader.state === "landscape" && x > 10
+                visible: !mainLoader.isPortrait && x > 10
                 implicitWidth: 2
                 implicitHeight: 2
                 color: SplitHandle.pressed ? Qt.lighter(
@@ -627,7 +627,7 @@ Window {
                 }
             }
 
-            orientation: mainLoader.state === "landscape" ? Qt.Horizontal : Qt.Vertical
+            orientation: mainLoader.isPortrait ? Qt.Vertical : Qt.Horizontal
 
             Layout.fillWidth: true
             Layout.fillHeight: true
@@ -637,7 +637,7 @@ Window {
 
             Rectangle {
                 id: leftPane
-                visible: mainLoader.state === "landscape"
+                visible: !mainLoader.isPortrait
                 SplitView.preferredWidth: splitView.width * configRoot.leftPaneRatio
                 SplitView.minimumWidth: 50
                 color: myPalette.window //"#FF0000" //
@@ -657,7 +657,7 @@ Window {
             }
             ColorComboBox {
                 id: catSelector
-                visible: mainLoader.state === "portrait"
+                visible: mainLoader.isPortrait
                 model: lmCategories
                 textRole: "name"
                 currentIndex: configRoot.activeTabIndex

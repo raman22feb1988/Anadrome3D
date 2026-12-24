@@ -12,7 +12,7 @@ Dialog {
         standardButtons: Dialog.Ok | Dialog.Cancel
     }
     property alias playerNames: playerNames //used at poll
-    property bool isMobileUI: mainLoader.state === "landscape"
+    property bool isMobileUI: !mainLoader.isPortrait
     padding: isMobileUI ? 12 : 3
 
     x: (scrabble3D.width - width) / 2
