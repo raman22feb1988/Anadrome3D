@@ -477,7 +477,7 @@ if __name__ == "__main__":
                         "'qt64' (QRandomGenerator64::bounded), "
                         "'std32' (std::mt19937 + uniform_int_distribution), "
                         "'std64' (std::mt19937_64 + uniform_int_distribution), "
-                        "'raw32' (raw std::mt19937 + Lemire bounded), or "
+                        "'raw32' (raw std::mt19937 + Lemire bounded) or "
                         "'raw64' (raw std::mt19937_64 low-32 + Lemire bounded)")
 
     letter_group = parser.add_mutually_exclusive_group()
