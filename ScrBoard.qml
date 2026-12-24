@@ -167,6 +167,7 @@ Item {
 
             DropArea {
                 anchors.fill: parent
+                enabled: GamePlay.isRunning
                 keys: "scrPiece"
                 onEntered: (drag)=> {
                     rcPiece.border.color = Qt.darker(rcPiece.color)
@@ -274,7 +275,8 @@ Item {
                 onPressed: (mouse) => {
                     if (mouse.button === Qt.RightButton) {
                         rcPiece.hasDragOrigin = false // block back animation on release
-                        GamePlay.exchangeLetter(index)
+                        if (GamePlay.isRunning && !GamePlay.isHistory)
+                            GamePlay.exchangeLetter(index)
                     } else if ((mouse.button === Qt.LeftButton) && GamePlay.canDrag()) {
                         drag.target = parent
                         rcPiece.dragStartedAt = Qt.point(rackIndex * (fieldSize + 1), 0)
@@ -284,7 +286,8 @@ Item {
                 }
                 onPressAndHold: {
                     rcPiece.hasDragOrigin = false
-                    GamePlay.exchangeLetter(index)
+                    if (GamePlay.isRunning && !GamePlay.isHistory)
+                        GamePlay.exchangeLetter(index)
                 }
                 onReleased: (drag) => {
                     rcPiece.z = rackIndex // original z-order

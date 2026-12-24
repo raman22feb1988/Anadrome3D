@@ -798,7 +798,7 @@ void GamePlay::doStartTimer(const bool doRun)
 
 bool GamePlay::canDrop(const unsigned int boardIndex)
 {
-    if (!getIsLocalPlayer())
+    if (!m_bIsRunning || m_bIsHistory || m_bIsComputing || !getIsLocalPlayer())
         return false;
     int z = m_pBoard->pointToWhere( m_pBoard->pos3D(boardIndex) );
     return (m_pBoard->getLetter(z).State == LetterState::lsEmpty && m_pBoard->getFieldtype(z) != ftWall);
@@ -806,6 +806,9 @@ bool GamePlay::canDrop(const unsigned int boardIndex)
 
 bool GamePlay::canDrag()
 {
+    if (!m_bIsRunning || m_bIsHistory || m_bIsComputing || !getIsLocalPlayer())
+        return false;
+
     for (int i=0; i<m_pRackModel->rackSize(); i++)
         if (m_pRackModel->getLetter(i).IsExchange) {
             m_pMoves.last()->setLastError(tr("No placing possible after tiles have been marked for exchange."));
