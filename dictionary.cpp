@@ -162,6 +162,10 @@ void dictionary::doLoad(QString fileName, QString categories)
 #endif
         emit onProgress(0);
 
+        std::sort(m_CategoryNames.begin(), m_CategoryNames.end(), [](const catInfo &a, const catInfo &b) {
+            return a.value < b.value;
+        });
+
         if (!bHasStandardCategory) {
             catInfo aCatInfo;
             aCatInfo.value = 0;

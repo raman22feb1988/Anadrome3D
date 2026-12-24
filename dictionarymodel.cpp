@@ -179,12 +179,22 @@ void dictionarymodel::getInfo(dicListData *aData)
         }
         // categories
         aData->StandardCategory = settings.value("Header/StandardCategory").toString();
+        if (aData->StandardCategory.isEmpty())
+            aData->StandardCategory = QObject::tr("Standard");
         settings.beginGroup("Categories");
-            aData->Categories.clear();
-            aData->Categories.append(aData->StandardCategory);
-            QStringList aKeys = settings.childKeys();
-            for (int i = 0; i < aKeys.count(); i++)
-                aData->Categories.append( settings.value(aKeys[i]).toString() );
+        aData->Categories.clear();
+        aData->Categories.append(aData->StandardCategory);
+        QStringList aKeys = settings.childKeys();
+        std::sort(aKeys.begin(), aKeys.end(), [](const QString &a, const QString &b) {
+            bool okA = false, okB = false;
+            int intA = a.toInt(&okA);
+            int intB = b.toInt(&okB);
+            if (okA && okB)
+                return intA < intB;
+            return a < b;
+        });
+        for (int i = 0; i < aKeys.count(); i++)
+            aData->Categories.append(settings.value(aKeys[i]).toString());
         settings.endGroup();
         // update
         if ((aData->InstalledVersionNumber > -1) &&
