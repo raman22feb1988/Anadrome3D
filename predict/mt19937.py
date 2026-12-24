@@ -190,6 +190,17 @@ def cpp_shuffle_classic(items: list, rng):
         items[i], items[j] = items[j], items[i]
 
 
+def _qt_bounded_u32(upper: int, rng32: MT19937_32) -> int:
+    """Exact match for Qt 6 QRandomGenerator::bounded(quint32 upper) (Lemire's algorithm)."""
+    if upper <= 1:
+        return 0
+    threshold = (0x100000000 - upper) % upper
+    while True:
+        product = rng32() * upper
+        if (product & 0xFFFFFFFF) >= threshold:
+            return product >> 32
+
+
 SHUFFLE_MODES = {
     "mingw": cpp_shuffle_mingw,
     "msvc": cpp_shuffle_msvc,
@@ -317,6 +328,7 @@ def print_full_draw_sequence(
     random_sequence: bool = False,
     player_names: list[str] | None = None,
     random_mode: str = "bag",
+    random_rng: str = "qt",
 ):
     rng_cls = MT19937_32 if bits == 32 else MT19937_64
     shuffle_fn = SHUFFLE_MODES[shuffle_mode]
@@ -334,17 +346,29 @@ def print_full_draw_sequence(
     # Matches QRandomGenerator64 rand(static_cast<quint64>(m_nSeed)) in startNewGame()
     added_randoms = []
     if num_randoms > 0:
-        gen64 = MT19937_64(seed)
+        if random_rng == "qt":
+            qrand = MT19937_32(seed)
+            pick_idx = lambda upper: _qt_bounded_u32(upper, qrand)
+        elif random_rng == "qt64":
+            qrand64 = MT19937_64(seed)
+            pick_idx = lambda upper: _qt_bounded_u32(upper, lambda: qrand64() & 0xFFFFFFFF)
+        elif random_rng == "std":
+            gen32 = MT19937_32(seed)
+            pick_idx = lambda upper: _uniform_int_libstdcpp(upper, gen32)
+        else:  # std64
+            gen64 = MT19937_64(seed)
+            pick_idx = lambda upper: _uniform_int_libstdcpp(upper, gen64)
+
         if random_mode == "bag" and bag:
             pool_size = len(bag)
             for _ in range(num_randoms):
-                pick = bag[_uniform_int_libstdcpp(pool_size, gen64)]
+                pick = bag[pick_idx(pool_size)]
                 bag.append(pick)
                 added_randoms.append(pick)
         elif letter_distribution:
             entry_total = len(letter_distribution)
             for _ in range(num_randoms):
-                pick = letter_distribution[_uniform_int_libstdcpp(entry_total, gen64)][0]
+                pick = letter_distribution[pick_idx(entry_total)][0]
                 bag.append(pick)
                 added_randoms.append(pick)
 
@@ -395,14 +419,9 @@ if __name__ == "__main__":
     parser.add_argument("seed", type=int, help="Integer seed shown in the status bar")
     parser.add_argument("-b", "--bits", type=int, choices=[32, 64], default=32,
                         help="Mersenne Twister variant: 32 (std::mt19937, default) or 64 (std::mt19937_64)")
-    parser.add_argument(
-        "-m",
-        "--shuffle-mode",
-        choices=["mingw", "msvc", "libcxx", "classic"],
-        default="mingw",
-        help="Shuffle algorithm: 'mingw' (GCC/MinGW libstdc++, default), 'msvc' (Windows MSVC STL), "
-             "'libcxx' (Apple Clang / Android NDK libc++) or 'classic' (backward Fisher-Yates)",
-    )
+    parser.add_argument("-m", "--shuffle-mode", choices=["mingw", "msvc", "libcxx", "classic"], default="mingw",
+                        help="Shuffle algorithm: 'mingw' (GCC/MinGW libstdc++, default), 'msvc' (Windows MSVC STL), "
+                        "'libcxx' (Apple Clang / Android NDK libc++) or 'classic' (backward Fisher-Yates)")
     parser.add_argument("-p", "--players", nargs="+", default=["Player 1", "Player 2"], help="Player names in order")
     parser.add_argument("-s", "--rack-size", type=int, default=7, help="Number of tiles per rack (default: 7)")
     parser.add_argument("-n", "--random-letters", type=int, default=0,
@@ -411,6 +430,10 @@ if __name__ == "__main__":
     parser.add_argument("-q", "--random-sequence", action="store_true", help="Shuffle player turn order using seed")
     parser.add_argument("-r", "--random-mode", choices=["entries", "bag"], default="bag",
                         help="Random letter source: 'entries' (uniform across distribution rows, includes zero-count) or 'bag' (legacy weighted bag)")
+    parser.add_argument("-g", "--random-rng", choices=["qt", "qt64", "std", "std64"], default="qt",
+                        help="PRNG for random letters: 'qt' (QRandomGenerator::bounded, upstream default), "
+                        "'qt64' (QRandomGenerator64::bounded), 'std' (std::mt19937 + uniform_int_distribution), "
+                        "or 'std64' (std::mt19937_64 + uniform_int_distribution)")
 
     letter_group = parser.add_mutually_exclusive_group()
     letter_group.add_argument(
@@ -446,5 +469,6 @@ if __name__ == "__main__":
         rack_size=args.rack_size,
         random_sequence=args.random_sequence,
         player_names=args.players,
-        random_mode=args.random_mode
+        random_mode=args.random_mode,
+        random_rng=args.random_rng
     )
