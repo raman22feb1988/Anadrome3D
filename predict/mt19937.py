@@ -333,13 +333,19 @@ def print_full_draw_sequence(
     # Matches QRandomGenerator64 rand(static_cast<quint64>(m_nSeed)) in startNewGame()
     added_randoms = []
     if num_randoms > 0:
-        qrand64 = MT19937_64(seed)
-        base_bag_count = len(bag)
-        for _ in range(num_randoms):
-            idx = _uniform_int_libstdcpp(base_bag_count, qrand64)
-            chosen = bag[idx]
-            bag.append(chosen)
-            added_randoms.append(chosen)
+        gen64 = MT19937_64(seed)
+        if random_mode == "bag" and bag:
+            pool_size = len(bag)
+            for _ in range(num_randoms):
+                pick = bag[_uniform_int_libstdcpp(pool_size, gen64)]
+                bag.append(pick)
+                added_randoms.append(pick)
+        elif letter_distribution:
+            entry_total = len(letter_distribution)
+            for _ in range(num_randoms):
+                pick = letter_distribution[_uniform_int_libstdcpp(entry_total, gen64)][0]
+                bag.append(pick)
+                added_randoms.append(pick)
 
     bag.extend(["?"] * num_jokers)
 
@@ -397,11 +403,13 @@ if __name__ == "__main__":
              "'libcxx' (Apple Clang / Android NDK libc++) or 'classic' (backward Fisher-Yates)",
     )
     parser.add_argument("-p", "--players", nargs="+", default=["Player 1", "Player 2"], help="Player names in order")
-    parser.add_argument("-r", "--rack-size", type=int, default=7, help="Number of tiles per rack (default: 7)")
+    parser.add_argument("-s", "--rack-size", type=int, default=7, help="Number of tiles per rack (default: 7)")
     parser.add_argument("-n", "--random-letters", type=int, default=0,
                         help="Number of random letters added from bag (NumberOfRandomLetters, default: 0)")
     parser.add_argument("-j", "--jokers", type=int, default=2, help="Number of jokers in the bag (default: 2)")
-    parser.add_argument("--random-sequence", action="store_true", help="Shuffle player turn order using seed")
+    parser.add_argument("-q", "--random-sequence", action="store_true", help="Shuffle player turn order using seed")
+    parser.add_argument("-r", "--random-mode", choices=["entries", "bag"], default="bag",
+                        help="Random letter source: 'entries' (uniform across distribution rows, includes zero-count) or 'bag' (legacy weighted bag)")
 
     letter_group = parser.add_mutually_exclusive_group()
     letter_group.add_argument(
@@ -437,4 +445,5 @@ if __name__ == "__main__":
         rack_size=args.rack_size,
         random_sequence=args.random_sequence,
         player_names=args.players,
+        random_mode: str = "bag"
     )
