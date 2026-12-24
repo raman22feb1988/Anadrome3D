@@ -271,9 +271,10 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     const int nRandom = gameConfig["NumberOfRandoms"].toInt();
     const int nEntries = aLetterList.count() / 3;
     if (nRandom > 0 && nEntries > 0) {
-        QRandomGenerator64 rand(static_cast<quint64>(m_nSeed));
+        std::mt19937_64 randGen(static_cast<uint64_t>(m_nSeed));
+        std::uniform_int_distribution<int> dist(0, nEntries - 1);
         for (int i = 0; i < nRandom; i++) {
-            const int entryIdx = rand.bounded(0, nEntries) * 3;
+            const int entryIdx = dist(randGen) * 3;
             Letter randomTile;
             randomTile.What = aLetterList[entryIdx].toString();
             randomTile.Value = aLetterList[entryIdx + 1].toInt();
