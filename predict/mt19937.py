@@ -108,7 +108,12 @@ def _seed_seq_mt19937(words: list[int]) -> MT19937_32:
         i_hop = (i + 317) % N
         val = state[i_mod] ^ state[i_mid] ^ state[i_prev]
         r1 = ((val ^ (val >> 27)) * 1664525) & 0xFFFFFFFF
-        extra = (words[0] if i == 0 else (words[i - 1] + (i - 1) if i <= s else (i - 1))) & 0xFFFFFFFF
+        if k == 0:
+            extra = s
+        elif k <= s:
+            extra = (k % 624) + words[k - 1]
+        else:
+            extra = k % 624
         r2 = (r1 + extra) & 0xFFFFFFFF
         state[i_mid] = (state[i_mid] + r1) & 0xFFFFFFFF
         state[i_hop] = (state[i_hop] + r2) & 0xFFFFFFFF
@@ -384,8 +389,8 @@ def print_full_draw_sequence(
         lo32 = seed & 0xFFFFFFFF
         hi32 = (seed >> 32) & 0xFFFFFFFF
         builders = {
-            "qt32":  lambda: (lambda u, r=_seed_seq_mt19937([lo32]): _qt_bounded_u32(u, r)),
-            "qt64":  lambda: (lambda u, r=_seed_seq_mt19937([lo32, hi32]): _qt_bounded_u32(u, r)),
+            "qt32": lambda: (lambda u, r=_seed_seq_mt19937([lo32]): _qt_bounded_u32(u, r)),
+            "qt64": lambda: (lambda u, r=_seed_seq_mt19937([lo32] if hi32 == 0 else [lo32, hi32]): _qt_bounded_u32(u, r)),
             "std32": lambda: (lambda u, r=MT19937_32(seed): _uniform_int_libstdcpp(u, r)),
             "std64": lambda: (lambda u, r=MT19937_64(seed): _uniform_int_libstdcpp(u, r)),
             "raw32": lambda: (lambda u, r=MT19937_32(seed): _qt_bounded_u32(u, r)),
