@@ -68,6 +68,7 @@ GridLayout {
             for (var i = 0; i < tmLetterSet.rowCount; i++) {
                 nSum += tmLetterSet.getRow(i).count
             }
+        nSum += (sbJoker ? sbJoker.value : 0) + (sbRandoms ? sbRandoms.value : 0)
         lbNumberOfLetters.text = nSum.toString()
     }
 
@@ -252,7 +253,7 @@ GridLayout {
                     id: lbNumberOfLetters
                 }
                 InfoTip {
-                    tiptext: qsTr("The total number of tiles in the distribution excluding blanks and random letters")
+                    tiptext: qsTr("The total number of tiles in the distribution including blanks and random letters")
                 }
             }
         }
@@ -267,7 +268,10 @@ GridLayout {
         ColorSpinBox {
             id: sbJoker
             value: 2
-            onValueChanged: config.numberOfJokers = value
+            onValueChanged: {
+                config.numberOfJokers = value
+                updateLetterSum()
+            }
         }
         InfoTip {
             tiptext: qsTr("The number of blank tiles, also known as jokers, will be added to the letter set")
@@ -299,7 +303,10 @@ GridLayout {
         ColorSpinBox {
             id: sbRandoms
             value: 0
-            onValueChanged: config.numberOfRandomLetters = value
+            onValueChanged: {
+                config.numberOfRandomLetters = value
+                updateLetterSum()
+            }
         }
         InfoTip {
             tiptext: qsTr("Random letters are picked from the distribution, also in case of zero count, and will be added to the letter set")
