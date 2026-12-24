@@ -100,35 +100,37 @@ def _seed_seq_mt19937(words: list[int]) -> MT19937_32:
     N = 624
     s = len(words)
     state = [0x8B8B8B8B] * N
-    k = max(s + 1, N)
-    for i in range(k):
-        i_mod = i % N
-        i_prev = (i - 1) % N
-        i_mid = (i + 306) % N
-        i_hop = (i + 317) % N
-        val = state[i_mod] ^ state[i_mid] ^ state[i_prev]
+    m = max(s + 1, N)
+    p = 306
+    q = 317
+    for k in range(m):
+        k_mod = k % N
+        k_prev = (k - 1) % N
+        k_p = (k + p) % N
+        k_q = (k + q) % N
+        val = state[k_mod] ^ state[k_p] ^ state[k_prev]
         r1 = ((val ^ (val >> 27)) * 1664525) & 0xFFFFFFFF
         if k == 0:
             extra = s
         elif k <= s:
-            extra = (k % 624) + words[k - 1]
+            extra = k_mod + words[k - 1]
         else:
-            extra = k % 624
+            extra = k_mod
         r2 = (r1 + extra) & 0xFFFFFFFF
-        state[i_mid] = (state[i_mid] + r1) & 0xFFFFFFFF
-        state[i_hop] = (state[i_hop] + r2) & 0xFFFFFFFF
-        state[i_mod] = r2
-    for i in range(k, k + N):
-        i_mod = i % N
-        i_prev = (i - 1) % N
-        i_mid = (i + 306) % N
-        i_hop = (i + 317) % N
-        val = (state[i_mod] + state[i_mid] + state[i_prev]) & 0xFFFFFFFF
+        state[k_p] = (state[k_p] + r1) & 0xFFFFFFFF
+        state[k_q] = (state[k_q] + r2) & 0xFFFFFFFF
+        state[k_mod] = r2
+    for k in range(m, m + N):
+        k_mod = k % N
+        k_prev = (k - 1) % N
+        k_p = (k + p) % N
+        k_q = (k + q) % N
+        val = (state[k_mod] + state[k_p] + state[k_prev]) & 0xFFFFFFFF
         r1 = ((val ^ (val >> 27)) * 1566083941) & 0xFFFFFFFF
-        r2 = (r1 - i_mod) & 0xFFFFFFFF
-        state[i_mid] ^= r1
-        state[i_hop] ^= r2
-        state[i_mod] = r2
+        r2 = (r1 - k_mod) & 0xFFFFFFFF
+        state[k_p] ^= r1
+        state[k_q] ^= r2
+        state[k_mod] = r2
     rng = MT19937_32(0)
     rng.mt = state
     rng.mti = N
