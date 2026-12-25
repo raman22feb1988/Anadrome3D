@@ -69,18 +69,15 @@ ListView {
             dictView.currentItemChanged()
             var dicInfo = model.get(aId)
             dictionaryFile = dicInfo.filename
-            dictionaryName = dicInfo.english +
-                             " (" + dicInfo.native  + ")"
+            dictionaryName = dicInfo.english + " (" + dicInfo.native + ")"
             dictionaryCategories = dicInfo.categories
             letterDistribution = dicInfo.distribution
-            const isEqual = (letterDistribution.localeCompare(config.getLetterSet(-1)) === 0)
 
-            if ( (!isEqual) &&  // do not ask when equal
-                 (config.visible === true) && // do not ask on initial loading
-                 (letterDistribution !== "") )  // do not ask if nothing is stored
+            var normDict = letterDistribution.replace(/;/g, ",").replace(/\s+/g, "") // do not ask when equal
+            var normCurr = config.getLetterSet(-1).join(",").replace(/\s+/g, "") // do not ask on initial loading
+            if (normDict !== "" && normDict !== normCurr && config.visible) // do not ask if nothing is stored
                 messageDialog.open()
 
-            dictionaryCategories = dicInfo.categories
             if (pendingExcludedCat !== null) {
                 applyExcludedCategories(pendingExcludedCat)
                 pendingExcludedCat = null
@@ -89,25 +86,15 @@ ListView {
     }
 
     Dialog {
-        id: messageDialog
-        parent: configRoot.Overlay.overlay
+        id: distPrompt
+        parent: configRoot.contentItem
         title: qsTr("Letter Distribution")
         modal: true
         x: parent ? (parent.width - width) / 2 : 0
         y: parent ? (parent.height - height) / 2 : 0
         standardButtons: Dialog.Yes | Dialog.No
-        onAccepted: configLetter.setLetterSet(letterDistribution.split(","))
-
-        ColumnLayout {
-            spacing: 6
-            ColorLabel {
-                text: qsTr("Letter distribution in dictionary does not match the current configuration.")
-                font.bold: true
-            }
-            ColorLabel {
-                text: qsTr("Do you want to update the letter set?")
-            }
-        }
+        onAccepted: configLetter.setLetterSet(letterDistribution.replace(/;/g, ",").split(","))
+        Label { text: qsTr("Update letter set to match this dictionary?") }
     }
 
     Menu {
