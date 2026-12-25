@@ -318,18 +318,19 @@ Window {
             #dc6ad3,#c51bb7,#72106a,#6adc6a,#1bc51b,#1b1bc5,#107210,#6a6adc,#101072,#7d7d7d,
             #dc6a6a,#c51b1b,#721010,#dcdc6a,#c5c51b,#727210,#363636,#eec9a5,#eeeea5,#c9eea5,
             #a5eea5,#a5eec9,#a5eeee,#a5c9ee,#a5a5ee,#c9a5ee,#eea5ee,#eea5c9,#f0f0f0,#a36adc,
-            #701bc5,#411072,#6adcb6,#1bc58c,#107251,#000000,#ffff00").split(",")
+            #701bc5,#411072,#6adcb6,#1bc58c,#107251,#000000,#ffff00")
+            aColors = Array.isArray(aColors) ? aColors : String(aColors).split(",")
             if (scrColors.count === aColors.length) {
                 for (var i = 0; i < scrColors.count; ++i)
-                    scrColors.setProperty(i, "itemColor", aColors[i].trim())
+                    scrColors.setProperty(i, "itemColor", String(aColors[i].trim()))
             } else
                 console.warn("Unexpected number of colors in configuration")
 
-            aColors = getConfigValue("playercolors",
-                                     "#ff0000,#00ff00,#0000ff,#a77a00").split(",")
+            aColors = getConfigValue("playercolors", "#ff0000,#00ff00,#0000ff,#a77a00")
+            aColors = Array.isArray(aColors) ? aColors : String(aColors).split(",")
             if (scrPlayerColors.count === aColors.length) {
                 for (i = 0; i < scrPlayerColors.count; ++i)
-                    scrPlayerColors.setProperty(i, "itemColor", aColors[i].trim())
+                    scrPlayerColors.setProperty(i, "itemColor", String(aColors[i].trim()))
             } else
                 console.warn("Unexpected number of player colors in configuration")
 
