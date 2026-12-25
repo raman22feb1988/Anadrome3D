@@ -143,10 +143,14 @@ RowLayout {
                 if (statType === 0 && GamePlay.rackCounts.length > 0) {
                     var parts = []
                     var counts = GamePlay.rackCounts
+                    var darkBg = isDark(config.myPalette.window)
                     for (var i = 0; i < counts.length; ++i) {
+                        var rawCol = (i < config.playercolors.count)
+                                     ? config.playercolors.get(i).itemColor
+                                     : config.myPalette.windowText
                         var col = (i < config.playercolors.count)
-                                  ? config.playercolors.get(i).itemColor
-                                  : config.myPalette.windowText
+                                  ? (darkBg ? Qt.lighter(rawCol, 1.3) : Qt.darker(rawCol, 1.5))
+                                  : rawCol
                         parts.push("<font color=\"" + col + "\">" + counts[i] + "</font>")
                     }
                     return parts.join(",")

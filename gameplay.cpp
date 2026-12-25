@@ -1902,6 +1902,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     emit isRunningChanged();
     m_bIsInitialized = true;
     emit isInitializedChanged();
+    emit statInfoChanged();
     m_bIsComputing = false;
     emit isComputingChanged();
     emit statTotalChanged();
