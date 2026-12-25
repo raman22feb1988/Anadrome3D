@@ -4,6 +4,7 @@
 #include <QMessageBox>
 #include <QSettings>
 #include <QQmlEngine> // localize()
+#include <utility>
 
 GamePlay::GamePlay(QQmlEngine *engine)
 {
@@ -2085,7 +2086,7 @@ QString GamePlay::getUnseenTiles() const
     });
 
     QStringList parts;
-    for (const QString &k : keys)
+    for (const QString &k : std::as_const(keys))
         parts.append(QString("%1:%2").arg(k).arg(counts.value(k)));
 
     return parts.join(", ");
