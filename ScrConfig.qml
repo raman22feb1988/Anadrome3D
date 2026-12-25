@@ -314,23 +314,25 @@ Window {
             else
                 configBoard.sbSize.value = Math.round(Math.cbrt(
                                                           config.board.length))
-            var aColors = getConfigValue("colors", "#c0c0c0,#a3a3a3,#6ab6dc,#1b8cc5,#105172,
-            #dc6ad3,#c51bb7,#72106a,#6adc6a,#1bc51b,#1b1bc5,#107210,#6a6adc,#101072,#7d7d7d,
-            #dc6a6a,#c51b1b,#721010,#dcdc6a,#c5c51b,#727210,#363636,#eec9a5,#eeeea5,#c9eea5,
-            #a5eea5,#a5eec9,#a5eeee,#a5c9ee,#a5a5ee,#c9a5ee,#eea5ee,#eea5c9,#f0f0f0,#a36adc,
-            #701bc5,#411072,#6adcb6,#1bc58c,#107251,#000000,#ffff00")
-            aColors = Array.isArray(aColors) ? aColors : String(aColors).split(",")
+            var defaultBoardPalette = "#c0c0c0,#a3a3a3,#6ab6dc,#1b8cc5,#105172,#dc6ad3,#c51bb7,
+            #72106a,#6adc6a,#1bc51b,#1b1bc5,#107210,#6a6adc,#101072,#7d7d7d,#dc6a6a,#c51b1b,
+            #721010,#dcdc6a,#c5c51b,#727210,#363636,#eec9a5,#eeeea5,#c9eea5,#a5eea5,#a5eec9,
+            #a5eeee,#a5c9ee,#a5a5ee,#c9a5ee,#eea5ee,#eea5c9,#f0f0f0,#a36adc,#701bc5,#411072,
+            #6adcb6,#1bc58c,#107251,#000000,#ffff00"
+            var rawColors = String(getConfigValue("colors", defaultBoardPalette))
+            var aColors = rawColors.indexOf("[object") !== -1 ? defaultBoardPalette.split(",") : rawColors.split(",")
             if (scrColors.count === aColors.length) {
                 for (var i = 0; i < scrColors.count; ++i)
-                    scrColors.setProperty(i, "itemColor", String(aColors[i].trim()))
+                    scrColors.setProperty(i, "itemColor", aColors[i].trim())
             } else
                 console.warn("Unexpected number of colors in configuration")
 
-            aColors = getConfigValue("playercolors", "#ff0000,#00ff00,#0000ff,#a77a00")
-            aColors = Array.isArray(aColors) ? aColors : String(aColors).split(",")
+            var defaultPlayerPalette = "#ff0000,#00ff00,#0000ff,#a77a00"
+            var rawPlayerColors = String(getConfigValue("playercolors", defaultPlayerPalette))
+            aColors = rawPlayerColors.indexOf("[object") !== -1 ? defaultPlayerPalette.split(",") : rawPlayerColors.split(",")
             if (scrPlayerColors.count === aColors.length) {
                 for (i = 0; i < scrPlayerColors.count; ++i)
-                    scrPlayerColors.setProperty(i, "itemColor", String(aColors[i].trim()))
+                    scrPlayerColors.setProperty(i, "itemColor", aColors[i].trim())
             } else
                 console.warn("Unexpected number of player colors in configuration")
 
