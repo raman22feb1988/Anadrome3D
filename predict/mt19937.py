@@ -514,10 +514,10 @@ if __name__ == "__main__":
         shuffle_mode=args.shuffle_mode,
         num_randoms=args.random_letters,
         num_jokers=args.jokers,
-        num_players=len(args.players),
+        num_players=len(player_list),
         rack_size=args.rack_size,
         random_sequence=args.random_sequence,
-        player_names=args.players,
+        player_names=player_list,
         random_mode=args.random_mode,
         random_rng=args.random_rng
     )
