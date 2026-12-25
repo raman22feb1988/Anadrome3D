@@ -7,14 +7,14 @@
                 {
                     "access": "public",
                     "index": 68,
-                    "lineNumber": 116,
+                    "lineNumber": 117,
                     "name": "checkForUpdates",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 69,
-                    "lineNumber": 117,
+                    "lineNumber": 118,
                     "name": "runDemo",
                     "returnType": "void"
                 },
@@ -27,7 +27,7 @@
                         }
                     ],
                     "index": 70,
-                    "lineNumber": 119,
+                    "lineNumber": 120,
                     "name": "localize",
                     "returnType": "void"
                 },
@@ -40,7 +40,7 @@
                         }
                     ],
                     "index": 71,
-                    "lineNumber": 120,
+                    "lineNumber": 121,
                     "name": "deleteLocFile",
                     "returnType": "bool"
                 },
@@ -69,14 +69,14 @@
                         }
                     ],
                     "index": 72,
-                    "lineNumber": 121,
+                    "lineNumber": 122,
                     "name": "connect",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 73,
-                    "lineNumber": 122,
+                    "lineNumber": 123,
                     "name": "disconnect",
                     "returnType": "void"
                 },
@@ -89,7 +89,7 @@
                         }
                     ],
                     "index": 74,
-                    "lineNumber": 123,
+                    "lineNumber": 124,
                     "name": "chat",
                     "returnType": "void"
                 },
@@ -102,14 +102,14 @@
                         }
                     ],
                     "index": 75,
-                    "lineNumber": 125,
+                    "lineNumber": 126,
                     "name": "canDrop",
                     "returnType": "bool"
                 },
                 {
                     "access": "public",
                     "index": 76,
-                    "lineNumber": 126,
+                    "lineNumber": 127,
                     "name": "canDrag",
                     "returnType": "bool"
                 },
@@ -122,14 +122,14 @@
                         }
                     ],
                     "index": 77,
-                    "lineNumber": 127,
+                    "lineNumber": 128,
                     "name": "exchangeLetter",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 78,
-                    "lineNumber": 128,
+                    "lineNumber": 129,
                     "name": "getLastError",
                     "returnType": "QString"
                 },
@@ -142,7 +142,7 @@
                         }
                     ],
                     "index": 79,
-                    "lineNumber": 129,
+                    "lineNumber": 130,
                     "name": "getPlayerName",
                     "returnType": "QString"
                 },
@@ -159,7 +159,7 @@
                         }
                     ],
                     "index": 80,
-                    "lineNumber": 130,
+                    "lineNumber": 131,
                     "name": "addMessage",
                     "returnType": "void"
                 },
@@ -173,7 +173,7 @@
                     ],
                     "index": 81,
                     "isCloned": true,
-                    "lineNumber": 130,
+                    "lineNumber": 131,
                     "name": "addMessage",
                     "returnType": "void"
                 },
@@ -190,7 +190,7 @@
                         }
                     ],
                     "index": 82,
-                    "lineNumber": 132,
+                    "lineNumber": 133,
                     "name": "saveConfig",
                     "returnType": "void"
                 },
@@ -203,7 +203,7 @@
                         }
                     ],
                     "index": 83,
-                    "lineNumber": 133,
+                    "lineNumber": 134,
                     "name": "loadConfig",
                     "returnType": "QVariantMap"
                 },
@@ -220,7 +220,7 @@
                         }
                     ],
                     "index": 84,
-                    "lineNumber": 134,
+                    "lineNumber": 135,
                     "name": "saveGame",
                     "returnType": "void"
                 },
@@ -234,7 +234,7 @@
                     ],
                     "index": 85,
                     "isCloned": true,
-                    "lineNumber": 134,
+                    "lineNumber": 135,
                     "name": "saveGame",
                     "returnType": "void"
                 },
@@ -251,7 +251,7 @@
                         }
                     ],
                     "index": 86,
-                    "lineNumber": 135,
+                    "lineNumber": 136,
                     "name": "loadGame",
                     "returnType": "void"
                 },
@@ -265,14 +265,14 @@
                     ],
                     "index": 87,
                     "isCloned": true,
-                    "lineNumber": 135,
+                    "lineNumber": 136,
                     "name": "loadGame",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 88,
-                    "lineNumber": 136,
+                    "lineNumber": 137,
                     "name": "getRemoteGames",
                     "returnType": "void"
                 },
@@ -285,7 +285,7 @@
                         }
                     ],
                     "index": 89,
-                    "lineNumber": 140,
+                    "lineNumber": 141,
                     "name": "loadRemoteGame",
                     "returnType": "void"
                 },
@@ -302,7 +302,7 @@
                         }
                     ],
                     "index": 90,
-                    "lineNumber": 145,
+                    "lineNumber": 146,
                     "name": "loadDictionary",
                     "returnType": "void"
                 },
@@ -315,7 +315,7 @@
                         }
                     ],
                     "index": 91,
-                    "lineNumber": 146,
+                    "lineNumber": 147,
                     "name": "deleteDictionary",
                     "returnType": "void"
                 },
@@ -336,7 +336,7 @@
                         }
                     ],
                     "index": 92,
-                    "lineNumber": 147,
+                    "lineNumber": 148,
                     "name": "setCategoryChecked",
                     "returnType": "void"
                 },
@@ -354,7 +354,7 @@
                     ],
                     "index": 93,
                     "isCloned": true,
-                    "lineNumber": 147,
+                    "lineNumber": 148,
                     "name": "setCategoryChecked",
                     "returnType": "void"
                 },
@@ -368,14 +368,14 @@
                     ],
                     "index": 94,
                     "isConst": true,
-                    "lineNumber": 150,
+                    "lineNumber": 151,
                     "name": "getCategoryChecked",
                     "returnType": "bool"
                 },
                 {
                     "access": "public",
                     "index": 95,
-                    "lineNumber": 152,
+                    "lineNumber": 153,
                     "name": "computeMove",
                     "returnType": "void"
                 },
@@ -388,7 +388,7 @@
                         }
                     ],
                     "index": 96,
-                    "lineNumber": 153,
+                    "lineNumber": 154,
                     "name": "placeBestMove",
                     "returnType": "void"
                 },
@@ -401,7 +401,7 @@
                         }
                     ],
                     "index": 97,
-                    "lineNumber": 155,
+                    "lineNumber": 156,
                     "name": "getVariation",
                     "returnType": "QStringList"
                 },
@@ -414,7 +414,7 @@
                         }
                     ],
                     "index": 98,
-                    "lineNumber": 156,
+                    "lineNumber": 157,
                     "name": "wordByIndex",
                     "returnType": "QVariantMap"
                 },
@@ -427,7 +427,7 @@
                         }
                     ],
                     "index": 99,
-                    "lineNumber": 157,
+                    "lineNumber": 158,
                     "name": "indexByWord",
                     "returnType": "int"
                 },
@@ -440,7 +440,7 @@
                         }
                     ],
                     "index": 100,
-                    "lineNumber": 158,
+                    "lineNumber": 159,
                     "name": "getMeaningAt",
                     "returnType": "QString"
                 },
@@ -453,28 +453,28 @@
                         }
                     ],
                     "index": 101,
-                    "lineNumber": 160,
+                    "lineNumber": 161,
                     "name": "statInfoType",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 102,
-                    "lineNumber": 161,
+                    "lineNumber": 162,
                     "name": "allStat",
                     "returnType": "QString"
                 },
                 {
                     "access": "public",
                     "index": 103,
-                    "lineNumber": 162,
+                    "lineNumber": 163,
                     "name": "version",
                     "returnType": "QString"
                 },
                 {
                     "access": "public",
                     "index": 104,
-                    "lineNumber": 163,
+                    "lineNumber": 164,
                     "name": "config",
                     "returnType": "QString"
                 },
@@ -487,14 +487,14 @@
                         }
                     ],
                     "index": 105,
-                    "lineNumber": 164,
+                    "lineNumber": 165,
                     "name": "replaceDigraph",
                     "returnType": "QString"
                 },
                 {
                     "access": "public",
                     "index": 106,
-                    "lineNumber": 166,
+                    "lineNumber": 167,
                     "name": "networkName",
                     "returnType": "QString"
                 },
@@ -507,7 +507,7 @@
                         }
                     ],
                     "index": 107,
-                    "lineNumber": 167,
+                    "lineNumber": 168,
                     "name": "doInvite",
                     "returnType": "void"
                 },
@@ -520,14 +520,14 @@
                         }
                     ],
                     "index": 108,
-                    "lineNumber": 168,
+                    "lineNumber": 169,
                     "name": "setOpenForGames",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 109,
-                    "lineNumber": 169,
+                    "lineNumber": 170,
                     "name": "doLeave",
                     "returnType": "void"
                 },
@@ -540,35 +540,35 @@
                         }
                     ],
                     "index": 110,
-                    "lineNumber": 170,
+                    "lineNumber": 171,
                     "name": "syncNewGame",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 111,
-                    "lineNumber": 171,
+                    "lineNumber": 172,
                     "name": "rejectNewGame",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 112,
-                    "lineNumber": 172,
+                    "lineNumber": 173,
                     "name": "syncNextPlayer",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 113,
-                    "lineNumber": 173,
+                    "lineNumber": 174,
                     "name": "syncChallengeWord",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 114,
-                    "lineNumber": 174,
+                    "lineNumber": 175,
                     "name": "syncCambioSecco",
                     "returnType": "void"
                 }
@@ -1016,6 +1016,23 @@
                     "final": false,
                     "index": 26,
                     "lineNumber": 66,
+                    "name": "rackCounts",
+                    "notify": "statInfoChanged",
+                    "override": false,
+                    "read": "getRackCounts",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QVariantList",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 27,
+                    "lineNumber": 67,
                     "name": "m_lPlayerNames",
                     "notify": "playerNamesChanged",
                     "override": false,
@@ -1031,8 +1048,8 @@
                     "constant": false,
                     "designable": true,
                     "final": false,
-                    "index": 27,
-                    "lineNumber": 67,
+                    "index": 28,
+                    "lineNumber": 68,
                     "name": "seed",
                     "notify": "seedChanged",
                     "override": false,
@@ -1048,8 +1065,8 @@
                     "constant": false,
                     "designable": true,
                     "final": false,
-                    "index": 28,
-                    "lineNumber": 69,
+                    "index": 29,
+                    "lineNumber": 70,
                     "name": "computeProgress",
                     "notify": "computeProgressChanged",
                     "override": false,
@@ -1066,8 +1083,8 @@
                     "constant": false,
                     "designable": true,
                     "final": false,
-                    "index": 29,
-                    "lineNumber": 70,
+                    "index": 30,
+                    "lineNumber": 71,
                     "name": "computeResults",
                     "notify": "computeResultsChanged",
                     "override": false,
@@ -1084,8 +1101,8 @@
                     "constant": false,
                     "designable": true,
                     "final": false,
-                    "index": 30,
-                    "lineNumber": 72,
+                    "index": 31,
+                    "lineNumber": 73,
                     "name": "wordCount",
                     "notify": "wordCountChanged",
                     "override": false,
@@ -1101,8 +1118,8 @@
                     "constant": false,
                     "designable": true,
                     "final": false,
-                    "index": 31,
-                    "lineNumber": 75,
+                    "index": 32,
+                    "lineNumber": 76,
                     "name": "isConnected",
                     "notify": "connectedChanged",
                     "override": false,
@@ -1118,8 +1135,8 @@
                     "constant": false,
                     "designable": true,
                     "final": false,
-                    "index": 32,
-                    "lineNumber": 76,
+                    "index": 33,
+                    "lineNumber": 77,
                     "name": "isLocalPlayer",
                     "notify": "isLocalPlayerChanged",
                     "override": false,
@@ -1137,119 +1154,119 @@
                 {
                     "access": "public",
                     "index": 0,
-                    "lineNumber": 79,
+                    "lineNumber": 80,
                     "name": "boardSizeChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 1,
-                    "lineNumber": 80,
+                    "lineNumber": 81,
                     "name": "isRunningChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 2,
-                    "lineNumber": 81,
+                    "lineNumber": 82,
                     "name": "isComputingChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 3,
-                    "lineNumber": 82,
+                    "lineNumber": 83,
                     "name": "isHistoryChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 4,
-                    "lineNumber": 83,
+                    "lineNumber": 84,
                     "name": "isChallengeChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 5,
-                    "lineNumber": 84,
+                    "lineNumber": 85,
                     "name": "isInitializedChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 6,
-                    "lineNumber": 85,
+                    "lineNumber": 86,
                     "name": "is3DChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 7,
-                    "lineNumber": 86,
+                    "lineNumber": 87,
                     "name": "cambioSeccoChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 8,
-                    "lineNumber": 87,
+                    "lineNumber": 88,
                     "name": "isAcceptedChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 9,
-                    "lineNumber": 88,
+                    "lineNumber": 89,
                     "name": "activeDimensionChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 10,
-                    "lineNumber": 89,
+                    "lineNumber": 90,
                     "name": "activePositionChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 11,
-                    "lineNumber": 90,
+                    "lineNumber": 91,
                     "name": "lastErrorChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 12,
-                    "lineNumber": 91,
+                    "lineNumber": 92,
                     "name": "currentMoveChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 13,
-                    "lineNumber": 92,
+                    "lineNumber": 93,
                     "name": "currentPlayerChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 14,
-                    "lineNumber": 93,
+                    "lineNumber": 94,
                     "name": "numberOfPlayersChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 15,
-                    "lineNumber": 94,
+                    "lineNumber": 95,
                     "name": "computeResultsChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 16,
-                    "lineNumber": 95,
+                    "lineNumber": 96,
                     "name": "computeProgressChanged",
                     "returnType": "void"
                 },
@@ -1261,49 +1278,49 @@
                         }
                     ],
                     "index": 17,
-                    "lineNumber": 96,
+                    "lineNumber": 97,
                     "name": "placedValueChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 18,
-                    "lineNumber": 97,
+                    "lineNumber": 98,
                     "name": "wordCountChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 19,
-                    "lineNumber": 98,
+                    "lineNumber": 99,
                     "name": "statInfoChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 20,
-                    "lineNumber": 99,
+                    "lineNumber": 100,
                     "name": "statTotalChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 21,
-                    "lineNumber": 100,
+                    "lineNumber": 101,
                     "name": "connectedChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 22,
-                    "lineNumber": 101,
+                    "lineNumber": 102,
                     "name": "playerNamesChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 23,
-                    "lineNumber": 102,
+                    "lineNumber": 103,
                     "name": "seedChanged",
                     "returnType": "void"
                 },
@@ -1315,14 +1332,14 @@
                         }
                     ],
                     "index": 24,
-                    "lineNumber": 104,
+                    "lineNumber": 105,
                     "name": "showPoll",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 25,
-                    "lineNumber": 105,
+                    "lineNumber": 106,
                     "name": "isLocalPlayerChanged",
                     "returnType": "void"
                 },
@@ -1334,7 +1351,7 @@
                         }
                     ],
                     "index": 26,
-                    "lineNumber": 106,
+                    "lineNumber": 107,
                     "name": "answerChanged",
                     "returnType": "void"
                 },
@@ -1346,7 +1363,7 @@
                         }
                     ],
                     "index": 27,
-                    "lineNumber": 107,
+                    "lineNumber": 108,
                     "name": "newGame",
                     "returnType": "void"
                 },
@@ -1358,14 +1375,14 @@
                         }
                     ],
                     "index": 28,
-                    "lineNumber": 108,
+                    "lineNumber": 109,
                     "name": "applyConfig",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 29,
-                    "lineNumber": 109,
+                    "lineNumber": 110,
                     "name": "showRemoteGames",
                     "returnType": "void"
                 },
@@ -1377,7 +1394,7 @@
                         }
                     ],
                     "index": 30,
-                    "lineNumber": 110,
+                    "lineNumber": 111,
                     "name": "loadingFinished",
                     "returnType": "void"
                 },
@@ -1389,7 +1406,7 @@
                         }
                     ],
                     "index": 31,
-                    "lineNumber": 111,
+                    "lineNumber": 112,
                     "name": "loadingProgress",
                     "returnType": "void"
                 },
@@ -1410,7 +1427,7 @@
                         }
                     ],
                     "index": 32,
-                    "lineNumber": 237,
+                    "lineNumber": 238,
                     "name": "onSend",
                     "returnType": "void"
                 }
@@ -1425,7 +1442,7 @@
                         }
                     ],
                     "index": 33,
-                    "lineNumber": 188,
+                    "lineNumber": 189,
                     "name": "startNewGame",
                     "returnType": "void"
                 },
@@ -1438,7 +1455,7 @@
                         }
                     ],
                     "index": 34,
-                    "lineNumber": 189,
+                    "lineNumber": 190,
                     "name": "startNewGameLater",
                     "returnType": "void"
                 },
@@ -1455,7 +1472,7 @@
                         }
                     ],
                     "index": 35,
-                    "lineNumber": 193,
+                    "lineNumber": 194,
                     "name": "nextPlayer",
                     "returnType": "void"
                 },
@@ -1469,7 +1486,7 @@
                     ],
                     "index": 36,
                     "isCloned": true,
-                    "lineNumber": 193,
+                    "lineNumber": 194,
                     "name": "nextPlayer",
                     "returnType": "void"
                 },
@@ -1477,7 +1494,7 @@
                     "access": "public",
                     "index": 37,
                     "isCloned": true,
-                    "lineNumber": 193,
+                    "lineNumber": 194,
                     "name": "nextPlayer",
                     "returnType": "void"
                 },
@@ -1494,7 +1511,7 @@
                         }
                     ],
                     "index": 38,
-                    "lineNumber": 195,
+                    "lineNumber": 196,
                     "name": "dropLetter",
                     "returnType": "void"
                 },
@@ -1511,7 +1528,7 @@
                         }
                     ],
                     "index": 39,
-                    "lineNumber": 196,
+                    "lineNumber": 197,
                     "name": "dropLetterRack",
                     "returnType": "void"
                 },
@@ -1524,7 +1541,7 @@
                         }
                     ],
                     "index": 40,
-                    "lineNumber": 197,
+                    "lineNumber": 198,
                     "name": "removeLetter",
                     "returnType": "int"
                 },
@@ -1537,7 +1554,7 @@
                         }
                     ],
                     "index": 41,
-                    "lineNumber": 198,
+                    "lineNumber": 199,
                     "name": "removeLetter",
                     "returnType": "int"
                 },
@@ -1554,14 +1571,14 @@
                         }
                     ],
                     "index": 42,
-                    "lineNumber": 199,
+                    "lineNumber": 200,
                     "name": "jokerLetter",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 43,
-                    "lineNumber": 200,
+                    "lineNumber": 201,
                     "name": "doCambioSecco",
                     "returnType": "void"
                 },
@@ -1578,7 +1595,7 @@
                         }
                     ],
                     "index": 44,
-                    "lineNumber": 201,
+                    "lineNumber": 202,
                     "name": "doDownloadFinished",
                     "returnType": "void"
                 },
@@ -1591,21 +1608,21 @@
                         }
                     ],
                     "index": 45,
-                    "lineNumber": 208,
+                    "lineNumber": 209,
                     "name": "startPoll",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
                     "index": 46,
-                    "lineNumber": 209,
+                    "lineNumber": 210,
                     "name": "endPoll",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
                     "index": 47,
-                    "lineNumber": 210,
+                    "lineNumber": 211,
                     "name": "endChallenge",
                     "returnType": "void"
                 },
@@ -1618,7 +1635,7 @@
                         }
                     ],
                     "index": 48,
-                    "lineNumber": 213,
+                    "lineNumber": 214,
                     "name": "doNetworkError",
                     "returnType": "void"
                 },
@@ -1631,7 +1648,7 @@
                         }
                     ],
                     "index": 49,
-                    "lineNumber": 214,
+                    "lineNumber": 215,
                     "name": "doNetworkInfo",
                     "returnType": "void"
                 },
@@ -1644,14 +1661,14 @@
                         }
                     ],
                     "index": 50,
-                    "lineNumber": 215,
+                    "lineNumber": 216,
                     "name": "doNetworkLogin",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 51,
-                    "lineNumber": 216,
+                    "lineNumber": 217,
                     "name": "doDisconnect",
                     "returnType": "void"
                 },
@@ -1664,7 +1681,7 @@
                         }
                     ],
                     "index": 52,
-                    "lineNumber": 217,
+                    "lineNumber": 218,
                     "name": "doNetworkDisconnect",
                     "returnType": "void"
                 },
@@ -1677,7 +1694,7 @@
                         }
                     ],
                     "index": 53,
-                    "lineNumber": 218,
+                    "lineNumber": 219,
                     "name": "doNetworkInvite",
                     "returnType": "void"
                 },
@@ -1690,7 +1707,7 @@
                         }
                     ],
                     "index": 54,
-                    "lineNumber": 219,
+                    "lineNumber": 220,
                     "name": "doNetworkJoin",
                     "returnType": "void"
                 },
@@ -1703,7 +1720,7 @@
                         }
                     ],
                     "index": 55,
-                    "lineNumber": 220,
+                    "lineNumber": 221,
                     "name": "doNetworkAnswer",
                     "returnType": "void"
                 },
@@ -1716,7 +1733,7 @@
                         }
                     ],
                     "index": 56,
-                    "lineNumber": 221,
+                    "lineNumber": 222,
                     "name": "doNetworkSyncNewGame",
                     "returnType": "void"
                 },
@@ -1729,7 +1746,7 @@
                         }
                     ],
                     "index": 57,
-                    "lineNumber": 222,
+                    "lineNumber": 223,
                     "name": "doNetworkNextPlayer",
                     "returnType": "void"
                 },
@@ -1742,7 +1759,7 @@
                         }
                     ],
                     "index": 58,
-                    "lineNumber": 223,
+                    "lineNumber": 224,
                     "name": "doNetworkRemoteGames",
                     "returnType": "void"
                 },
@@ -1759,7 +1776,7 @@
                         }
                     ],
                     "index": 59,
-                    "lineNumber": 224,
+                    "lineNumber": 225,
                     "name": "doNetworkGameResult",
                     "returnType": "void"
                 },
@@ -1772,7 +1789,7 @@
                         }
                     ],
                     "index": 60,
-                    "lineNumber": 225,
+                    "lineNumber": 226,
                     "name": "doNetworkChallengeMove",
                     "returnType": "void"
                 },
@@ -1785,14 +1802,14 @@
                         }
                     ],
                     "index": 61,
-                    "lineNumber": 226,
+                    "lineNumber": 227,
                     "name": "doNetworkChallengeResult",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 62,
-                    "lineNumber": 227,
+                    "lineNumber": 228,
                     "name": "doNetworkSyncChallengeWord",
                     "returnType": "void"
                 },
@@ -1805,7 +1822,7 @@
                         }
                     ],
                     "index": 63,
-                    "lineNumber": 229,
+                    "lineNumber": 230,
                     "name": "doDictionaryLoadingFinished",
                     "returnType": "void"
                 },
@@ -1818,7 +1835,7 @@
                         }
                     ],
                     "index": 64,
-                    "lineNumber": 231,
+                    "lineNumber": 232,
                     "name": "doSelectedMoveChanged",
                     "returnType": "void"
                 },
@@ -1831,7 +1848,7 @@
                         }
                     ],
                     "index": 65,
-                    "lineNumber": 232,
+                    "lineNumber": 233,
                     "name": "setComputeProgress",
                     "returnType": "void"
                 },
@@ -1844,7 +1861,7 @@
                         }
                     ],
                     "index": 66,
-                    "lineNumber": 233,
+                    "lineNumber": 234,
                     "name": "setComputeResults",
                     "returnType": "void"
                 },
@@ -1857,7 +1874,7 @@
                         }
                     ],
                     "index": 67,
-                    "lineNumber": 234,
+                    "lineNumber": 235,
                     "name": "download",
                     "returnType": "void"
                 }

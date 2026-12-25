@@ -137,8 +137,21 @@ RowLayout {
             rightPadding: 4
             height: parent.height
             color: config.myPalette.windowText
-            text: GamePlay.statInfo
             textFormat: Text.RichText
+            text: {
+                if (statType === 0 && GamePlay.rackCounts.length > 0) {
+                    var parts = []
+                    var counts = GamePlay.rackCounts
+                    for (var i = 0; i < counts.length; ++i) {
+                        var col = (i < config.playercolors.count)
+                                  ? config.playercolors.get(i).itemColor
+                                  : config.myPalette.windowText
+                        parts.push("<font color=\"" + col + "\">" + counts[i] + "</font>")
+                    }
+                    return parts.join(",")
+                }
+                return GamePlay.statInfo
+            }
             verticalAlignment: Text.AlignVCenter
         }
         ToolTip {

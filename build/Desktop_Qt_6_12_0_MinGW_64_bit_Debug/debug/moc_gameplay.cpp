@@ -238,6 +238,7 @@ template <> constexpr inline auto GamePlay::qt_create_metaobjectdata<qt_meta_tag
         "lastError",
         "statInfo",
         "statTotal",
+        "rackCounts",
         "m_lPlayerNames",
         "seed",
         "computeProgress",
@@ -669,20 +670,22 @@ template <> constexpr inline auto GamePlay::qt_create_metaobjectdata<qt_meta_tag
         QtMocHelpers::PropertyData<QString>(196, QMetaType::QString, QMC::DefaultPropertyFlags, 19),
         // property 'statTotal'
         QtMocHelpers::PropertyData<QVariantList>(197, 0x80000000 | 29, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 20),
+        // property 'rackCounts'
+        QtMocHelpers::PropertyData<QVariantList>(198, 0x80000000 | 29, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 19),
         // property 'm_lPlayerNames'
-        QtMocHelpers::PropertyData<QStringList>(198, QMetaType::QStringList, QMC::DefaultPropertyFlags, 22),
+        QtMocHelpers::PropertyData<QStringList>(199, QMetaType::QStringList, QMC::DefaultPropertyFlags, 22),
         // property 'seed'
-        QtMocHelpers::PropertyData<QString>(199, QMetaType::QString, QMC::DefaultPropertyFlags, 23),
+        QtMocHelpers::PropertyData<QString>(200, QMetaType::QString, QMC::DefaultPropertyFlags, 23),
         // property 'computeProgress'
-        QtMocHelpers::PropertyData<int>(200, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 16),
+        QtMocHelpers::PropertyData<int>(201, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 16),
         // property 'computeResults'
-        QtMocHelpers::PropertyData<int>(201, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 15),
+        QtMocHelpers::PropertyData<int>(202, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 15),
         // property 'wordCount'
-        QtMocHelpers::PropertyData<int>(202, QMetaType::Int, QMC::DefaultPropertyFlags, 18),
+        QtMocHelpers::PropertyData<int>(203, QMetaType::Int, QMC::DefaultPropertyFlags, 18),
         // property 'isConnected'
-        QtMocHelpers::PropertyData<bool>(203, QMetaType::Bool, QMC::DefaultPropertyFlags, 21),
+        QtMocHelpers::PropertyData<bool>(204, QMetaType::Bool, QMC::DefaultPropertyFlags, 21),
         // property 'isLocalPlayer'
-        QtMocHelpers::PropertyData<bool>(204, QMetaType::Bool, QMC::DefaultPropertyFlags, 25),
+        QtMocHelpers::PropertyData<bool>(205, QMetaType::Bool, QMC::DefaultPropertyFlags, 25),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -966,13 +969,14 @@ void GamePlay::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, vo
         case 23: *reinterpret_cast<QString*>(_v) = _t->getLastError(); break;
         case 24: *reinterpret_cast<QString*>(_v) = _t->getStatInfo(); break;
         case 25: *reinterpret_cast<QVariantList*>(_v) = _t->getStatTotal(); break;
-        case 26: *reinterpret_cast<QStringList*>(_v) = _t->getPlayerNames(); break;
-        case 27: *reinterpret_cast<QString*>(_v) = _t->getSeed(); break;
-        case 28: *reinterpret_cast<int*>(_v) = _t->getComputeProgress(); break;
-        case 29: *reinterpret_cast<int*>(_v) = _t->getcomputeResults(); break;
-        case 30: *reinterpret_cast<int*>(_v) = _t->getWordCount(); break;
-        case 31: *reinterpret_cast<bool*>(_v) = _t->getIsConnected(); break;
-        case 32: *reinterpret_cast<bool*>(_v) = _t->getIsLocalPlayer(); break;
+        case 26: *reinterpret_cast<QVariantList*>(_v) = _t->getRackCounts(); break;
+        case 27: *reinterpret_cast<QStringList*>(_v) = _t->getPlayerNames(); break;
+        case 28: *reinterpret_cast<QString*>(_v) = _t->getSeed(); break;
+        case 29: *reinterpret_cast<int*>(_v) = _t->getComputeProgress(); break;
+        case 30: *reinterpret_cast<int*>(_v) = _t->getcomputeResults(); break;
+        case 31: *reinterpret_cast<int*>(_v) = _t->getWordCount(); break;
+        case 32: *reinterpret_cast<bool*>(_v) = _t->getIsConnected(); break;
+        case 33: *reinterpret_cast<bool*>(_v) = _t->getIsLocalPlayer(); break;
         default: break;
         }
     }
@@ -981,8 +985,8 @@ void GamePlay::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, vo
         switch (_id) {
         case 21: _t->setActiveDimension(*reinterpret_cast<int*>(_v)); break;
         case 22: _t->setActivePosition(*reinterpret_cast<int*>(_v)); break;
-        case 28: _t->setComputeProgress(*reinterpret_cast<int*>(_v)); break;
-        case 29: _t->setComputeResults(*reinterpret_cast<int*>(_v)); break;
+        case 29: _t->setComputeProgress(*reinterpret_cast<int*>(_v)); break;
+        case 30: _t->setComputeResults(*reinterpret_cast<int*>(_v)); break;
         default: break;
         }
     }
@@ -1020,7 +1024,7 @@ int GamePlay::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
             || _c == QMetaObject::RegisterPropertyMetaType) {
         qt_static_metacall(this, _c, _id, _a);
-        _id -= 33;
+        _id -= 34;
     }
     return _id;
 }

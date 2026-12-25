@@ -63,6 +63,7 @@ class GamePlay : public QObject
     Q_PROPERTY(QString lastError READ getLastError NOTIFY lastErrorChanged)
     Q_PROPERTY(QString statInfo READ getStatInfo NOTIFY statInfoChanged)
     Q_PROPERTY(QVariantList statTotal READ getStatTotal NOTIFY statTotalChanged)
+    Q_PROPERTY(QVariantList rackCounts READ getRackCounts NOTIFY statInfoChanged)
     Q_PROPERTY(QStringList m_lPlayerNames READ getPlayerNames NOTIFY playerNamesChanged)
     Q_PROPERTY(QString seed READ getSeed NOTIFY seedChanged)
     //compute move
@@ -279,6 +280,22 @@ private:
             aResult.append(QString::fromStdString((m_pGameCourseModel->getScore(i)).get_str()));
         return aResult;
     }
+
+    QVariantList getRackCounts() const {
+        QVariantList counts;
+        if (m_bIsInitialized && m_lBag.isEmpty()) {
+            for (uint i = 0; i < m_nPlayerCount; ++i) {
+                int c = 0;
+                for (int r = 0; r < m_pRackModel->rackSize(); ++r) {
+                    if (!m_pRackModel->getLetter(r, i).IsEmpty())
+                        ++c;
+                }
+                counts.append(c);
+            }
+        }
+        return counts;
+    }
+
     QString getStatInfoType(const int aType);
     QString getAllStat();
     QString getSeed() const { return (m_nSeed != -1) ? QString::number(m_nSeed) : ""; }
