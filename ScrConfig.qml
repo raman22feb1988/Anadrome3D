@@ -434,11 +434,11 @@ Window {
 
     ListModel {
         id: scrColors
-        dynamicRoles: true
+        // dynamicRoles: true
     }
     ListModel {
         id: scrPlayerColors
-        dynamicRoles: true
+        // dynamicRoles: true
     }
 
     FileDialog {

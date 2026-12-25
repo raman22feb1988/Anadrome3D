@@ -44,7 +44,7 @@ Dialog {
 
     ListModel {
         id: playerNames
-        dynamicRoles: true
+        // dynamicRoles: true
     }
     onAboutToShow: {
         if (!GamePlay.isConnected) {

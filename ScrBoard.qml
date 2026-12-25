@@ -22,11 +22,11 @@ Item {
 
     ListModel {
         id: horizLabelModel
-        dynamicRoles: true
+        // dynamicRoles: true
     }
     ListModel {
         id: vertLabelModel
-        dynamicRoles: true
+        // dynamicRoles: true
     }
     Component.onCompleted: updateLabelsModel(0);
 
