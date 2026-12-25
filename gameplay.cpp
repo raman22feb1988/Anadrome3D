@@ -253,9 +253,13 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
         Letter aLetter;
         aLetter.What = aLetterList[i].toString();
         sChars += aLetter.What;
-        const QString displayChar = replaceLetter.value(aLetter.What, aLetter.What);
-        if (!m_lLetterSetOrder.contains(displayChar))
-            m_lLetterSetOrder.append(displayChar);
+        const auto ucs4 = aLetter.What.toUcs4();
+        for (char32_t cp : ucs4) {
+            const QString ch = QString::fromUcs4(&cp, 1);
+            const QString displayChar = replaceLetter.value(ch, ch);
+            if (!m_lLetterSetOrder.contains(displayChar))
+                m_lLetterSetOrder.append(displayChar);
+        }
         aLetter.Value = aLetterList[i + 1].toInt();
         aLetter.State = LetterState::lsBag;
         for (int j = 0; j < aLetterList[i + 2].toInt(); j++)
@@ -1742,15 +1746,25 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         }
         const QString savedLetterSet = settings.value("letterset").toString();
         m_pDictionary->setLetterSet(savedLetterSet);
-        m_lLetterSetOrder.clear();
-        for (int i = 0; i < savedLetterSet.length(); ++i) {
-            const QString ch = QString(savedLetterSet[i]);
-            const QString displayChar = replaceLetter.value(ch, ch);
-            if (!m_lLetterSetOrder.contains(displayChar))
-                m_lLetterSetOrder.append(displayChar);
-        }
         m_nLetterSet = settings.value("cbLetterSet", -2).toInt(); // -2 = not present in older save files
         m_sLetterSetData = settings.value("cbLetterSetData").toString();
+        m_lLetterSetOrder.clear();
+        if (!savedLetterSet.isEmpty()) {
+            const auto ucs4 = savedLetterSet.toUcs4();
+            for (char32_t cp : ucs4) {
+                const QString ch = QString::fromUcs4(&cp, 1);
+                const QString displayChar = replaceLetter.value(ch, ch);
+                if (!m_lLetterSetOrder.contains(displayChar))
+                    m_lLetterSetOrder.append(displayChar);
+            }
+        } else if (!m_sLetterSetData.isEmpty()) {
+            const QStringList parts = m_sLetterSetData.split(",");
+            for (int i = 0; i + 2 < parts.count(); i += 3) {
+                const QString displayChar = replaceLetter.value(parts[i], parts[i]);
+                if (!m_lLetterSetOrder.contains(displayChar))
+                    m_lLetterSetOrder.append(displayChar);
+            }
+        }
     }
     settings.endGroup();
 
