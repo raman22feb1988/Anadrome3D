@@ -961,8 +961,23 @@ void GamePlay::doCambioSecco()
 QString GamePlay::getStatInfoType(const int aType)
 {
     switch (aType) {
-    case 0:
+    case 0: {
+        if (m_bIsInitialized && m_lBag.isEmpty() && m_nPlayerCount > 0) {
+            QSettings settings(config::ini(), QSettings::IniFormat);
+            QStringList parts;
+            for (uint i = 0; i < m_nPlayerCount; ++i) {
+                int count = 0;
+                for (int r = 0; r < m_pRackModel->rackSize(); ++r) {
+                    if (!m_pRackModel->getLetter(r, i).IsEmpty())
+                        ++count;
+                }
+                const QString color = settings.value(QString("PlayerColors/Color%1").arg(i), "#000000").toString();
+                parts.append(QString("<font color=\"%1\">%2</font>").arg(color).arg(count));
+            }
+            return parts.join(",");
+        }
         return QString::number(m_lBag.count());
+    }
     case 1: {
         QString aResult;
         for (uint i = 0; i < m_nPlayerCount; i++)

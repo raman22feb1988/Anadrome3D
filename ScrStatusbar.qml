@@ -138,6 +138,7 @@ RowLayout {
             height: parent.height
             color: config.myPalette.windowText
             text: GamePlay.statInfo
+            textFormat: Text.RichText
             verticalAlignment: Text.AlignVCenter
         }
         ToolTip {
