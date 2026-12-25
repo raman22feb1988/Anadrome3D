@@ -257,6 +257,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
         if (!m_lLetterSetOrder.contains(displayChar))
             m_lLetterSetOrder.append(displayChar);
         aLetter.Value = aLetterList[i + 1].toInt();
+        aLetter.State = LetterState::lsBag;
         for (int j = 0; j < aLetterList[i + 2].toInt(); j++)
             m_lBag.append(aLetter);
     }
