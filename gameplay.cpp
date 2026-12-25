@@ -437,8 +437,8 @@ void GamePlay::nextPlayer(const bool bIsLoading, const bool bIsGameEnded)
         // Example in nextPlayer():
         m_pMsgModel->addMessage(tr("%1 places %2%3 and receives %4 points.")
                                     .arg(  m_lPlayerNames[m_nCurrentPlayer]
-                                         , aPlacedWord
-                                         , aConnectedWords.isEmpty() ? "" : tr(" and") + " " + aConnectedWords
+                                         , replaceAllLetters(aPlacedWord)
+                                         , aConnectedWords.isEmpty() ? "" : tr(" and") + " " + replaceAllLetters(aConnectedWords)
                                          , QString::fromStdString((m_pMoves.last()->Value()).get_str()))
                                          , static_cast<int>(m_nCurrentPlayer)); // <-- pass int index instead of QString name
 
