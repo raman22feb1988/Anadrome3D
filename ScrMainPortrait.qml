@@ -311,15 +311,22 @@ ColumnLayout {
         }
 
         MouseArea {
-            id: dragArea
+            id: dragHandler
             anchors.fill: parent
-            property bool unlocked: false
-            drag.target: unlocked ? fabButton : null
-            drag.minimumX: 0; drag.maximumX: portraitRoot.width - fabButton.width
-            drag.minimumY: 0; drag.maximumY: portraitRoot.height - fabButton.height
-            onPressAndHold: unlocked = true
-            onClicked: if (!unlocked) fabMenu.popup()
-            onReleased: { if (unlocked) { unlocked = false; saveBtnPos() } }
+            property bool isDragging: false
+            drag.target: isDragging ? actionButton : null
+            drag.minimumX: 0
+            drag.maximumX: portraitRoot.width - actionButton.width
+            drag.minimumY: 0
+            drag.maximumY: portraitRoot.height - actionButton.height
+            onPressAndHold: isDragging = true
+            onClicked: if (!isDragging) contextMenu.popup()
+            onReleased: {
+                if (isDragging) {
+                    isDragging = false
+                    portraitRoot.saveButtonPos()
+                }
+            }
         }
     }
 
