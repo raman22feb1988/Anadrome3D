@@ -5,6 +5,7 @@ import QtQuick.Controls
 RowLayout {
     property int tbHeight: 22
     property string tip: ""
+    property int statType: 0
 
     Connections {
         target: GamePlay
@@ -169,19 +170,28 @@ RowLayout {
                 checkable: true
                 checked: true
                 text: qsTr("Letters left")
-                onTriggered: GamePlay.statInfoType(0)
+                onTriggered: {
+                    statType = 0
+                    GamePlay.statInfoType(0)
+                }
             }
             Action {
                 id: acScore
                 checkable: true
                 text: qsTr("Game score")
-                onTriggered: GamePlay.statInfoType(1)
+                onTriggered: {
+                    statType = 1
+                    GamePlay.statInfoType(1)
+                }
             }
             Action {
                 id: acTime
                 checkable: true
                 text: qsTr("Time left/spent")
-                onTriggered: GamePlay.statInfoType(2)
+                onTriggered: {
+                    statType = 2
+                    GamePlay.statInfoType(2)
+                }
             }
         }
         Menu {
