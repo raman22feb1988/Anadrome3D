@@ -244,17 +244,19 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     m_pRackModel->initialize( m_nPlayerCount, gameConfig["RackSize"].toInt() );
 
     m_lBag.clear();
+    m_lLetterSetOrder.clear();
     QString sChars;
     QVariantList aLetterList = gameConfig["LetterList"].toList();
-    for (int i = 0; i < aLetterList.count(); i+=3) {
+    for (int i = 0; i < aLetterList.count(); i += 3) {
         Letter aLetter;
         aLetter.What = aLetterList[i].toString();
         sChars += aLetter.What;
-        aLetter.Value = aLetterList[i+1].toInt();
-        for (int j=0; j<aLetterList[i+2].toInt(); j++) {
-            aLetter.State = LetterState::lsBag;
+        const QString displayChar = replaceLetter.value(aLetter.What, aLetter.What);
+        if (!m_lLetterSetOrder.contains(displayChar))
+            m_lLetterSetOrder.append(displayChar);
+        aLetter.Value = aLetterList[i + 1].toInt();
+        for (int j = 0; j < aLetterList[i + 2].toInt(); j++)
             m_lBag.append(aLetter);
-        }
     }
     m_pDictionary->setLetterSet(sChars);
 
@@ -1735,7 +1737,15 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
                 m_pDicListModel->doReset();
             }
         }
-        m_pDictionary->setLetterSet(settings.value("letterset").toString());
+        const QString savedLetterSet = settings.value("letterset").toString();
+        m_pDictionary->setLetterSet(savedLetterSet);
+        m_lLetterSetOrder.clear();
+        for (int i = 0; i < savedLetterSet.length(); ++i) {
+            const QString ch = QString(savedLetterSet[i]);
+            const QString displayChar = replaceLetter.value(ch, ch);
+            if (!m_lLetterSetOrder.contains(displayChar))
+                m_lLetterSetOrder.append(displayChar);
+        }
         m_nLetterSet = settings.value("cbLetterSet", -2).toInt(); // -2 = not present in older save files
         m_sLetterSetData = settings.value("cbLetterSetData").toString();
     }
@@ -2062,9 +2072,15 @@ QString GamePlay::getUnseenTiles() const
     }
 
     QStringList keys = counts.keys();
-    std::sort(keys.begin(), keys.end(), [](const QString &a, const QString &b) {
+    std::sort(keys.begin(), keys.end(), [this](const QString &a, const QString &b) {
         if (a == JokerChar) return false;
         if (b == JokerChar) return true;
+        const int idxA = m_lLetterSetOrder.indexOf(a);
+        const int idxB = m_lLetterSetOrder.indexOf(b);
+        if (idxA != -1 && idxB != -1)
+            return idxA < idxB;
+        if (idxA != -1) return true;
+        if (idxB != -1) return false;
         return a < b;
     });
 

@@ -343,6 +343,7 @@ private:
     qint64 m_nSeed = -1;
     int m_nLetterSet = 1;
     QString m_sLetterSetData;
+    QStringList m_lLetterSetOrder;
     int m_nNumberOfJokers = -1;
     int m_nNumberOfRandoms = -1;
     int m_nReadingDirectionLTR = -1; // -1 = not present in older save files, 0 = RTL, 1 = LTR
