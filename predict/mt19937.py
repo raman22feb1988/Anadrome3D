@@ -495,6 +495,11 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
+    if len(args.players) == 1 and args.players[0].isdigit() and int(args.players[0]) >= 1:
+        player_list = [f"Player {i + 1}" for i in range(int(args.players[0]))]
+    else:
+        player_list = args.players
+
     if args.letterset:
         tiles = parse_letterset_tokens(args.letterset)
     elif args.letterset_file:
