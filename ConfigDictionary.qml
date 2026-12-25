@@ -87,13 +87,25 @@ ListView {
             }
         }
     }
-    MessageDialog {
+
+    Dialog {
         id: messageDialog
         title: qsTr("Letter Distribution")
-        text: qsTr("Letter distribution in dictionary does not match the current configuration.");
-        informativeText: qsTr("Do you want to update the letter set?");
-        buttons: MessageDialog.Yes | MessageDialog.No
-        onAccepted: configLetter.setLetterSet( letterDistribution.split(",") )
+        modal: true
+        anchors.centerIn: Overlay.overlay
+        standardButtons: Dialog.Yes | Dialog.No
+        onAccepted: configLetter.setLetterSet(letterDistribution.split(","))
+
+        ColumnLayout {
+            spacing: 6
+            ColorLabel {
+                text: qsTr("Letter distribution in dictionary does not match the current configuration.")
+                font.bold: true
+            }
+            ColorLabel {
+                text: qsTr("Do you want to update the letter set?")
+            }
+        }
     }
 
     Menu {
