@@ -430,7 +430,6 @@ def print_full_draw_sequence(
         print(f"Added random letters ({num_randoms}): {' '.join(added_randoms)}")
     print(f"Full shuffled bag order (1 -> {total_tiles}):")
     print(bag_separator.join(bag))
-'''
     print("-" * 60)
 
     idx = 0
@@ -438,7 +437,7 @@ def print_full_draw_sequence(
         rack = bag[idx : idx + rack_size]
         print(f"Initial Rack [{p}] (draws {idx + 1}..{idx + len(rack)}): {' '.join(rack)}")
         idx += len(rack)
-
+'''
     print("-" * 60)
     print(f"Remaining draw sequence ({total_tiles - idx} tiles):")
     for draw_num in range(idx, total_tiles):
