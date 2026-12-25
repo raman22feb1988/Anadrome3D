@@ -41,11 +41,14 @@ Column {
         clipboardHelper.copy()
     }
 
-    function formatRowText(label, score, digits) {
+    function formatRowText(label, score, digits, suffixOverride = "") {
         // return label + "\t" + score + "\t(" + qsTr("%n digit(s)", "", digits) + ")"
         // return qsTr("%1\t%2\t(%n digit(s))", "", digits).arg(label).arg(score)
         // return label + "\t" + score + "\t(" + digits + (digits === 1 ? qsTr(" digit)") : qsTr(" digits)"))
-        return label + "\t" + score + "\t(" + (digits === 1 ? qsTr("%1 digit") : qsTr("%1 digits")).arg(digits) + ")"
+        var countLabel = suffixOverride !== ""
+                         ? suffixOverride
+                         : (digits === 1 ? qsTr("%1 digit") : qsTr("%1 digits")).arg(digits)
+        return label + "\t" + score + "\t(" + countLabel + ")"
     }
 
     function updateColumnWidths() {
@@ -69,6 +72,7 @@ Column {
             var sc = (GamePlay.statTotal && i < GamePlay.statTotal.length) ? GamePlay.statTotal[i] : "0"
             var d = sc.replace("-", "").length
             lines.push(formatRowText(GamePlay.getPlayerName(i), sc, d))
+            lines.push(formatRowText(unseenBox.labelText, unseenBox.scoreValue, 0, unseenBox.customCountText))
         }
         copyText(lines.join("\n"))
     }
@@ -84,7 +88,9 @@ Column {
         required property string labelText
         required property string scoreValue
         required property string copyRowMenuLabel
+        property string customCountText: ""
         property bool isBold: false
+        property bool alwaysLeftAlign: false
 
         readonly property int digitCount: scoreValue.replace("-", "").length
         readonly property alias nameImplicitWidth: nameText.implicitWidth
@@ -110,7 +116,7 @@ Column {
             }
             MenuItem {
                 text: rowRoot.copyRowMenuLabel
-                onTriggered: root.copyText(root.formatRowText(rowRoot.labelText, rowRoot.scoreValue, rowRoot.digitCount))
+                onTriggered: root.copyText(root.formatRowText(rowRoot.labelText, rowRoot.scoreValue, rowRoot.digitCount, rowRoot.customCountText))
             }
             MenuItem {
                 text: qsTr("Copy all scores")
@@ -248,9 +254,9 @@ Column {
                     width: scoreFlickable.contentWidth
                     readOnly: true
                     selectByMouse: true
-                    horizontalAlignment: (implicitWidth <= scoreFlickable.width)
-                                         ? TextEdit.AlignRight
-                                         : TextEdit.AlignLeft
+                    horizontalAlignment: (rowRoot.alwaysLeftAlign || implicitWidth > scoreFlickable.width)
+                                         ? TextEdit.AlignLeft
+                                         : TextEdit.AlignRight
                     color: config.myPalette.windowText
                     font.bold: rowRoot.isBold
                     text: rowRoot.scoreValue
@@ -268,7 +274,9 @@ Column {
                 color: config.myPalette.windowText
                 font.bold: rowRoot.isBold
                 // text: qsTr("%n digit(s)", "", rowRoot.digitCount)
-                text: rowRoot.digitCount + (rowRoot.digitCount === 1 ? qsTr(" digit") : qsTr(" digits"))
+                text: rowRoot.customCountText !== ""
+                      ? rowRoot.customCountText
+                      : (rowRoot.digitCount + (rowRoot.digitCount === 1 ? qsTr(" digit") : qsTr(" digits")))
                 onImplicitWidthChanged: root.updateColumnWidths()
 
                 Timer {
@@ -333,5 +341,18 @@ Column {
                    : "transparent"
             border.color: config.playercolors.get(index)?.itemColor ?? "transparent"
         }
+    }
+
+    // Unseen tiles row (bag + opponents' racks)
+    ScoreRow {
+        id: unseenBox
+        visible: GamePlay.isInitialized
+        labelText: qsTr("Unseen")
+        scoreValue: GamePlay.unseenTiles
+        copyRowMenuLabel: qsTr("Copy unseen row")
+        customCountText: GamePlay.unseenTileCount + (GamePlay.unseenTileCount === 1 ? qsTr(" tile") : qsTr(" tiles"))
+        color: config.myPalette.alternateBase
+        border.color: config.myPalette.mid
+        alwaysLeftAlign: true
     }
 }

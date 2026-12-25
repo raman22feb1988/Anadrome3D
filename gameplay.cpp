@@ -2011,3 +2011,66 @@ void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize, const QStri
 
     emit applyConfig(configData);
 }
+
+int GamePlay::getUnseenTileCount() const
+{
+    if (!m_bIsInitialized)
+        return 0;
+
+    int total = m_lBag.count();
+    const int viewerPlayer = m_bIsConnected
+                                 ? m_lPlayerNames.indexOf(m_pNetwork->localPlayerName())
+                                 : static_cast<int>(m_nCurrentPlayer);
+
+    for (uint p = 0; p < m_nPlayerCount; ++p) {
+        if (static_cast<int>(p) == viewerPlayer)
+            continue;
+        for (int r = 0; r < m_pRackModel->rackSize(); ++r) {
+            if (!m_pRackModel->getLetter(r, p).IsEmpty())
+                ++total;
+        }
+    }
+    return total;
+}
+
+QString GamePlay::getUnseenTiles() const
+{
+    if (!m_bIsInitialized)
+        return QString();
+
+    QMap<QString, int> counts;
+    auto addTile = [&counts](const Letter &tile) {
+        if (tile.IsEmpty())
+            return;
+        const QString raw = tile.IsJoker ? JokerChar : tile.What;
+        const QString display = replaceLetter.value(raw, raw);
+        counts[display] += 1;
+    };
+
+    for (const Letter &bagTile : m_lBag)
+        addTile(bagTile);
+
+    const int viewerPlayer = m_bIsConnected
+                                 ? m_lPlayerNames.indexOf(m_pNetwork->localPlayerName())
+                                 : static_cast<int>(m_nCurrentPlayer);
+
+    for (uint p = 0; p < m_nPlayerCount; ++p) {
+        if (static_cast<int>(p) == viewerPlayer)
+            continue;
+        for (int r = 0; r < m_pRackModel->rackSize(); ++r)
+            addTile(m_pRackModel->getLetter(r, p));
+    }
+
+    QStringList keys = counts.keys();
+    std::sort(keys.begin(), keys.end(), [](const QString &a, const QString &b) {
+        if (a == JokerChar) return false;
+        if (b == JokerChar) return true;
+        return a < b;
+    });
+
+    QStringList parts;
+    for (const QString &k : keys)
+        parts.append(QString("%1:%2").arg(k).arg(counts.value(k)));
+
+    return parts.join(", ");
+}

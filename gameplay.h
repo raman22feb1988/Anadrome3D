@@ -64,6 +64,8 @@ class GamePlay : public QObject
     Q_PROPERTY(QString statInfo READ getStatInfo NOTIFY statInfoChanged)
     Q_PROPERTY(QVariantList statTotal READ getStatTotal NOTIFY statTotalChanged)
     Q_PROPERTY(QVariantList rackCounts READ getRackCounts NOTIFY statInfoChanged)
+    Q_PROPERTY(QString unseenTiles READ getUnseenTiles NOTIFY statInfoChanged)
+    Q_PROPERTY(int unseenTileCount READ getUnseenTileCount NOTIFY statInfoChanged)
     Q_PROPERTY(QStringList m_lPlayerNames READ getPlayerNames NOTIFY playerNamesChanged)
     Q_PROPERTY(QString seed READ getSeed NOTIFY seedChanged)
     //compute move
@@ -271,6 +273,8 @@ private:
 
     bool getIsConnected() { return m_bIsConnected; }
     bool getIsLocalPlayer() { return (!m_bIsConnected) || (m_pNetwork->localPlayerName() == m_lPlayerNames[m_nCurrentPlayer]); }
+    QString getUnseenTiles() const;
+    int getUnseenTileCount() const;
 
     int m_nStatInfoType = 0;
     QString getStatInfo() { return getStatInfoType(m_nStatInfoType); }
