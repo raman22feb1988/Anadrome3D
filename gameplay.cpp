@@ -165,8 +165,9 @@ void GamePlay::doDownloadFinished(DlType fileType, QString fileName)
         break;
     }
     case DlType::dmLocalization: {
+        const QString activeLang = m_pLocListModel->currentLang();
         m_pLocListModel->updateList();
-        if (!fileName.isEmpty())
+        if (!fileName.isEmpty() && !activeLang.isEmpty() && fileName.startsWith(activeLang))
             localize(fileName);
         break;
     }
