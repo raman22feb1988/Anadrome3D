@@ -5,14 +5,32 @@ import QtQuick.Dialogs // color dialog
 // import Qt.labs.platform
 
 RowLayout {
-    property ListModel pickerColors:({})
+    id: pickerRoot
+    property ListModel pickerColors: ({})
     property int defaultIndex: 1
+
+    TextMetrics {
+        id: maxNameMetrics
+        font: cbColors.font
+        text: {
+            var longest = ""
+            if (pickerRoot.pickerColors && pickerRoot.pickerColors.count > 0) {
+                for (var i = 0; i < pickerRoot.pickerColors.count; i++) {
+                    var name = pickerRoot.pickerColors.get(i).itemName || ""
+                    if (name.length > longest.length)
+                        longest = name
+                }
+            }
+            return longest
+        }
+    }
 
     ColorComboBox {
         id: cbColors
-
         model: pickerColors
-        Layout.preferredWidth: 200
+        Layout.fillWidth: true
+        Layout.minimumWidth: Math.max(200, Math.ceil(maxNameMetrics.advanceWidth + 72))
+        Layout.preferredWidth: Layout.minimumWidth
         Layout.preferredHeight: 28
 
         delegate: Rectangle {

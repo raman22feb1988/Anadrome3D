@@ -408,6 +408,7 @@ GridLayout {
     }
     ColorPicker {
         id: cpColors
+        Layout.preferredWidth: Math.max(cpColors.implicitWidth, cpPlayerColors.implicitWidth, glBonusFields.width)
         pickerColors: config.colors
     }
     ColorLabel {
@@ -418,6 +419,7 @@ GridLayout {
     }
     ColorPicker {
         id: cpPlayerColors
+        Layout.preferredWidth: Math.max(cpColors.implicitWidth, cpPlayerColors.implicitWidth, glBonusFields.width)
         pickerColors: config.playercolors
         defaultIndex: 0
     }
