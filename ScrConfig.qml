@@ -137,7 +137,8 @@ Window {
                        "assets/fd9c8c20-23c4-4a0e-aeaf-0a2b740f5607.png",
                        "assets/d6c9450b-15a5-4144-a137-4fc08bc6c4ff.png",
                        "assets/c747f0c9-a700-4025-96c0-14af353f826f.png",
-                       "assets/12616d88-beb2-4dfd-bf14-80fe9d7d3aec.png"]
+                       "assets/12616d88-beb2-4dfd-bf14-80fe9d7d3aec.png",
+                       ""]
         var cDescription = [qsTr("Starting square"),
                        qsTr("No bonus"),
                        qsTr("Doubles letter value"),
@@ -178,10 +179,11 @@ Window {
                        qsTr("Inverts letter value by subtracting it from 10"),
                        qsTr("Letter value is its place in alphabet (A=1, B=2, ..., Z=26)"),
                        qsTr("Always makes all tiles in its word usable, consumed or not"),
-                       qsTr("Out of bounds")]
+                       qsTr("Out of bounds"),
+                       qsTr("")]
         for (var i = 0; i < cNames.length; i++)
             scrColors.append({
-                                 "itemColor": "#000000",
+                                 "itemColor": Qt.color("#000000"),
                                  "itemName": cNames[i],
                                  // "itemLabel": cLabels[i],
                                  "itemImage": cImages[i],
@@ -191,7 +193,7 @@ Window {
                       "Third player"), qsTr("Fourth player")]
         for (i = 0; i < cNames.length; i++)
             scrPlayerColors.append({
-                                       "itemColor": "#000000",
+                                       "itemColor": Qt.color("#000000"),
                                        "itemName": cNames[i]
                                    })
 
