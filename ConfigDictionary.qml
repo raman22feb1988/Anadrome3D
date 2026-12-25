@@ -90,11 +90,11 @@ ListView {
 
     Dialog {
         id: messageDialog
-        parent: Overlay.overlay
+        parent: configRoot.Overlay.overlay
         title: qsTr("Letter Distribution")
         modal: true
-        x: (parent.width - width) / 2
-        y: (parent.height - height) / 2
+        x: parent ? (parent.width - width) / 2 : 0
+        y: parent ? (parent.height - height) / 2 : 0
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: configLetter.setLetterSet(letterDistribution.split(","))
 
