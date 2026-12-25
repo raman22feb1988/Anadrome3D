@@ -183,7 +183,7 @@ Window {
                        qsTr("")]
         for (var i = 0; i < cNames.length; i++)
             scrColors.append({
-                                 "itemColor": Qt.color("#000000"),
+                                 "itemColor": "#000000",
                                  "itemName": cNames[i],
                                  // "itemLabel": cLabels[i],
                                  "itemImage": cImages[i],
@@ -193,7 +193,7 @@ Window {
                       "Third player"), qsTr("Fourth player")]
         for (i = 0; i < cNames.length; i++)
             scrPlayerColors.append({
-                                       "itemColor": Qt.color("#000000"),
+                                       "itemColor": "#000000",
                                        "itemName": cNames[i]
                                    })
 
@@ -321,8 +321,7 @@ Window {
             #701bc5,#411072,#6adcb6,#1bc58c,#107251,#000000,#ffff00").split(",")
             if (scrColors.count === aColors.length) {
                 for (var i = 0; i < scrColors.count; ++i)
-                    scrColors.setProperty(i, "itemColor",
-                                          Qt.color(aColors[i].trim()))
+                    scrColors.setProperty(i, "itemColor", aColors[i].trim())
             } else
                 console.warn("Unexpected number of colors in configuration")
 
@@ -330,8 +329,7 @@ Window {
                                      "#ff0000,#00ff00,#0000ff,#a77a00").split(",")
             if (scrPlayerColors.count === aColors.length) {
                 for (i = 0; i < scrPlayerColors.count; ++i)
-                    scrPlayerColors.setProperty(i, "itemColor",
-                                                Qt.color(aColors[i].trim()))
+                    scrPlayerColors.setProperty(i, "itemColor", aColors[i].trim())
             } else
                 console.warn("Unexpected number of player colors in configuration")
 

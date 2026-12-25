@@ -131,7 +131,7 @@ RowLayout {
         title: qsTr("Please choose a color")
         selectedColor: rcColorDot.color
         onAccepted: {
-            pickerColors.setProperty(cbColors.currentIndex, "itemColor", colorDialog.selectedColor)
+            pickerColors.setProperty(cbColors.currentIndex, "itemColor", colorDialog.selectedColor.toString())
             rcColorDot.color = colorDialog.selectedColor
         }
     }
