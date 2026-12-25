@@ -1,13 +1,49 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import QtCore
 
 ColumnLayout {
+    id: portraitRoot
     property alias board: board
     property alias messages: messages
     property alias cube: cube
+    property real btnRatioX: -1
+    property real btnRatioY: -1
 
     anchors.fill: parent
+
+    Settings {
+        id: portraitSettings
+        category: "ScrMainPortrait"
+        property alias btnRatioX: portraitRoot.btnRatioX
+        property alias btnRatioY: portraitRoot.btnRatioY
+    }
+
+    function positionButton() {
+        if (portraitRoot.width <= 0 || portraitRoot.height <= 0)
+            return
+        var maxX = Math.max(0, portraitRoot.width - actionButton.width)
+        var maxY = Math.max(0, portraitRoot.height - actionButton.height)
+        if (btnRatioX < 0 || btnRatioY < 0) {
+            actionButton.x = Math.max(0, portraitRoot.width - actionButton.width - 10)
+            actionButton.y = Math.max(0, footerBar.parent.y - actionButton.height / 2)
+        } else {
+            actionButton.x = Math.max(0, Math.min(maxX, btnRatioX * portraitRoot.width))
+            actionButton.y = Math.max(0, Math.min(maxY, btnRatioY * portraitRoot.height))
+        }
+    }
+
+    function saveButtonPos() {
+        if (portraitRoot.width > 0 && portraitRoot.height > 0) {
+            btnRatioX = actionButton.x / portraitRoot.width
+            btnRatioY = actionButton.y / portraitRoot.height
+        }
+    }
+
+    onWidthChanged: positionButton()
+    onHeightChanged: positionButton()
+    Component.onCompleted: Qt.callLater(positionButton)
 
     component LongMenuItem: MenuItem {
         onImplicitWidthChanged: {
@@ -155,13 +191,14 @@ ColumnLayout {
     }
 
     RowLayout {
+        id: footerRow
         Layout.fillWidth: true
         spacing: 4
 
         TabBar {
             id: footerBar
             Layout.fillWidth: true
-            rightPadding: actionButton.width + 14
+            // rightPadding: actionButton.width + 14
             currentIndex: swipeView.currentIndex
             onCurrentIndexChanged:
                 if (currentIndex === 2) messages.newMessage = false
@@ -201,65 +238,88 @@ ColumnLayout {
                 onVisibleChanged: visible ? footerBar.setCurrentIndex(4) : footerBar.setCurrentIndex(0)
             }
         }
+    }
 
-        RoundButton {
-            id: actionButton
-            z: 1
-            implicitWidth: 50
-            implicitHeight: 50
-            Layout.alignment: Qt.AlignRight
-            Layout.topMargin: -50
-            Layout.rightMargin: 10
-            display: AbstractButton.IconOnly
-            icon.width: 32
-            icon.height: 32
-            icon.source: "qrc:///resources/hamburger.png"
-            onPressed: contextMenu.popup()
-            background: Rectangle {
-                anchors.fill: parent
-                radius: width / 2
-                gradient: Gradient {
-                    GradientStop {
-                        position: 1.0
-                        color: "darkgreen"
-                    }
-                    GradientStop {
-                        position: 0.0
-                        color: "limegreen"
-                    }
+    RoundButton {
+        id: actionButton
+        z: 10
+        implicitWidth: 50
+        implicitHeight: 50
+        /* Layout.alignment: Qt.AlignRight
+        Layout.topMargin: -50
+        Layout.rightMargin: 10 */
+        scale: dragHandler.isDragging ? 1.12 : 1.0
+        opacity: dragHandler.isDragging ? 0.85 : 1.0
+        display: AbstractButton.IconOnly
+        icon.width: 32
+        icon.height: 32
+        icon.source: "qrc:///resources/hamburger.png"
+        onPressed: contextMenu.popup()
+        background: Rectangle {
+            anchors.fill: parent
+            radius: width / 2
+            gradient: Gradient {
+                GradientStop {
+                    position: 1.0
+                    color: "darkgreen"
+                }
+                GradientStop {
+                    position: 0.0
+                    color: "limegreen"
                 }
             }
+        }
 
+        Menu {
+            id: contextMenu
+            LongMenuItem { action: acNewGame }
+            LongMenuItem { action: acNextPlayer }
+            LongMenuItem { action: acCambioSecco }
+            LongMenuItem { action: acChallenge }
+            LongMenuItem { action: acComputeMove }
+            MenuSeparator { }
+            LongMenuItem { action: acLoadGame }
+            LongMenuItem { action: acSaveGame }
+            MenuSeparator { }
+            LongMenuItem { action: acDictionary }
+            LongMenuItem { action: acNetwork; icon.source: "" }
+
+            MenuSeparator { }
+            LongMenuItem { action: acConfiguration }
             Menu {
-                id: contextMenu
-                LongMenuItem { action: acNewGame }
-                LongMenuItem { action: acNextPlayer }
-                LongMenuItem { action: acCambioSecco }
-                LongMenuItem { action: acChallenge }
-                LongMenuItem { action: acComputeMove }
-                MenuSeparator { }
-                LongMenuItem { action: acLoadGame }
-                LongMenuItem { action: acSaveGame }
-                MenuSeparator { }
-                LongMenuItem { action: acDictionary }
-                LongMenuItem { action: acNetwork; icon.source: "" }
-
-                MenuSeparator { }
-                LongMenuItem { action: acConfiguration }
-                Menu {
-                    title: qsTr("View Mode")
-                    RadioButton {
-                        action: acAutomaticView
-                        visible: Qt.platform.os === "android"
-                        implicitHeight: Qt.platform.os === "android" ? miLandscapeView.implicitHeight : 0
-                    }
-                    RadioButton { id: miLandscapeView; action: acLandscapeView }
-                    RadioButton { action: acPortraitView }
+                title: qsTr("View Mode")
+                RadioButton {
+                    action: acAutomaticView
+                    visible: Qt.platform.os === "android"
+                    implicitHeight: Qt.platform.os === "android" ? miLandscapeView.implicitHeight : 0
                 }
-                LongMenuItem { action: acAbout }
-                MenuSeparator { }
-                LongMenuItem { action: acExit }
+                RadioButton { id: miLandscapeView; action: acLandscapeView }
+                RadioButton { action: acPortraitView }
             }
+            LongMenuItem {
+                text: qsTr("Reset button position")
+                enabled: portraitRoot.btnRatioX >= 0 || portraitRoot.btnRatioY >= 0
+                onTriggered: {
+                    portraitRoot.btnRatioX = -1
+                    portraitRoot.btnRatioY = -1
+                    portraitRoot.positionButton()
+                }
+            }
+            LongMenuItem { action: acAbout }
+            MenuSeparator { }
+            LongMenuItem { action: acExit }
+        }
+
+        MouseArea {
+            id: dragArea
+            anchors.fill: parent
+            property bool unlocked: false
+            drag.target: unlocked ? fabButton : null
+            drag.minimumX: 0; drag.maximumX: portraitRoot.width - fabButton.width
+            drag.minimumY: 0; drag.maximumY: portraitRoot.height - fabButton.height
+            onPressAndHold: unlocked = true
+            onClicked: if (!unlocked) fabMenu.popup()
+            onReleased: { if (unlocked) { unlocked = false; saveBtnPos() } }
         }
     }
 
