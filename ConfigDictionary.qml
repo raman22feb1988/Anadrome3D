@@ -86,8 +86,9 @@ ListView {
     }
 
     Dialog {
-        id: distPrompt
+        id: messageDialog
         parent: configRoot.contentItem
+        anchors.centerIn: parent
         title: qsTr("Letter Distribution")
         modal: true
         x: parent ? (parent.width - width) / 2 : 0
