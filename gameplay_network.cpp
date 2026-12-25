@@ -289,7 +289,7 @@ void GamePlay::doNetworkChallengeResult(QVariantMap aMsg)
                 m_pGameCourseModel->addBonus(i, -m_nWordCheckPenalty, 0);
                 m_pMsgModel->addMessage(tr("%1 illegitimately challenged the last move and receives a penalty of %2 points.")
                                             .arg(sChallengePlayer,
-                                            m_nWordCheckPenalty));
+                                            QString::number(m_nWordCheckPenalty)));
             } else
                 m_pMsgModel->addMessage(tr("%1 illegitimately challenged the last move.")
                                             .arg(sChallengePlayer));
@@ -305,7 +305,7 @@ void GamePlay::doNetworkChallengeResult(QVariantMap aMsg)
                 m_pGameCourseModel->addBonus(i, m_nWordCheckBonus, 0);
                 m_pMsgModel->addMessage(tr("%1 legitimately challenged the last move and receives a bonus of %2 points.")
                                             .arg(sChallengePlayer,
-                                            m_nWordCheckBonus));
+                                            QString::number(m_nWordCheckBonus)));
             } else
                 m_pMsgModel->addMessage(tr("%1 legitimately challenged the last move.")
                                             .arg(sChallengePlayer));
@@ -578,6 +578,8 @@ void GamePlay::doNetworkInfo(QVariantMap aMsg)
         emit isLocalPlayerChanged();
         //block next player action
         m_bIsRunning = !aMsg["IsGameEnd"].toBool();
+        if (!m_bIsRunning)
+            doGameEnd();
         emit isRunningChanged();
         //start timer
         if (m_bIsRunning)
