@@ -462,7 +462,8 @@ if __name__ == "__main__":
     parser.add_argument("-m", "--shuffle-mode", choices=["mingw", "msvc", "libcxx", "classic"], default="mingw",
                         help="Shuffle algorithm: 'mingw' (GCC/MinGW libstdc++, default), 'msvc' (Windows MSVC STL), "
                         "'libcxx' (Apple Clang / Android NDK libc++) or 'classic' (backward Fisher-Yates)")
-    parser.add_argument("-p", "--players", nargs="+", default=["Player 1", "Player 2"], help="Player names in order")
+    parser.add_argument("-p", "--players", nargs="+", default=["Player 1", "Player 2"],
+                        help="Player names in order, or a player count (e.g. -p 2) (default: Player 1 Player 2)")
     parser.add_argument("-s", "--rack-size", type=int, default=7, help="Number of tiles per rack (default: 7)")
     parser.add_argument("-n", "--random-letters", type=int, default=0,
                         help="Number of random letters added from bag (NumberOfRandomLetters, default: 0)")
