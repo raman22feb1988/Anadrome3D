@@ -169,10 +169,20 @@ void dictionary::doLoad(QString fileName, QString categories)
         }; // while in file
         inputFile.close();
 
-#ifdef doSort
+        if (!std::is_sorted(m_Words.cbegin(), m_Words.cend(),
+                            [](const dicEntry &a, const dicEntry &b) {
+                                return QString::compare(a.word, b.word) < 0;
+                            })) {
+            std::sort(m_Words.begin(), m_Words.end(),
+                      [](const dicEntry &a, const dicEntry &b) {
+                          return QString::compare(a.word, b.word) < 0;
+                      });
+        }
+
+/* #ifdef doSort
         // the dictionary should be properly sorted in first place as it takes a couple of seconds here
         std::sort(m_Words.begin(), m_Words.end(), sortByWords);
-        //save word list to replace dic content
+        //save word list to replace dictionary content
         QFile aFile("test.txt");
         if (aFile.open(QIODevice::WriteOnly)) {
             QTextStream aOut(&aFile);
@@ -190,7 +200,7 @@ void dictionary::doLoad(QString fileName, QString categories)
             }
         }
         aFile.close();
-#endif
+#endif */
         emit onProgress(0);
 
         std::sort(m_CategoryNames.begin(), m_CategoryNames.end(), [](const catInfo &a, const catInfo &b) {
