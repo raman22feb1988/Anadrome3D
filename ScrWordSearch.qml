@@ -82,9 +82,8 @@ Dialog {
                     editable: true
                     from: Math.min(to, 1) // 0 if dictionary is empty, otherwise 1
                     to: GamePlay.wordCount
-                    validator: IntValidator {
-                        bottom: dicIndex.from
-                        top: dicIndex.to
+                    validator: RegularExpressionValidator {
+                        regularExpression: /[0-9]*/
                     }
                     valueFromText: function(text, locale) {
                         var trimmed = text.trim()
