@@ -259,4 +259,3 @@ QVariantMap dictionarymodel::get(int index) const
     }
     return data;
 }
-

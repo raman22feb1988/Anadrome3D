@@ -3,7 +3,6 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 ColumnLayout {
-
     property alias board: board
     property alias cube: cube
     property alias messages: messages

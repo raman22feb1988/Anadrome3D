@@ -3,7 +3,7 @@ import QtQuick.Templates as T
 
 // needed for dark mode on Android
 T.Label {
-    property var bgcolor: "" // for lists with highlighting; must not be "transparent"
+    property string bgcolor: "" // for lists with highlighting; must not be "transparent"
 
     function isDark(aColor) {
         var temp = Qt.darker(aColor, 1) //Force conversion to color QML type object

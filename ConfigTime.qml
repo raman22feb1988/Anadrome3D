@@ -3,7 +3,6 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 GridLayout {
-
     columns: 3
     columnSpacing: 8
     rowSpacing: 8
@@ -217,5 +216,4 @@ GridLayout {
         }
         InfoTip { tiptext: qsTr("If checked the game result will be set to zero after the last timeout") }
     }
-
 }

@@ -178,4 +178,3 @@ void network::doReadyRead()
     qDebug() << "received" << aLastMessage["MessageType"].toString() << "from" << aLastMessage["Sender"].toString();
 #endif
 }
-

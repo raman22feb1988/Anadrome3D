@@ -187,5 +187,4 @@ ListView {
             onPressed: if (actionButton.isActive) acLoadLocalization.trigger()
         }
     }
-
 }

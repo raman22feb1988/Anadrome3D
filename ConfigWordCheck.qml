@@ -3,7 +3,6 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 GridLayout {
-
     columns: 2
     columnSpacing: 8
     rowSpacing: 8
@@ -180,5 +179,4 @@ GridLayout {
             tiptext: qsTr("Enable this option to allow scrambled letters like SCRABBLE -> CLABBERS\nThis option is not yet implemented")
         }
     }
-
 }

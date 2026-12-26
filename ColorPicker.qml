@@ -135,6 +135,4 @@ RowLayout {
             // rcColorDot.color = colorDialog.selectedColor
         }
     }
-
 }
-

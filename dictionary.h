@@ -92,4 +92,3 @@ private:
     //eg. 100="Foo" returns 100 but false for "Fo"
     void doLoad(QString fileName, QString categories);
 };
-

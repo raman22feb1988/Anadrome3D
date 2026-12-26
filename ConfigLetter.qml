@@ -4,7 +4,6 @@ import QtQuick.Layouts
 import Qt.labs.qmlmodels
 
 GridLayout {
-
     property alias cbLetterSet: cbLetterSet
     property alias sbJoker: sbJoker
     property alias sbPieces: sbPieces

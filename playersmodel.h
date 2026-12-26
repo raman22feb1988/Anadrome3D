@@ -74,4 +74,3 @@ private:
 
     void updateTree(); //create root nodes for games and makes resp. players children of it
 };
-

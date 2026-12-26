@@ -97,4 +97,3 @@ private:
     QByteArray m_aData;
     bool m_bIsConnected;
 };
-

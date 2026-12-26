@@ -333,5 +333,4 @@ ListView {
             onClicked: if (actionButton.isActive) acLoadDictionary.trigger()
         }
     }
-
 }

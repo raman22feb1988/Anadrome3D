@@ -4,7 +4,6 @@ import QtQuick.Layouts
 import QtQuick3D
 
 Item {
-
     TextMetrics {
         id: textMetrics
         text: "10" //avoid jumping UI when label goes from one to two digits
