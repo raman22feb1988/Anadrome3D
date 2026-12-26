@@ -1,9 +1,23 @@
 #include "board.h"
+#include "configpath.h"
+#include <QSettings>
 
 board::board()
 {
-    //initialize with 2D Classic distribution
-    const int ft[255] =
+    QSettings settings(config::ini(), QSettings::IniFormat);
+    const QVariantList savedBoard = settings.value("config/board").toList();
+    const bool savedIs3D = settings.value("config/3D", false).toBool();
+    const int count = savedBoard.count();
+    const int dim = savedIs3D ? qRound(std::cbrt(count)) : qRound(std::sqrt(count));
+    const int expected = savedIs3D ? (dim * dim * dim) : (dim * dim);
+
+    if (dim >= 2 && count == expected) {
+        initialize(savedBoard, savedIs3D);
+        return;
+    }
+
+    // Fallback: initialize with 2D Classic distribution
+    const int ft[225] = // keep existing ft[225] fallback unchanged
     {6,1,1,2,1,1,1,6,1,1,1,2,1,1,6,
      1,5,1,1,1,3,1,1,1,3,1,1,1,5,1,
      1,1,5,1,1,1,2,1,2,1,1,1,5,1,1,
