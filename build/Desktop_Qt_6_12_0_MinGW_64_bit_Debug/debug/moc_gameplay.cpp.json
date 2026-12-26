@@ -6,14 +6,14 @@
             "methods": [
                 {
                     "access": "public",
-                    "index": 68,
+                    "index": 69,
                     "lineNumber": 119,
                     "name": "checkForUpdates",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 69,
+                    "index": 70,
                     "lineNumber": 120,
                     "name": "runDemo",
                     "returnType": "void"
@@ -26,7 +26,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 70,
+                    "index": 71,
                     "lineNumber": 122,
                     "name": "localize",
                     "returnType": "void"
@@ -39,7 +39,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 71,
+                    "index": 72,
                     "lineNumber": 123,
                     "name": "deleteLocFile",
                     "returnType": "bool"
@@ -68,14 +68,14 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 72,
+                    "index": 73,
                     "lineNumber": 124,
                     "name": "connect",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 73,
+                    "index": 74,
                     "lineNumber": 125,
                     "name": "disconnect",
                     "returnType": "void"
@@ -88,7 +88,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 74,
+                    "index": 75,
                     "lineNumber": 126,
                     "name": "chat",
                     "returnType": "void"
@@ -101,14 +101,14 @@
                             "type": "uint"
                         }
                     ],
-                    "index": 75,
+                    "index": 76,
                     "lineNumber": 128,
                     "name": "canDrop",
                     "returnType": "bool"
                 },
                 {
                     "access": "public",
-                    "index": 76,
+                    "index": 77,
                     "lineNumber": 129,
                     "name": "canDrag",
                     "returnType": "bool"
@@ -121,14 +121,14 @@
                             "type": "uint"
                         }
                     ],
-                    "index": 77,
+                    "index": 78,
                     "lineNumber": 130,
                     "name": "exchangeLetter",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 78,
+                    "index": 79,
                     "lineNumber": 131,
                     "name": "getLastError",
                     "returnType": "QString"
@@ -141,7 +141,7 @@
                             "type": "int"
                         }
                     ],
-                    "index": 79,
+                    "index": 80,
                     "lineNumber": 132,
                     "name": "getPlayerName",
                     "returnType": "QString"
@@ -158,7 +158,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 80,
+                    "index": 81,
                     "lineNumber": 133,
                     "name": "addMessage",
                     "returnType": "void"
@@ -171,7 +171,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 81,
+                    "index": 82,
                     "isCloned": true,
                     "lineNumber": 133,
                     "name": "addMessage",
@@ -189,7 +189,7 @@
                             "type": "QVariantMap"
                         }
                     ],
-                    "index": 82,
+                    "index": 83,
                     "lineNumber": 135,
                     "name": "saveConfig",
                     "returnType": "void"
@@ -202,7 +202,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 83,
+                    "index": 84,
                     "lineNumber": 136,
                     "name": "loadConfig",
                     "returnType": "QVariantMap"
@@ -219,7 +219,7 @@
                             "type": "bool"
                         }
                     ],
-                    "index": 84,
+                    "index": 85,
                     "lineNumber": 137,
                     "name": "saveGame",
                     "returnType": "void"
@@ -232,7 +232,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 85,
+                    "index": 86,
                     "isCloned": true,
                     "lineNumber": 137,
                     "name": "saveGame",
@@ -250,7 +250,7 @@
                             "type": "bool"
                         }
                     ],
-                    "index": 86,
+                    "index": 87,
                     "lineNumber": 138,
                     "name": "loadGame",
                     "returnType": "void"
@@ -263,7 +263,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 87,
+                    "index": 88,
                     "isCloned": true,
                     "lineNumber": 138,
                     "name": "loadGame",
@@ -271,7 +271,7 @@
                 },
                 {
                     "access": "public",
-                    "index": 88,
+                    "index": 89,
                     "lineNumber": 139,
                     "name": "getRemoteGames",
                     "returnType": "void"
@@ -284,7 +284,7 @@
                             "type": "int"
                         }
                     ],
-                    "index": 89,
+                    "index": 90,
                     "lineNumber": 143,
                     "name": "loadRemoteGame",
                     "returnType": "void"
@@ -301,7 +301,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 90,
+                    "index": 91,
                     "lineNumber": 148,
                     "name": "loadDictionary",
                     "returnType": "void"
@@ -314,7 +314,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 91,
+                    "index": 92,
                     "lineNumber": 149,
                     "name": "deleteDictionary",
                     "returnType": "void"
@@ -335,7 +335,7 @@
                             "type": "bool"
                         }
                     ],
-                    "index": 92,
+                    "index": 93,
                     "lineNumber": 150,
                     "name": "setCategoryChecked",
                     "returnType": "void"
@@ -352,7 +352,7 @@
                             "type": "bool"
                         }
                     ],
-                    "index": 93,
+                    "index": 94,
                     "isCloned": true,
                     "lineNumber": 150,
                     "name": "setCategoryChecked",
@@ -366,7 +366,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 94,
+                    "index": 95,
                     "isConst": true,
                     "lineNumber": 153,
                     "name": "getCategoryChecked",
@@ -374,7 +374,7 @@
                 },
                 {
                     "access": "public",
-                    "index": 95,
+                    "index": 96,
                     "lineNumber": 155,
                     "name": "computeMove",
                     "returnType": "void"
@@ -387,7 +387,7 @@
                             "type": "int"
                         }
                     ],
-                    "index": 96,
+                    "index": 97,
                     "lineNumber": 156,
                     "name": "placeBestMove",
                     "returnType": "void"
@@ -400,7 +400,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 97,
+                    "index": 98,
                     "lineNumber": 158,
                     "name": "getVariation",
                     "returnType": "QStringList"
@@ -413,7 +413,7 @@
                             "type": "int"
                         }
                     ],
-                    "index": 98,
+                    "index": 99,
                     "lineNumber": 159,
                     "name": "wordByIndex",
                     "returnType": "QVariantMap"
@@ -426,7 +426,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 99,
+                    "index": 100,
                     "lineNumber": 160,
                     "name": "indexByWord",
                     "returnType": "int"
@@ -439,7 +439,7 @@
                             "type": "int"
                         }
                     ],
-                    "index": 100,
+                    "index": 101,
                     "lineNumber": 161,
                     "name": "getMeaningAt",
                     "returnType": "QString"
@@ -452,28 +452,28 @@
                             "type": "int"
                         }
                     ],
-                    "index": 101,
+                    "index": 102,
                     "lineNumber": 163,
                     "name": "statInfoType",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 102,
+                    "index": 103,
                     "lineNumber": 164,
                     "name": "allStat",
                     "returnType": "QString"
                 },
                 {
                     "access": "public",
-                    "index": 103,
+                    "index": 104,
                     "lineNumber": 165,
                     "name": "version",
                     "returnType": "QString"
                 },
                 {
                     "access": "public",
-                    "index": 104,
+                    "index": 105,
                     "lineNumber": 166,
                     "name": "config",
                     "returnType": "QString"
@@ -486,14 +486,14 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 105,
+                    "index": 106,
                     "lineNumber": 167,
                     "name": "replaceDigraph",
                     "returnType": "QString"
                 },
                 {
                     "access": "public",
-                    "index": 106,
+                    "index": 107,
                     "lineNumber": 169,
                     "name": "networkName",
                     "returnType": "QString"
@@ -506,7 +506,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 107,
+                    "index": 108,
                     "lineNumber": 170,
                     "name": "doInvite",
                     "returnType": "void"
@@ -519,14 +519,14 @@
                             "type": "bool"
                         }
                     ],
-                    "index": 108,
+                    "index": 109,
                     "lineNumber": 171,
                     "name": "setOpenForGames",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 109,
+                    "index": 110,
                     "lineNumber": 172,
                     "name": "doLeave",
                     "returnType": "void"
@@ -539,35 +539,35 @@
                             "type": "QVariantMap"
                         }
                     ],
-                    "index": 110,
+                    "index": 111,
                     "lineNumber": 173,
                     "name": "syncNewGame",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 111,
+                    "index": 112,
                     "lineNumber": 174,
                     "name": "rejectNewGame",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 112,
+                    "index": 113,
                     "lineNumber": 175,
                     "name": "syncNextPlayer",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 113,
+                    "index": 114,
                     "lineNumber": 176,
                     "name": "syncChallengeWord",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 114,
+                    "index": 115,
                     "lineNumber": 177,
                     "name": "syncCambioSecco",
                     "returnType": "void"
@@ -1461,7 +1461,7 @@
                         }
                     ],
                     "index": 32,
-                    "lineNumber": 240,
+                    "lineNumber": 241,
                     "name": "onSend",
                     "returnType": "void"
                 }
@@ -1634,6 +1634,23 @@
                     "returnType": "void"
                 },
                 {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fieldTypeArray",
+                            "type": "QVariantList"
+                        },
+                        {
+                            "name": "is3D",
+                            "type": "bool"
+                        }
+                    ],
+                    "index": 45,
+                    "lineNumber": 205,
+                    "name": "initBoard",
+                    "returnType": "void"
+                },
+                {
                     "access": "private",
                     "arguments": [
                         {
@@ -1641,22 +1658,22 @@
                             "type": "GamePlay::PollType"
                         }
                     ],
-                    "index": 45,
-                    "lineNumber": 211,
-                    "name": "startPoll",
-                    "returnType": "void"
-                },
-                {
-                    "access": "private",
                     "index": 46,
                     "lineNumber": 212,
-                    "name": "endPoll",
+                    "name": "startPoll",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
                     "index": 47,
                     "lineNumber": 213,
+                    "name": "endPoll",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "index": 48,
+                    "lineNumber": 214,
                     "name": "endChallenge",
                     "returnType": "void"
                 },
@@ -1668,22 +1685,9 @@
                             "type": "QAbstractSocket::SocketError"
                         }
                     ],
-                    "index": 48,
-                    "lineNumber": 216,
-                    "name": "doNetworkError",
-                    "returnType": "void"
-                },
-                {
-                    "access": "public",
-                    "arguments": [
-                        {
-                            "name": "aMsg",
-                            "type": "QVariantMap"
-                        }
-                    ],
                     "index": 49,
                     "lineNumber": 217,
-                    "name": "doNetworkInfo",
+                    "name": "doNetworkError",
                     "returnType": "void"
                 },
                 {
@@ -1696,13 +1700,26 @@
                     ],
                     "index": 50,
                     "lineNumber": 218,
+                    "name": "doNetworkInfo",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "aMsg",
+                            "type": "QVariantMap"
+                        }
+                    ],
+                    "index": 51,
+                    "lineNumber": 219,
                     "name": "doNetworkLogin",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 51,
-                    "lineNumber": 219,
+                    "index": 52,
+                    "lineNumber": 220,
                     "name": "doDisconnect",
                     "returnType": "void"
                 },
@@ -1714,22 +1731,9 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 52,
-                    "lineNumber": 220,
-                    "name": "doNetworkDisconnect",
-                    "returnType": "void"
-                },
-                {
-                    "access": "public",
-                    "arguments": [
-                        {
-                            "name": "aMsg",
-                            "type": "QVariantMap"
-                        }
-                    ],
                     "index": 53,
                     "lineNumber": 221,
-                    "name": "doNetworkInvite",
+                    "name": "doNetworkDisconnect",
                     "returnType": "void"
                 },
                 {
@@ -1742,7 +1746,7 @@
                     ],
                     "index": 54,
                     "lineNumber": 222,
-                    "name": "doNetworkJoin",
+                    "name": "doNetworkInvite",
                     "returnType": "void"
                 },
                 {
@@ -1755,7 +1759,7 @@
                     ],
                     "index": 55,
                     "lineNumber": 223,
-                    "name": "doNetworkAnswer",
+                    "name": "doNetworkJoin",
                     "returnType": "void"
                 },
                 {
@@ -1768,7 +1772,7 @@
                     ],
                     "index": 56,
                     "lineNumber": 224,
-                    "name": "doNetworkSyncNewGame",
+                    "name": "doNetworkAnswer",
                     "returnType": "void"
                 },
                 {
@@ -1781,7 +1785,7 @@
                     ],
                     "index": 57,
                     "lineNumber": 225,
-                    "name": "doNetworkNextPlayer",
+                    "name": "doNetworkSyncNewGame",
                     "returnType": "void"
                 },
                 {
@@ -1794,6 +1798,19 @@
                     ],
                     "index": 58,
                     "lineNumber": 226,
+                    "name": "doNetworkNextPlayer",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "aMsg",
+                            "type": "QVariantMap"
+                        }
+                    ],
+                    "index": 59,
+                    "lineNumber": 227,
                     "name": "doNetworkRemoteGames",
                     "returnType": "void"
                 },
@@ -1809,8 +1826,8 @@
                             "type": "int"
                         }
                     ],
-                    "index": 59,
-                    "lineNumber": 227,
+                    "index": 60,
+                    "lineNumber": 228,
                     "name": "doNetworkGameResult",
                     "returnType": "void"
                 },
@@ -1822,8 +1839,8 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 60,
-                    "lineNumber": 228,
+                    "index": 61,
+                    "lineNumber": 229,
                     "name": "doNetworkChallengeMove",
                     "returnType": "void"
                 },
@@ -1835,15 +1852,15 @@
                             "type": "QVariantMap"
                         }
                     ],
-                    "index": 61,
-                    "lineNumber": 229,
+                    "index": 62,
+                    "lineNumber": 230,
                     "name": "doNetworkChallengeResult",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 62,
-                    "lineNumber": 230,
+                    "index": 63,
+                    "lineNumber": 231,
                     "name": "doNetworkSyncChallengeWord",
                     "returnType": "void"
                 },
@@ -1855,8 +1872,8 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 63,
-                    "lineNumber": 232,
+                    "index": 64,
+                    "lineNumber": 233,
                     "name": "doDictionaryLoadingFinished",
                     "returnType": "void"
                 },
@@ -1868,8 +1885,8 @@
                             "type": "int"
                         }
                     ],
-                    "index": 64,
-                    "lineNumber": 234,
+                    "index": 65,
+                    "lineNumber": 235,
                     "name": "doSelectedMoveChanged",
                     "returnType": "void"
                 },
@@ -1881,8 +1898,8 @@
                             "type": "int"
                         }
                     ],
-                    "index": 65,
-                    "lineNumber": 235,
+                    "index": 66,
+                    "lineNumber": 236,
                     "name": "setComputeProgress",
                     "returnType": "void"
                 },
@@ -1894,8 +1911,8 @@
                             "type": "int"
                         }
                     ],
-                    "index": 66,
-                    "lineNumber": 236,
+                    "index": 67,
+                    "lineNumber": 237,
                     "name": "setComputeResults",
                     "returnType": "void"
                 },
@@ -1907,8 +1924,8 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 67,
-                    "lineNumber": 237,
+                    "index": 68,
+                    "lineNumber": 238,
                     "name": "download",
                     "returnType": "void"
                 }

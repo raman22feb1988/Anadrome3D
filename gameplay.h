@@ -202,6 +202,7 @@ public slots:
     void jokerLetter(const uint boardIndex, const QString aWhat);
     void doCambioSecco();
     void doDownloadFinished(DlType fileType, QString fileName);
+    void initBoard(const QVariantList &fieldTypeArray, bool is3D);
 
 private:
     enum PollType {ptNone, ptNewGame, ptNextPlayer, ptChallenge};

@@ -314,6 +314,8 @@ Window {
             else
                 configBoard.sbSize.value = Math.round(Math.cbrt(
                                                           config.board.length))
+            if (!GamePlay.isInitialized)
+                GamePlay.initBoard(board, configBoard.rb3D.checked)
             var defaultBoardPalette = "#c0c0c0,#a3a3a3,#6ab6dc,#1b8cc5,#105172,#dc6ad3,#c51bb7,
             #72106a,#6adc6a,#1bc51b,#1b1bc5,#107210,#6a6adc,#101072,#7d7d7d,#dc6a6a,#c51b1b,
             #721010,#dcdc6a,#c5c51b,#727210,#363636,#eec9a5,#eeeea5,#c9eea5,#a5eea5,#a5eec9,

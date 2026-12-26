@@ -2135,3 +2135,21 @@ QString GamePlay::getUnseenTiles() const
 
     return parts.join(", ");
 }
+
+void GamePlay::initBoard(const QVariantList &fieldTypeArray, bool is3D)
+{
+    if (m_bIsInitialized || fieldTypeArray.isEmpty())
+        return;
+    const int count = fieldTypeArray.count();
+    const int dim = is3D ? qRound(std::cbrt(count)) : qRound(std::sqrt(count));
+    const int expected = is3D ? (dim * dim * dim) : (dim * dim);
+    if (dim < 2 || count != expected)
+        return;
+
+    m_pBoard->initialize(fieldTypeArray, is3D);
+    m_pBoardModel->reset();
+    if (is3D)
+        m_pCubeModel->updateSquare();
+    emit boardSizeChanged();
+    emit is3DChanged();
+}

@@ -433,6 +433,7 @@ Item {
     Connections {
         target: GamePlay
         function onBoardSizeChanged() {
+            updateLabelsModel(0)
             updateFieldSize()
         }
         function onNumberOfPlayersChanged() {
