@@ -96,6 +96,18 @@ Dialog {
                         return Math.max(dicIndex.from, Math.min(dicIndex.to, Math.round(num)))
                     }
                     onValueChanged: if (value > 0) dicEntry = GamePlay.wordByIndex(value - 1)
+
+                    Connections {
+                        target: dicIndex.contentItem
+                        function onTextEdited() {
+                            var raw = dicIndex.contentItem.text.replace(/[^0-9]/g, "")
+                            var num = raw === "" ? dicIndex.from : parseInt(raw, 10)
+                            var clamped = Math.max(dicIndex.from, Math.min(dicIndex.to, num))
+                            dicIndex.value = clamped
+                            if (dicIndex.contentItem.text !== String(clamped))
+                                dicIndex.contentItem.text = String(clamped)
+                        }
+                    }
                 }
 
                 Label {
