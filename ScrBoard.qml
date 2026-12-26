@@ -227,16 +227,16 @@ Item {
                                 rackItem.y = p.y - fieldSize / 2
                                 rackItem.z = Infinity
                                 drag.target = rackItem
-                                rackItem.Drag.active = true
+                                rackItem.manualDrag = true
                             }
-                         }
-                     }
-                 }
+                        }
+                    }
+                }
                 onReleased: (mouse) => {
                     if ((mouse.button === Qt.LeftButton) && rackItem) {
                         drag.target = null
                         rackItem.maRack.released(mouse)
-                        rackItem.Drag.active = false
+                        rackItem.manualDrag = false
                         rackItem.activeDropTarget = null
                         rackItem.dragAccept = false
                         rackItem = null
@@ -269,16 +269,41 @@ Item {
             pieceIsRandom: isRandom
             property bool dragAccept: false
             property var activeDropTarget: null
+            property bool manualDrag: false
             property bool hasDragOrigin: false
             property point dragStartedAt: Qt.point(0, 0)
-            Drag.active: maRack.drag.active
+
+            Drag.active: maRack.drag.active || manualDrag
             Drag.keys: "scrPiece"
+
+            onVisibleChanged: {
+                if (visible && !maRack.drag.active && !manualDrag) {
+                    x = rackIndex * (fieldSize + 1)
+                    y = 0
+                }
+            }
+
             DropArea {
+                id: rackDropArea
                 keys: "scrPiece"
                 anchors.fill: parent
-                onEntered: (drag) => { drag.source.dragAccept = true }
-                onExited: drag.source.dragAccept = false
-                onDropped: (drag) => GamePlay.dropLetterRack(drag.source.rackIndex, index)
+                onEntered: (drag)=> {
+                    drag.source.activeDropTarget = rackDropArea
+                    drag.source.dragAccept = true
+                }
+                onExited: (drag)=> {
+                    if (drag && drag.source && drag.source.activeDropTarget === rackDropArea) {
+                        drag.source.dragAccept = false
+                        drag.source.activeDropTarget = null
+                    }
+                }
+                onDropped: (drag)=> {
+                    drag.source.dragAccept = false
+                    drag.source.activeDropTarget = null
+                    drag.source.x = drag.source.dragStartedAt.x
+                    drag.source.y = drag.source.dragStartedAt.y
+                    GamePlay.dropLetterRack(drag.source.rackIndex, index)
+                }
             }
 
             MouseArea {
@@ -406,6 +431,16 @@ Item {
         }
         function onNumberOfPlayersChanged() {
             updateFieldSize()
+        }
+        function onCurrentMoveChanged() {
+            for (var i = 0; i < rackList.count; ++i) {
+                var item = rackList.itemAtIndex(i)
+                if (item) {
+                    item.manualDrag = false
+                    item.x = i * (fieldSize + 1)
+                    item.y = 0
+                }
+            }
         }
     }
 }
