@@ -257,7 +257,7 @@ void computeWord::run()
         sRack += m_pRack->getLetter(i).What;
 
     QVector<Letter> initialRack;
-    // initialRack.reserve(m_pRack->rackSize());
+    initialRack.reserve(m_pRack->rackSize());
     for (int slot = 0; slot < m_pRack->rackSize(); ++slot)
         initialRack.append(m_pRack->getLetter(slot));
 

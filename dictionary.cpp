@@ -1,12 +1,11 @@
 #include "dictionary.h"
 #include "letter.h" //jokerchar
-
 #include "configpath.h"
 
 #include <QMessageBox>
-
 #include <QThread>
 #include <QtConcurrent>
+#include <QSet>
 
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
 #include <QDebug>
@@ -59,11 +58,13 @@ void dictionary::doLoad(QString fileName, QString categories)
     bool bHasStandardCategory = false;
     double readSize = 0;
     double totSize = inputFile.size();
+    int lastPct = -1;
 
     if (inputFile.open(QIODevice::ReadOnly))
     {
         //clear previous data
         doClear();
+        m_Words.reserve(qMax<qsizetype>(1024, static_cast<qsizetype>(totSize / 12)));
         m_sFileName = fileName;
         QTextStream in(&inputFile);
         QString sKey="";
@@ -77,65 +78,95 @@ void dictionary::doLoad(QString fileName, QString categories)
         {
             sLine = in.readLine();
             readSize += sLine.length();
-            emit onProgress( round( (readSize/totSize)*100) );
+            const int pct = totSize > 0 ? static_cast<int>(qRound((readSize / totSize) * 100.0)) : 0;
+            if (pct != lastPct) {
+                lastPct = pct;
+                emit onProgress(pct);
+            }
 
-            if (sLine == "[Header]")
-                aSection=scHeader;
-            else if (sLine == "[Categories]")
-                aSection=scCategory;
-            else if (sLine == "[Replace]")
-                aSection=scReplace;
-            else if (sLine == "[Words]")
-                aSection=scWords;
-            else
-                switch (aSection) {
-                case scHeader:
-                    //name of the (pseudo) standard category;
-                    // will be disabled and always enabled
-                    if (sLine.startsWith("StandardCategory")) {
-                        catInfo aCatInfo;
-                        nEqual = sLine.indexOf("=");
-                        aCatInfo.value = 0;
-                        aCatInfo.name = sLine.last(sLine.length()-nEqual-1);
-                        aCatInfo.enabled = true;
-                        m_CategoryNames.insert(0, aCatInfo);
-                        bHasStandardCategory = true;
-                    }
-                    if (sLine.startsWith("Key")) {
-                        nEqual = sLine.indexOf("=");
-                        sKey = sLine.last(sLine.length()-nEqual-1);
-                    }
-                    break;
-                case scCategory: {
+            if (!sLine.isEmpty() && sLine[0] == u'[') {
+                if (sLine == u"[Header]") {
+                    aSection = scHeader;
+                    continue;
+                }
+                if (sLine == u"[Categories]") {
+                    aSection = scCategory;
+                    continue;
+                }
+                if (sLine == u"[Replace]") {
+                    aSection = scReplace;
+                    continue;
+                }
+                if (sLine == u"[Words]") {
+                    aSection = scWords;
+                    continue;
+                }
+            }
+
+            switch (aSection) {
+            case scHeader:
+                // name of the (pseudo) standard category;
+                // will be disabled and always enabled
+                if (sLine.startsWith(u"StandardCategory")) {
                     catInfo aCatInfo;
-                    nEqual = sLine.indexOf("=");
-                    aCatInfo.value = sLine.first(nEqual).toInt();
-                    aCatInfo.name = sLine.last(sLine.length()-nEqual-1);
+                    nEqual = sLine.indexOf(u'=');
+                    aCatInfo.value = 0;
+                    aCatInfo.name = sLine.mid(nEqual + 1);
+                    aCatInfo.enabled = true;
+                    m_CategoryNames.insert(0, aCatInfo);
+                    bHasStandardCategory = true;
+                } else if (sLine.startsWith(u"Key")) {
+                    nEqual = sLine.indexOf(u'=');
+                    sKey = sLine.mid(nEqual + 1);
+                }
+                break;
+
+            case scCategory: {
+                nEqual = sLine.indexOf(u'=');
+                if (nEqual > -1) {
+                    const QStringView lineView(sLine);
+                    catInfo aCatInfo;
+                    aCatInfo.value = lineView.first(nEqual).toInt();
+                    aCatInfo.name = lineView.mid(nEqual + 1).toString();
                     aCatInfo.enabled = false;
                     m_CategoryNames.append(aCatInfo);
                 }
                 break;
-                case scReplace: {
-                    nEqual = sLine.indexOf("=");
-                    QString sKey = sLine.left(nEqual>-1 ? nEqual : sLine.length());
-                    QString sValue = sLine.right(nEqual>-1 ? sLine.length() - nEqual - 1 : sLine.length());
-                    replaceLetter[sKey] = sValue;
+            }
+
+            case scReplace: {
+                nEqual = sLine.indexOf(u'=');
+                if (nEqual > -1) {
+                    replaceLetter[sLine.first(nEqual)] = sLine.mid(nEqual + 1);
+                } else {
+                    replaceLetter[sLine] = sLine;
                 }
                 break;
-                case scWords: {
+            }
+
+            case scWords: {
+                if (!sKey.isEmpty())
                     sLine = decrypt(sLine, sKey);
-                    nEqual = sLine.indexOf("=");
-                    nSemicolon = sLine.indexOf(";");
-                    if (nEqual == -1) nEqual = sLine.length();
-                    dicEntry aItem;
-                    aItem.word = sLine.first(nEqual>-1 ? nEqual : sLine.length());
-                    aItem.meaning = sLine.mid(nEqual+1, nSemicolon-nEqual-1);
-                    aItem.category = nSemicolon>-1 ? sLine.last(sLine.length()-nSemicolon-1).toInt() : 0;
-                    m_Words.append(aItem);
-                }; //scWords
-                    break;
-                }; //aSection
-        }; //while infile
+                const QStringView lineView(sLine);
+                nEqual = lineView.indexOf(u'=');
+                nSemicolon = lineView.indexOf(u';');
+                const qsizetype wordEnd = (nEqual != -1) ? nEqual
+                                                         : ((nSemicolon != -1) ? nSemicolon : lineView.size());
+                dicEntry aItem;
+                aItem.word = lineView.first(wordEnd).toString();
+                if (nEqual != -1) {
+                    const qsizetype meaningEnd = (nSemicolon != -1 && nSemicolon > nEqual)
+                    ? nSemicolon : lineView.size();
+                    aItem.meaning = lineView.mid(nEqual + 1, meaningEnd - nEqual - 1).toString();
+                }
+                aItem.category = (nSemicolon != -1)
+                                     ? lineView.mid(nSemicolon + 1).toInt()
+                                     : 0;
+                m_Words.append(std::move(aItem));
+                break;
+            }; // scWords
+            }; // aSection
+        }; // while in file
         inputFile.close();
 
 #ifdef doSort
@@ -258,13 +289,14 @@ void dictionary::charsFromWords()
 {
     if (m_sChars.isEmpty())
     {
-        QStringList chars;
-        for (int i =0 ; i < m_Words.count(); i++)
-            for (int j=0; j < m_Words[i].word.length(); j++)
-                if (chars.indexOf(m_Words[i].word[j]) == -1)
-                    chars += m_Words[i].word[j];
-        chars.sort();
-        m_sChars = chars.join("");
+        QSet<QChar> seen;
+        for (const dicEntry &entry : std::as_const(m_Words)) {
+            for (QChar ch : entry.word)
+                seen.insert(ch);
+        }
+        QList<QChar> sortedChars(seen.cbegin(), seen.cend());
+        std::sort(sortedChars.begin(), sortedChars.end());
+        m_sChars = QString(sortedChars.constData(), sortedChars.size());
     }
 
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
