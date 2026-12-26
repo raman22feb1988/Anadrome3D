@@ -54,8 +54,10 @@ RowLayout {
             y: 1
             color: computeProgress > 0 ? "lightblue" : "lightgreen"
             onComputeProgressChanged: {
-                width = Math.round(parent.width * computeProgress/100)
-                tip = ""
+                if (GamePlay.isComputing) {
+                    width = Math.round(parent.width * computeProgress / 100)
+                    tip = ""
+                }
                 marquee.running = GamePlay.isComputing && (computeProgress > 99)
             }
             gradient: Gradient {
