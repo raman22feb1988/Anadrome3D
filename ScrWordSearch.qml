@@ -79,9 +79,23 @@ Dialog {
                 SpinBox {
                     id: dicIndex
                     Layout.minimumWidth: 100
-                    from: Math.min(to, 1) // 0 if dictionary is empty otherwise 1
+                    editable: true
+                    from: Math.min(to, 1) // 0 if dictionary is empty, otherwise 1
                     to: GamePlay.wordCount
-                    onValueChanged: if (value > 0) dicEntry = GamePlay.wordByIndex(value-1)
+                    validator: IntValidator {
+                        bottom: dicIndex.from
+                        top: dicIndex.to
+                    }
+                    valueFromText: function(text, locale) {
+                        var trimmed = text.trim()
+                        if (trimmed === "")
+                            return dicIndex.from
+                        var num = Number.fromLocaleString(locale, trimmed)
+                        if (isNaN(num))
+                            return dicIndex.from
+                        return Math.max(dicIndex.from, Math.min(dicIndex.to, Math.round(num)))
+                    }
+                    onValueChanged: if (value > 0) dicEntry = GamePlay.wordByIndex(value - 1)
                 }
 
                 Label {
