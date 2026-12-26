@@ -5,7 +5,15 @@
 board::board()
 {
     QSettings settings(config::ini(), QSettings::IniFormat);
-    const QVariantList savedBoard = settings.value("config/board").toList();
+    const QVariant rawBoard = settings.value("config/board");
+    QVariantList savedBoard = rawBoard.toList();
+    if (savedBoard.count() <= 1) {
+        const QStringList parts = rawBoard.toString().split(",", Qt::SkipEmptyParts);
+        savedBoard.clear();
+        savedBoard.reserve(parts.count());
+        for (const QString &s : parts)
+            savedBoard.append(s.trimmed().toInt());
+    }
     const bool savedIs3D = settings.value("config/3D", false).toBool();
     const int count = savedBoard.count();
     const int dim = savedIs3D ? qRound(std::cbrt(count)) : qRound(std::sqrt(count));
