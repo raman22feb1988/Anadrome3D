@@ -290,7 +290,7 @@ void GamePlay::doNetworkChallengeResult(QVariantMap aMsg)
                 const QString fmt8 = (m_nWordCheckPenalty == 1)
                                      ? tr("%1 illegitimately challenged the last move and receives a penalty of %2 point.")
                                      : tr("%1 illegitimately challenged the last move and receives a penalty of %2 points.");
-                m_pMsgModel->addMessage(tr(fmt8).arg(sChallengePlayer, QString::number(m_nWordCheckPenalty)));
+                m_pMsgModel->addMessage(fmt8.arg(sChallengePlayer, QString::number(m_nWordCheckPenalty)));
             } else
                 m_pMsgModel->addMessage(tr("%1 illegitimately challenged the last move.")
                                             .arg(sChallengePlayer));
@@ -307,7 +307,7 @@ void GamePlay::doNetworkChallengeResult(QVariantMap aMsg)
                 const QString fmt9 = (m_nWordCheckBonus == 1)
                                      ? tr("%1 legitimately challenged the last move and receives a bonus of %2 point.")
                                      : tr("%1 legitimately challenged the last move and receives a bonus of %2 points.");
-                m_pMsgModel->addMessage(tr(fmt9).arg(sChallengePlayer, QString::number(m_nWordCheckBonus)));
+                m_pMsgModel->addMessage(fmt9.arg(sChallengePlayer, QString::number(m_nWordCheckBonus)));
             } else
                 m_pMsgModel->addMessage(tr("%1 legitimately challenged the last move.")
                                             .arg(sChallengePlayer));
