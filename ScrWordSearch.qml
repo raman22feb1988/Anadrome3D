@@ -95,6 +95,9 @@ Dialog {
                         return Math.max(dicIndex.from, Math.min(dicIndex.to, Math.round(num)))
                     }
                     onValueChanged: if (value > 0) dicEntry = GamePlay.wordByIndex(value - 1)
+                    textFromValue: function(value, locale) {
+                        return String(value)
+                    }
 
                     Connections {
                         target: dicIndex.contentItem
@@ -103,8 +106,11 @@ Dialog {
                             var num = raw === "" ? dicIndex.from : parseInt(raw, 10)
                             var clamped = Math.max(dicIndex.from, Math.min(dicIndex.to, num))
                             dicIndex.value = clamped
-                            if (dicIndex.contentItem.text !== String(clamped))
-                                dicIndex.contentItem.text = String(clamped)
+                            if (num !== clamped || raw === "") {
+                                dicIndex.contentItem.text = Qt.binding(function() {
+                                    return dicIndex.textFromValue(dicIndex.value, dicIndex.locale)
+                                })
+                            }
                         }
                     }
                 }
