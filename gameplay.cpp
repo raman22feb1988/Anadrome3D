@@ -1353,13 +1353,13 @@ void GamePlay::computeMove()
 
             QString msg;
             if (isOneWord && isOnePoint)
-                msg = tr("Out of %1 possible word found the best scores %2 point.").arg(sCount, sPoints);
+                msg = tr("Out of %1 possible word found, the best scores %2 point.").arg(sCount, sPoints);
             else if (isOneWord)
-                msg = tr("Out of %1 possible word found the best scores %2 points.").arg(sCount, sPoints);
+                msg = tr("Out of %1 possible word found, the best scores %2 points.").arg(sCount, sPoints);
             else if (isOnePoint)
-                msg = tr("Out of %1 possible words found the best scores %2 point.").arg(sCount, sPoints);
+                msg = tr("Out of %1 possible words found, the best scores %2 point.").arg(sCount, sPoints);
             else
-                msg = tr("Out of %1 possible words found the best scores %2 points.").arg(sCount, sPoints);
+                msg = tr("Out of %1 possible words found, the best scores %2 points.").arg(sCount, sPoints);
 
             addMessage(msg);
         }
