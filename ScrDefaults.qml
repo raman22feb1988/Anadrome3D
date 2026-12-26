@@ -2322,24 +2322,58 @@ Item {
     }
     /*  https://bugreports.qt.io/browse/QTBUG-16289
 
-    property var boardColors: ListModel {
+    property ListModel boardColors: ListModel {
         id: boardColors
-        ListElement { itemColor: Qt.rgba(192/255,192/255,192/255,1); itemName: qsTr("Start")     } //"#C0C0C0"
-        ListElement { itemColor: Qt.rgba(0,128/255,0,1);             itemName: qsTr("Default")   } //"#008000"
-        ListElement { itemColor: Qt.rgba(0,255/255,255/255,1);       itemName: qsTr("2x letter") } //"#00FFFF"
-        ListElement { itemColor: Qt.rgba(0,0,255/255,1);             itemName: qsTr("3x letter") } //"#0000FF"
-        ListElement { itemColor: Qt.rgba(0,0,96/255,1);              itemName: qsTr("4x letter") } //"#000060"
-        ListElement { itemColor: Qt.rgba(255/255,96/255,96/255,1);   itemName: qsTr("2x word")   } //"#FF8080"
-        ListElement { itemColor: Qt.rgba(255/255,0,0,1);             itemName: qsTr("3x word")   } //"#FF0000"
-        ListElement { itemColor: Qt.rgba(96/255,0,0,1);              itemName: qsTr("4x word")   } //"#600000"
-        ListElement { itemColor: Qt.rgba(255/255,255/255,0,1);       itemName: qsTr("Pieces")    } //"#FFFF00"
+        ListElement { itemColor: "#c0c0c0"; itemName: qsTr("Start") } // Qt.rgba(192/255, 192/255, 192/255, 1)
+        ListElement { itemColor: "#a3a3a3"; itemName: qsTr("Regular") } // Qt.rgba(163/255, 163/255, 163/255, 1)
+        ListElement { itemColor: "#6ab6dc"; itemName: qsTr("Double letter") } // Qt.rgba(106/255, 182/255, 220/255, 1)
+        ListElement { itemColor: "#1b8cc5"; itemName: qsTr("Triple letter") } // Qt.rgba(27/255, 140/255, 197/255, 1)
+        ListElement { itemColor: "#105172"; itemName: qsTr("Quadruple letter") } // Qt.rgba(16/255, 81/255, 114/255, 1)
+        ListElement { itemColor: "#dc6ad3"; itemName: qsTr("Double word") } // Qt.rgba(220/255, 106/255, 211/255, 1)
+        ListElement { itemColor: "#c51bb7"; itemName: qsTr("Triple word") } // Qt.rgba(197/255, 27/255, 183/255, 1)
+        ListElement { itemColor: "#72106a"; itemName: qsTr("Quadruple word") } // Qt.rgba(114/255, 16/255, 106/255, 1)
+        ListElement { itemColor: "#6adc6a"; itemName: qsTr("Double consonants") } // Qt.rgba(106/255, 220/255, 106/255, 1)
+        ListElement { itemColor: "#1bc51b"; itemName: qsTr("Triple vowels") } // Qt.rgba(27/255, 197/255, 27/255, 1)
+        ListElement { itemColor: "#1b1bc5"; itemName: qsTr("Product") } // Qt.rgba(27/255, 27/255, 197/255, 1)
+        ListElement { itemColor: "#107210"; itemName: qsTr("Word length square") } // Qt.rgba(16/255, 114/255, 16/255, 1)
+        ListElement { itemColor: "#6a6adc"; itemName: qsTr("Letter square") } // Qt.rgba(106/255, 106/255, 220/255, 1)
+        ListElement { itemColor: "#101072"; itemName: qsTr("Factorial") } // Qt.rgba(16/255, 16/255, 114/255, 1)
+        ListElement { itemColor: "#7d7d7d"; itemName: qsTr("Floor") } // Qt.rgba(125/255, 125/255, 125/255, 1)
+        ListElement { itemColor: "#dc6a6a"; itemName: qsTr("Plus") } // Qt.rgba(220/255, 106/255, 106/255, 1)
+        ListElement { itemColor: "#c51b1b"; itemName: qsTr("Times") } // Qt.rgba(197/255, 27/255, 27/255, 1)
+        ListElement { itemColor: "#721010"; itemName: qsTr("Power") } // Qt.rgba(114/255, 16/255, 16/255, 1)
+        ListElement { itemColor: "#dcdc6a"; itemName: qsTr("Mimic") } // Qt.rgba(220/255, 220/255, 106/255, 1)
+        ListElement { itemColor: "#c5c51b"; itemName: qsTr("Ceiling") } // Qt.rgba(197/255, 197/255, 27/255, 1)
+        ListElement { itemColor: "#727210"; itemName: qsTr("Sum") } // Qt.rgba(114/255, 114/255, 16/255, 1)
+        ListElement { itemColor: "#363636"; itemName: qsTr("Zero") } // Qt.rgba(54/255, 54/255, 54/255, 1)
+        ListElement { itemColor: "#eec9a5"; itemName: qsTr("One") } // Qt.rgba(238/255, 201/255, 165/255, 1)
+        ListElement { itemColor: "#eeeea5"; itemName: qsTr("Two") } // Qt.rgba(238/255, 238/255, 165/255, 1)
+        ListElement { itemColor: "#c9eea5"; itemName: qsTr("Three") } // Qt.rgba(201/255, 238/255, 165/255, 1)
+        ListElement { itemColor: "#a5eea5"; itemName: qsTr("Four") } // Qt.rgba(165/255, 238/255, 165/255, 1)
+        ListElement { itemColor: "#a5eec9"; itemName: qsTr("Five") } // Qt.rgba(165/255, 238/255, 201/255, 1)
+        ListElement { itemColor: "#a5eeee"; itemName: qsTr("Six") } // Qt.rgba(165/255, 238/255, 238/255, 1)
+        ListElement { itemColor: "#a5c9ee"; itemName: qsTr("Seven") } // Qt.rgba(165/255, 201/255, 238/255, 1)
+        ListElement { itemColor: "#a5a5ee"; itemName: qsTr("Eight") } // Qt.rgba(165/255, 165/255, 238/255, 1)
+        ListElement { itemColor: "#c9a5ee"; itemName: qsTr("Nine") } // Qt.rgba(201/255, 165/255, 238/255, 1)
+        ListElement { itemColor: "#eea5ee"; itemName: qsTr("Ten") } // Qt.rgba(238/255, 165/255, 238/255, 1)
+        ListElement { itemColor: "#eea5c9"; itemName: qsTr("Fifty") } // Qt.rgba(238/255, 165/255, 201/255, 1)
+        ListElement { itemColor: "#f0f0f0"; itemName: qsTr("Hundred") } // Qt.rgba(240/255, 240/255, 240/255, 1)
+        ListElement { itemColor: "#a36adc"; itemName: qsTr("Double vertical symmetry") } // Qt.rgba(163/255, 106/255, 220/255, 1)
+        ListElement { itemColor: "#701bc5"; itemName: qsTr("Triple horizontal symmetry") } // Qt.rgba(112/255, 27/255, 197/255, 1)
+        ListElement { itemColor: "#411072"; itemName: qsTr("Quadruple rotational symmetry") } // Qt.rgba(65/255, 16/255, 114/255, 1)
+        ListElement { itemColor: "#6adcb6"; itemName: qsTr("Inverter") } // Qt.rgba(106/255, 220/255, 182/255, 1)
+        ListElement { itemColor: "#1bc58c"; itemName: qsTr("Position in alphabet") } // Qt.rgba(27/255, 197/255, 140/255, 1)
+        ListElement { itemColor: "#107251"; itemName: qsTr("Reviver") } // Qt.rgba(16/255, 114/255, 81/255, 1)
+        ListElement { itemColor: "#000000"; itemName: qsTr("Wall") } // Qt.rgba(0/255, 0/255, 0/255, 1)
+        ListElement { itemColor: "#ffff00"; itemName: qsTr("Pieces") } // Qt.rgba(255/255, 255/255, 0/255, 1)
     }
-    property var playerColors: ListModel {
+
+    property ListModel playerColors: ListModel {
         id: playerColors
-        ListElement { itemColor: Qt.rgba(1,0,0,1);    itemName: qsTr("First player")  }
-        ListElement { itemColor: Qt.rgba(0,1,0,1);    itemName: qsTr("Second player") }
-        ListElement { itemColor: Qt.rgba(0,0,1,1);    itemName: qsTr("Third player")  }
-        ListElement { itemColor: Qt.rgba(1,0.75,0,1); itemName: qsTr("Fourth player") }
+        ListElement { itemColor: "#ff0000"; itemName: qsTr("First player")  } // Qt.rgba(255/255, 0/255, 0/255, 1)
+        ListElement { itemColor: "#00ff00"; itemName: qsTr("Second player") } // Qt.rgba(0/255, 255/255, 0/255, 1)
+        ListElement { itemColor: "#0000ff"; itemName: qsTr("Third player")  } // Qt.rgba(0/255, 0/255, 255/255, 1)
+        ListElement { itemColor: "#a77a00"; itemName: qsTr("Fourth player") } // Qt.rgba(167/255, 122/255, 0/255, 1)
     }
 */
 }
