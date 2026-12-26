@@ -5,7 +5,9 @@
 board::board()
 {
     QSettings settings(config::ini(), QSettings::IniFormat);
-    const QVariant rawBoard = settings.value("config/board");
+    const QVariant rawBoard = settings.contains("config/board")
+                                  ? settings.value("config/board")
+                                  : settings.value("board");
     QVariantList savedBoard = rawBoard.toList();
     if (savedBoard.count() <= 1) {
         const QStringList parts = rawBoard.toString().split(",", Qt::SkipEmptyParts);
@@ -14,7 +16,9 @@ board::board()
         for (const QString &s : parts)
             savedBoard.append(s.trimmed().toInt());
     }
-    const bool savedIs3D = settings.value("config/3D", false).toBool();
+    const bool savedIs3D = settings.contains("config/rb3D")
+                               ? settings.value("config/rb3D", false).toBool()
+                               : settings.value("rb3D", false).toBool();
     const int count = savedBoard.count();
     const int dim = savedIs3D ? qRound(std::cbrt(count)) : qRound(std::sqrt(count));
     const int expected = savedIs3D ? (dim * dim * dim) : (dim * dim);
