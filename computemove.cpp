@@ -128,7 +128,7 @@ void computemove::run(const bool isFirstMove,
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
     qDebug() << "Compute move finished in" << timer.elapsed() << "ms";
 #endif
-    qApp->processEvents(); // ensure 100% is send before resetting via 0
+//    qApp->processEvents(); // ensure 100% is send before resetting via 0
     emit onComputeResults( m_pMoves.count() );
     emit onComputeProgress(0);
 }
@@ -229,6 +229,25 @@ void computeWord::run()
         else
             aLetter = m_pBoard->getLetter(m_nColRow, i);
         if (!aLetter.IsEmpty()) sBoard += aLetter.What;
+    }
+
+    // Skip empty lines that have no placed tiles in either adjacent parallel line
+    if (!m_bIsFirstMove && sBoard.isEmpty()) {
+        const int boardSize = m_pBoard->getBoardSize();
+        bool hasAdjacentTile = false;
+        for (int i = 0; i < boardSize && !hasAdjacentTile; ++i) {
+            if (m_nOrientation == 0) {
+                if ((m_nColRow > 0 && !m_pBoard->getLetter(i, m_nColRow - 1).IsEmpty()) ||
+                    (m_nColRow + 1 < boardSize && !m_pBoard->getLetter(i, m_nColRow + 1).IsEmpty()))
+                    hasAdjacentTile = true;
+            } else {
+                if ((m_nColRow > 0 && !m_pBoard->getLetter(m_nColRow - 1, i).IsEmpty()) ||
+                    (m_nColRow + 1 < boardSize && !m_pBoard->getLetter(m_nColRow + 1, i).IsEmpty()))
+                    hasAdjacentTile = true;
+            }
+        }
+        if (!hasAdjacentTile)
+            return;
     }
 
     //calculate possible words

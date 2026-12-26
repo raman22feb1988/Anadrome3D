@@ -183,7 +183,7 @@ void dictionary::doLoad(QString fileName, QString categories)
             else
                 setCategoryChecked(cat[i], true);
         }
-
+        charsFromWords();
         emit onLoadingFinished(m_sFileName);
     }
 
@@ -283,86 +283,87 @@ QStringList dictionary::variation(const QString aChars, bool aReverse)
    ACB  BCA  CBA
 */
 {
-    int i = 0; //i=index of letter
-    int j = 0; //some flag
-    int z;     //index of available letters
-    int index; //#word in dictionary
-    int reversedIndex;
     QStringList sResults;
-    QString s = "";
-    QString us;
-    QString chars = aChars;
-    QString aReversed;
+    if (m_Words.isEmpty() || aChars.isEmpty())
+        return sResults;
 
-    if (m_sChars.isEmpty())
-        charsFromWords();
-
-    const QString letterSet = m_sChars;
-
-    while ( true ) //((i > letterSet.length()) && (s == ""))
-    {
-        while ( true )
-        {
-            z = chars.indexOf(letterSet[i]) + 1;
-            if (z == 0) z = chars.indexOf(JokerChar) + 1; // try to insert joker
-            if (z > 0)
-            {
-                s = s + letterSet[i];
-                us = s;
-                if (isWordInDictionary(us, &index) == srMatch)
-                {
-                    sResults.append(us);
-                    if (aReverse)
-                    {
-                        aReversed = reversedString(us);
-                        if (isWordInDictionary(aReversed, &reversedIndex) != srMatch)
-                            sResults.append(aReversed);
-                    }
-                }
-                if ( (index < m_Words.count()) &&
-                    m_Words[index].word.startsWith(us) )          //incomplete or complete word
-                {
-                    chars.remove(z-1,1);
-                    i = 0;
-                    j = 0;
-                } else
-                {
-                    s.chop(1);                                //clear the last letter in temp string
-                    j = -1;
-                }
-            } else
-                j = -1;
-
-            if (j == -1)
+    int jokerCount = 0;
+    QVector<QPair<QChar, int>> pool;
+    for (QChar ch : aChars) {
+        if (ch == JokerChar[0]) {
+            ++jokerCount;
+            continue;
+        }
+        bool found = false;
+        for (auto &entry : pool) {
+            if (entry.first == ch) {
+                ++entry.second;
+                found = true;
                 break;
-        } // while (j > -1)
+            }
+        }
+        if (!found)
+            pool.append({ch, 1});
+    }
 
-        if ((i == letterSet.length()-1) && (s.length()>0))    //if last letter in the set and something was found
-        {
-            while ( true )
-            {
-                i = letterSet.indexOf(s.last(1))+1;           //start next search with then successor in available
-                s.chop(1);                                    //clear the last letter in temp string
-                if (i<letterSet.length() || (s==""))
+    // Build alphabet of unique characters present in aChars (or m_sChars when jokers exist)
+    QVector<QChar> candidates;
+    if (jokerCount > 0) {
+        if (m_sChars.isEmpty())
+            charsFromWords();
+        for (QChar ch : std::as_const(m_sChars)) {
+            if (ch != JokerChar[0])
+                candidates.append(ch);
+        }
+    } else {
+        for (const auto &entry : std::as_const(pool))
+            candidates.append(entry.first);
+    }
+
+    QString current;
+    current.reserve(aChars.length());
+
+    auto dfs = [&](auto &self) -> void {
+        for (QChar ch : std::as_const(candidates)) {
+            int poolIdx = -1;
+            for (int k = 0; k < pool.size(); ++k) {
+                if (pool[k].first == ch && pool[k].second > 0) {
+                    poolIdx = k;
                     break;
+                }
+            }
+            if (poolIdx == -1 && jokerCount == 0)
+                continue;
+
+            current.append(ch);
+            int index = 0;
+            const searchResult res = isWordInDictionary(current, &index);
+            if (res == srMatch) {
+                sResults.append(current);
+                if (aReverse) {
+                    const QString rev = reversedString(current);
+                    int revIdx = 0;
+                    if (isWordInDictionary(rev, &revIdx) != srMatch)
+                        sResults.append(rev);
+                }
             }
 
-            chars = aChars;                                   //reset the available letters and delete found chars
-            for (j=0; j<s.length(); j++)
-            {
-                z = chars.indexOf(s[j]);
-                if (z == -1) z = chars.indexOf(JokerChar);           //if not in set it is a jokers
-                chars.remove(z,1);
+            if (index < m_Words.count() && m_Words[index].word.startsWith(current)) {
+                if (poolIdx != -1) {
+                    --pool[poolIdx].second;
+                    self(self);
+                    ++pool[poolIdx].second;
+                } else {
+                    --jokerCount;
+                    self(self);
+                    ++jokerCount;
+                }
             }
-        } // if ((i == letterSet.length()) && s.length()>0)
-        else
-            i++;                                            //next char in set
+            current.chop(1);
+        }
+    };
 
-        if ( (i >= letterSet.length()) && s.isEmpty() )
-            break;
-
-    } // while ( (i > letterSet.length()) && (s == "") )
-    // sResults.removeDuplicates();
+    dfs(dfs);
     return sResults;
 }
 
