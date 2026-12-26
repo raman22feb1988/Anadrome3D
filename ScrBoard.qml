@@ -234,9 +234,11 @@ Item {
                  }
                 onReleased: (mouse) => {
                     if ((mouse.button === Qt.LeftButton) && rackItem) {
-                        rackItem.Drag.active = false
                         drag.target = null
                         rackItem.maRack.released(mouse)
+                        rackItem.Drag.active = false
+                        rackItem.activeDropTarget = null
+                        rackItem.dragAccept = false
                         rackItem = null
                     }
                 }
