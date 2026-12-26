@@ -122,7 +122,7 @@ ApplicationWindow {
         id: acSaveGame
         text: qsTr("Save As...")
         shortcut: StandardKey.SaveAs
-        enabled: GamePlay.isInitialized && !GamePlay.isConnected
+        enabled: GamePlay.isInitialized && !GamePlay.isConnected && !GamePlay.isComputing
         onTriggered: {
             fileDialog.fileMode = FileDialog.SaveFile
             fileDialog.title = qsTr("Save game")
@@ -134,6 +134,7 @@ ApplicationWindow {
         id: acLoadGame
         text: qsTr("Load From...")
         shortcut: StandardKey.Open
+        enabled: !GamePlay.isComputing
         onTriggered:
             if (!GamePlay.isConnected) {
                 fileDialog.fileMode = FileDialog.OpenFile

@@ -380,6 +380,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     }
 
     m_pGameCourseModel->clear();
+    m_pComputeMove->clear();
     doStartTimer();
     emit currentMoveChanged();
     emit currentPlayerChanged();
@@ -1618,6 +1619,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
 
     QSettings settings(fileName, QSettings::IniFormat);
     m_pGameCourseModel->clear();
+    m_pComputeMove->clear();
     m_lPlayerNames.clear();
     bool bIs3D;
     int aRackSize;
