@@ -133,7 +133,7 @@ ColumnLayout {
             }
             TapHandler {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
-                onTapped: (eventPoint, button)=> {
+                onTapped: (eventPoint, button) => {
                     if (treeDelegate.hasChildren)
                         treeView.toggleExpanded(row)
                     else {

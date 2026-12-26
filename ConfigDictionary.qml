@@ -224,7 +224,7 @@ ListView {
                     onDoubleClicked: if (!isLoaded)
                                         acLoadDictionary.trigger()
                     onPressed: dictView.currentIndex = index
-                    onClicked: (mouse)=> {
+                    onClicked: (mouse) => {
                                     if (mouse.button === Qt.RightButton)
                                         dictContextMenu.popup()
                                }

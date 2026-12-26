@@ -50,7 +50,7 @@ TableView {
             leftPadding: 4
             rightPadding: 4
             text: display // FEATURE: messages: emoticons :-) = U+1F600
-            onLinkActivated: (link)=> Qt.openUrlExternally(link)
+            onLinkActivated: (link) => Qt.openUrlExternally(link)
             /* width: delegateRect.width
             wrapMode: (model.column === 1)
                        ? Text.WordWrap //wrap only the message

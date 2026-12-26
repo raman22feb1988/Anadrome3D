@@ -166,22 +166,31 @@ Item {
             }
 
             DropArea {
+                id: boardDropArea
                 anchors.fill: parent
                 enabled: GamePlay.isRunning
                 keys: "scrPiece"
-                onEntered: (drag)=> {
+                onEntered: (drag) => {
                     rcPiece.border.color = Qt.darker(rcPiece.color)
+                    drag.source.activeDropTarget = boardDropArea
                     drag.source.dragAccept = GamePlay.canDrop(index)
                 }
-                onExited: {
+                onExited: (drag) => {
                     rcPiece.border.color = Qt.lighter(rcPiece.color)
-                    drag.source.dragAccept = false
+                    if (drag && drag.source && drag.source.activeDropTarget === boardDropArea) {
+                        drag.source.dragAccept = false
+                        drag.source.activeDropTarget = null
+                    }
                 }
-                onDropped: (drag)=> {
+                onDropped: (drag) => {
                     rcPiece.border.color = "transparent"
+                    drag.source.dragAccept = false
+                    drag.source.activeDropTarget = null
+                    drag.source.x = drag.source.dragStartedAt.x
+                    drag.source.y = drag.source.dragStartedAt.y
                     GamePlay.dropLetter(drag.source.rackIndex, index)
                     if (drag.source.pieceIsJoker) {
-                        var p = mapToItem(board, drag.x,drag.y)
+                        var p = mapToItem(board, drag.x, drag.y)
                         if (scrabble3D.width > p.x + jokerPicker.width)
                             jokerPicker.x = p.x; else
                             jokerPicker.x = p.x - jokerPicker.width
@@ -201,7 +210,7 @@ Item {
                 hoverEnabled: true
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onEntered: tipMeaning.text = GamePlay.getMeaningAt(index)
-                onPressed: (mouse)=> {
+                onPressed: (mouse) => {
                     if (!isPlaced && (aWhat !== String.fromCharCode(0))) {
                         if (mouse.button === Qt.RightButton)
                             GamePlay.removeLetter(index);
@@ -212,6 +221,8 @@ Item {
                             if (rackItem) {
                                 rackItem.dragStartedAt = Qt.point(rackIndex * (fieldSize + 1), 0)
                                 rackItem.hasDragOrigin = true
+                                rackItem.activeDropTarget = boardDropArea
+                                rackItem.dragAccept = true
                                 rackItem.x = p.x - fieldSize / 2
                                 rackItem.y = p.y - fieldSize / 2
                                 rackItem.z = Infinity
@@ -255,6 +266,7 @@ Item {
             pieceIsJoker: isJoker
             pieceIsRandom: isRandom
             property bool dragAccept: false
+            property var activeDropTarget: null
             property bool hasDragOrigin: false
             property point dragStartedAt: Qt.point(0, 0)
             Drag.active: maRack.drag.active
@@ -262,9 +274,9 @@ Item {
             DropArea {
                 keys: "scrPiece"
                 anchors.fill: parent
-                onEntered: (drag)=> { drag.source.dragAccept = true }
+                onEntered: (drag) => { drag.source.dragAccept = true }
                 onExited: drag.source.dragAccept = false
-                onDropped: (drag)=> GamePlay.dropLetterRack(drag.source.rackIndex, index)
+                onDropped: (drag) => GamePlay.dropLetterRack(drag.source.rackIndex, index)
             }
 
             MouseArea {

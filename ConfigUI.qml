@@ -134,7 +134,7 @@ ListView {
                     onDoubleClicked: if (!isLoaded)
                                         acLoadLocalization.trigger()
                     onPressed: locView.currentIndex = index
-                    onClicked: (mouse)=> {
+                    onClicked: (mouse) => {
                                    if (mouse.button === Qt.RightButton)
                                    locContextMenu.popup()
                                }

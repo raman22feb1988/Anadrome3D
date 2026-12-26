@@ -148,20 +148,20 @@ Item {
              acceptedButtons: Qt.LeftButton | Qt.RightButton
              property point lastPos
              property real wheelpos
-             onPressed: (mouse)=> {
+             onPressed: (mouse) => {
                  if (mouse.buttons === Qt.LeftButton) //rotate with left mouse button pressed
                     lastPos = Qt.point(mouse.x, mouse.y);
                  else if (mouse.modifiers & Qt.ControlModifier) //toggle dimension with right mb and control pressed
                     GamePlay.activeDimension += 1
              }
-             onPositionChanged: (mouse)=> {
+             onPositionChanged: (mouse) => {
                  if (mouse.buttons === Qt.LeftButton) {
                      sceneRoot.eulerRotation.x -= mouse.y - lastPos.y
                      sceneRoot.eulerRotation.y += mouse.x - lastPos.x
                      lastPos = Qt.point(mouse.x, mouse.y);
                  }
              }
-             onWheel: (wheel)=> {
+             onWheel: (wheel) => {
                 if (wheel.modifiers & Qt.ControlModifier)
                 {
                      wheelpos += wheel.angleDelta.y/120

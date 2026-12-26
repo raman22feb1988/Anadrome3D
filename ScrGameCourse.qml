@@ -486,7 +486,7 @@ ColumnLayout {
         columnSpacing: 1
         rowSpacing: 1
 
-        Keys.onPressed: (event)=> {
+        Keys.onPressed: (event) => {
             if (event.key === Qt.Key_Up)
                 GamePlay.gamecourseModel.selectedMove++;
             else if (event.key === Qt.Key_Down)
