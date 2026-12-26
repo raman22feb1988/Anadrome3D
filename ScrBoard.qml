@@ -235,11 +235,16 @@ Item {
                 onReleased: (mouse) => {
                     if ((mouse.button === Qt.LeftButton) && rackItem) {
                         drag.target = null
-                        rackItem.maRack.released(mouse)
-                        rackItem.manualDrag = false
-                        rackItem.activeDropTarget = null
-                        rackItem.dragAccept = false
+                        var item = rackItem
                         rackItem = null
+                        item.maRack.released(mouse)
+                        item.manualDrag = false
+                        item.activeDropTarget = null
+                        item.dragAccept = false
+                        if (item.visible && !item.isSpringingBack) {
+                            item.x = item.rackIndex * (fieldSize + 1)
+                            item.y = 0
+                        }
                     }
                 }
             }
@@ -255,6 +260,7 @@ Item {
             id: rcPiece
             property int rackIndex: index
             property alias maRack: maRack //required to call released() for backAnim
+            property bool isSpringingBack: backAnim.running
 
             width: fieldSize
             height: fieldSize
@@ -277,7 +283,7 @@ Item {
             Drag.keys: "scrPiece"
 
             onVisibleChanged: {
-                if (visible && !maRack.drag.active && !manualDrag) {
+                if (visible && !maRack.drag.active && !manualDrag && !backAnim.running) {
                     x = rackIndex * (fieldSize + 1)
                     y = 0
                 }
@@ -441,6 +447,7 @@ Item {
                     item.y = 0
                 }
             }
+            rackList.forceLayout()
         }
     }
 }
