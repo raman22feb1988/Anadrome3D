@@ -1340,6 +1340,7 @@ void GamePlay::computeMove()
     m_bIsComputing = true;  emit isComputingChanged();
     m_pComputeMove->run( m_bIsFirstMove, m_pBoard, m_pRackModel, m_pDictionary, m_nScrabbleBonus, m_bBackwardWords );
     m_bIsComputing = false; emit isComputingChanged();
+    emit placedValueChanged(QStringLiteral("0"));
     //feedback
     if (m_bIsHistory || (m_lPlayerNames[m_nCurrentPlayer] != "Computer")) {
         if (m_nComputeResults == 0) {
