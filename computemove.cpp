@@ -47,6 +47,7 @@ void computemove::run(const bool isFirstMove,
     clear();
     //progress
     m_nDone = 0;
+    m_nProgress = 0;
     // Adjust total tasks for 3D (3 unique axis sets instead of 6)
     const int nBoardSize = aBoard->getBoardSize();
     m_nTotal = aBoard->is3D() ? (3 * nBoardSize * nBoardSize) : (2 * nBoardSize);

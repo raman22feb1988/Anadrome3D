@@ -56,7 +56,7 @@ RowLayout {
             onComputeProgressChanged: {
                 width = Math.round(parent.width * computeProgress/100)
                 tip = ""
-                marquee.running = (computeProgress > 99)
+                marquee.running = GamePlay.isComputing && (computeProgress > 99)
             }
             gradient: Gradient {
                 id: gradient
