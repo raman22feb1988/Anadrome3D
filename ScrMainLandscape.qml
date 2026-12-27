@@ -113,11 +113,10 @@ ColumnLayout {
                     timeout: 5000
                 }
             }
-            SpinBox {
+            ColorSpinBox {
                 id: sbBestMoveSpinner
                 to: GamePlay.computeResults
                 enabled: (GamePlay.isRunning || GamePlay.isHistory) && (to > 0)
-                editable: true
                 onValueChanged: GamePlay.placeBestMove(value)
                 onToChanged: value = 0
                 ToolTip {

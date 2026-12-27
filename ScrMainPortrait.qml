@@ -91,33 +91,16 @@ ColumnLayout {
                 property int value: 0
                 onValueChanged: GamePlay.placeBestMove(spinner.value)
 
-                ToolbarButton {
-                    id: tbSpinBoxDown
-                    size: 38
-                    text: ""
-                    enabled: lbSpinBox.enabled && spinner.value > 0
-                    onClicked: spinner.value--
-                    icon.source: "qrc:///resources/down.png"
-                }
-                Label {
-                    id: lbSpinBox
-                    enabled: (GamePlay.isRunning || GamePlay.isHistory) && (spinner.max > 0)
-                    width: 50
-                    height: 38
-                    font.pixelSize: 20
-                    font.weight: Font.Bold
-                    color: tbSpinBoxDown.icon.color
-                    text: spinner.value
-                    horizontalAlignment: Qt.AlignHCenter
-                    verticalAlignment: Qt.AlignVCenter
-                }
-                ToolbarButton {
-                    id: tbSpinBoxUp
-                    size: 38
-                    text: ""
-                    enabled: lbSpinBox.enabled && spinner.value < spinner.max
-                    onClicked: spinner.value++
-                    icon.source: "qrc:///resources/up.png"
+                ColorSpinBox {
+                    id: sbBestMoveSpinner
+                    implicitHeight: 38
+                    to: GamePlay.computeResults
+                    enabled: (GamePlay.isRunning || GamePlay.isHistory) && (to > 0)
+                    onValueChanged: GamePlay.placeBestMove(value)
+                    onToChanged: {
+                        editedText = ""
+                        value = 0
+                    }
                 }
             }
             Rectangle { // dummy spacer
