@@ -16,24 +16,48 @@ SpinBox {
     }
 
     contentItem: TextInput {
+        id: textInput
         z: 2
         text: control.textFromValue(control.value, control.locale)
-
         font: control.font
         color: control.enabled ? "black" : "darkgrey"
         selectionColor: config.myPalette.highlight
         selectedTextColor: config.myPalette.highlightedText
-
         horizontalAlignment: Qt.AlignHCenter
         verticalAlignment: Qt.AlignVCenter
-
-        anchors.fill: parent //required for AlignVCenter on Android (Qt 6.2)
+        anchors.fill: parent // required for AlignVCenter on Android (Qt 6.2)
         anchors.rightMargin: up.width
-
         readOnly: !control.editable
         validator: control.validator
         inputMethodHints: Qt.ImhFormattedNumbersOnly
 
+        onTextEdited: {
+            if (text === "" || text === "-")
+                return
+            var parsed = control.valueFromText(text, control.locale)
+            if (!isNaN(parsed)) {
+                var clamped = Math.max(control.from, Math.min(control.to, parsed))
+                if (control.value !== clamped)
+                    control.value = clamped
+            }
+        }
+
+        onEditingFinished: {
+            text = Qt.binding(function() {
+                return control.textFromValue(control.value, control.locale)
+            })
+        }
+
+        Connections {
+            target: control
+            function onValueChanged() {
+                if (!textInput.activeFocus) {
+                    textInput.text = Qt.binding(function() {
+                        return control.textFromValue(control.value, control.locale)
+                    })
+                }
+            }
+        }
     }
 
     up.indicator: Rectangle {
@@ -48,12 +72,13 @@ SpinBox {
             font.pointSize: parent.width < 6 ? 6 : parent.width - 6
             text: "▲"
             color: control.enabled ? "black" : "darkgrey"
-//            anchors.centerIn: parent
+            // anchors.centerIn: parent
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
             topPadding: 1
         }
     }
+
     down.indicator: Rectangle {
         id: down
         width: control.height / 2
@@ -61,11 +86,12 @@ SpinBox {
         x: control.width - width
         y: width
         color: "transparent"
+
         Text {
             font.pointSize: parent.width < 6 ? 6 : parent.width - 6
             color: control.enabled ? "black" : "darkgrey"
+            // anchors.centerIn: parent
             text: "▼"
-//            anchors.centerIn: parent
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             bottomPadding: 1
