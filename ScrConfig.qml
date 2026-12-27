@@ -404,7 +404,7 @@ Window {
             configRules.sbBingo.value = getConfigValue("sbBingo", 50)
             configRules.sbGameEnd.value = getConfigValue("sbGameEnd", 0)
             configRules.sbJokerPenalty.value = getConfigValue("sbJokerPenalty", 0)
-            configRules.sbLimitedExchange.value = getConfigValue("sbLimitedExchange", defaults.languages[Math.max(0, configLetter.cbLetterSet.currentIndex)].limitExchange)
+            configRules.sbLimitedExchange.value = getConfigValue("sbLimitedExchange", 7)
             configRules.cbAddLetters.checked = getConfigValue("cbAddLetters",
                                                               "true") === "true"
             configRules.cbSubtractLetters.checked = getConfigValue(
