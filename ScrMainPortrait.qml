@@ -89,6 +89,7 @@ ColumnLayout {
                 property int max: GamePlay.computeResults
                 property int value: 0
                 property string editedText: ""
+                property bool isStepping: false
 
                 function commitText() {
                     if (editedText === "")
@@ -113,7 +114,9 @@ ColumnLayout {
                     text: ""
                     enabled: tiSpinBox.enabled && (spinner.editedText !== "" || spinner.value > 0)
                     onClicked: {
+                        spinner.isStepping = true
                         spinner.commitText()
+                        spinner.isStepping = false
                         if (spinner.value > 0)
                             spinner.value--
                     }
@@ -145,7 +148,9 @@ ColumnLayout {
                     text: ""
                     enabled: tiSpinBox.enabled && (spinner.editedText !== "" || spinner.value < spinner.max)
                     onClicked: {
+                        spinner.isStepping = true
                         spinner.commitText()
+                        spinner.isStepping = false
                         if (spinner.value < spinner.max)
                             spinner.value++
                     }
