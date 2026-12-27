@@ -4,7 +4,7 @@ import QtQuick.Controls
 // needed for dark mode on Android
 SpinBox {
     id: control
-    implicitWidth: 60 + 28
+    implicitWidth: 88
     implicitHeight: 28
     editable: true
 
@@ -21,8 +21,8 @@ SpinBox {
         })
     }
 
-    up.onPressedChanged: if (control.up.pressed && editedText !== "") commitText(control.stepSize)
-    down.onPressedChanged: if (control.down.pressed && editedText !== "") commitText(-control.stepSize)
+    up.onPressedChanged: if (control.up.pressed && editedText !== "") commitText(0)
+    down.onPressedChanged: if (control.down.pressed && editedText !== "") commitText(0)
 
     background: Rectangle {
         anchors.fill: parent
