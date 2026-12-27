@@ -2029,6 +2029,7 @@ void GamePlay::syncConfigToUI(const bool bIs3D, const int aRackSize, const QStri
     configData["sbBingo"] = m_nScrabbleBonus;
     configData["sbGameEnd"] = m_nGameEndBonus;
     configData["sbJokerPenalty"] = m_nJokerPenalty;
+    configData["sbLimitedExchange"] = m_nLimitedExchange;
     configData["cbAddLetters"] = m_bAdd ? "true" : "false";
     configData["cbSubtractLetters"] = m_bSubtract ? "true" : "false";
     configData["cbChangeIsPass"] = m_bChangeIsPass ? "true" : "false";

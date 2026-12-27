@@ -112,7 +112,7 @@ Dialog {
                     enabled: !GamePlay.isConnected
                     onClicked: rbIndex = index + 1
                     ButtonGroup.group: radioGroup
-                    //todo: newgame: indicator of radiobutton not padded under windows
+                    //todo: new game: indicator of radiobutton not padded under windows
                     topPadding: tiName.topPadding
                 }
                 Column {
@@ -257,6 +257,17 @@ Dialog {
                     leftPadding: isMobileUI ? 0 : 12
                 }
 
+                Label { text: qsTr("Limit to exchange:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
+                Label {
+                    text: (config.limitedExchange === 1)
+                          ? qsTr("%1 tile").arg(config.limitedExchange)
+                          : qsTr("%1 tiles").arg(config.limitedExchange)
+                    Layout.columnSpan: isMobileUI ? 1 : 2
+                    Layout.fillWidth: isMobileUI
+                    elide: Text.ElideRight
+                    leftPadding: isMobileUI ? 0 : 12
+                }
+
                 Label { text: qsTr("Backward words:"); Layout.columnSpan: isMobileUI ? 1 : 2 }
                 Label {
                     text: config.backwardWords ? qsTr("Enabled") : qsTr("Disabled")
@@ -288,16 +299,16 @@ Dialog {
         gameConfig["LetterList"] = config.getLetterSet(-1) //Letters[letter,value,count]
         gameConfig["NumberOfRandoms"] = config.numberOfRandomLetters
         gameConfig["NumberOfJokers"] = config.numberOfJokers
-        gameConfig["CanJokerExchange"] = true //FEATURE: newgame CanJokerExchange
+        gameConfig["CanJokerExchange"] = true //FEATURE: new game CanJokerExchange
         gameConfig["GameEndBonus"] = config.gameEndBonus
         gameConfig["NumberOfPasses"] = config.numberOfPasses
         gameConfig["JokerPenalty"] = config.jokerPenalty
         gameConfig["ChangeIsPass"] = config.changeIsPass
         gameConfig["TimeControlType"] = config.timeControl // tcNoLimit=0, tcPerMove=1, tcPerGame=2
         gameConfig["TimeControlValue"] = config.timeControlValue
-        gameConfig["LimitedExchange"] = 3 //FEATURE: newgame LimitedExchange
+        gameConfig["LimitedExchange"] = config.limitedExchange //FEATURE: new game LimitedExchange
         gameConfig["CambioSecco"] = config.cambiosecco
-        gameConfig["Whatif"] = false //FEATURE: newgame Whatif
+        gameConfig["Whatif"] = false //FEATURE: new game Whatif
         gameConfig["BackwardWords"] = config.backwardWords
         gameConfig["Add"] = config.addLetters
         gameConfig["Subtract"] = config.subtractLetters

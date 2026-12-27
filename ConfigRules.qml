@@ -15,6 +15,7 @@ GridLayout {
         cbAddLetters.checked = defaults.languages[defaultLetterSet].addLetters
         cbSubtractLetters.checked = defaults.languages[defaultLetterSet].subtractLetters
         sbJokerPenalty.value = defaults.languages[defaultLetterSet].jokerPenalty
+        sbLimitedExchange.value = defaults.languages[defaultLetterSet].limitExchange
         cbChangeIsPass.checked = defaults.languages[defaultLetterSet].changeIsPass
         cbCambioSecco.checked = defaults.languages[defaultLetterSet].cambioSecco
         cbBackwardWords.checked = defaults.languages[defaultLetterSet].cbBackwardWords
@@ -26,6 +27,7 @@ GridLayout {
     property alias cbAddLetters: cbAddLetters
     property alias cbSubtractLetters: cbSubtractLetters
     property alias sbJokerPenalty: sbJokerPenalty
+    property alias sbLimitedExchange: sbLimitedExchange
     property alias cbChangeIsPass: cbChangeIsPass
     property alias cbCambioSecco: cbCambioSecco
     property alias slPerformance: slPerformance
@@ -99,6 +101,23 @@ GridLayout {
             onValueChanged: config.jokerPenalty = value
         }
         InfoTip { tiptext: qsTr("Extra penalty for blank tile on the rack when the game ends") }
+    }
+
+    ColorLabel {
+        id: lbLimitedExchange
+        Layout.leftMargin: 8
+        Layout.alignment: Qt.AlignRight
+        text: qsTr("Limit to exchange of tiles:")
+    }
+    RowLayout {
+        ColorSpinBox {
+            id: sbLimitedExchange
+            from: 0
+            to: 999
+            value: 7
+            onValueChanged: config.limitedExchange = value
+        }
+        InfoTip { tiptext: qsTr("Minimum number of tiles in the bag required to allow exchanging letters") }
     }
 
     RowLayout {

@@ -33,7 +33,8 @@ Window {
     property int gameEndBonus: 0 // ConfigRules::sbGameEnd
     property bool addLetters: true // ConfigRules::sbGameEnd
     property bool subtractLetters: true // ConfigRules::sbGameEnd
-    property int jokerPenalty: 0 // ConfigRules::sbJokerPanelty
+    property int jokerPenalty: 0 // ConfigRules::sbJokerPenalty
+    property int limitedExchange: 7 // ConfigRules::sbLimitedExchange
     property bool changeIsPass: false // ConfigRules::cbChangeIsPass
     property bool cambiosecco: false // ConfigRules::cbCambioSecco
     property int performance: 0 // ConfigRules::slPerformance
@@ -262,6 +263,7 @@ Window {
         configData["sbBingo"] = configRules.sbBingo.value
         configData["sbGameEnd"] = configRules.sbGameEnd.value
         configData["sbJokerPenalty"] = configRules.sbJokerPenalty.value
+        configData["sbLimitedExchange"] = configRules.sbLimitedExchange.value
         configData["cbAddLetters"] = configRules.cbAddLetters.checked
         configData["cbSubtractLetters"] = configRules.cbSubtractLetters.checked
         configData["cbChangeIsPass"] = configRules.cbChangeIsPass.checked
@@ -402,6 +404,7 @@ Window {
             configRules.sbBingo.value = getConfigValue("sbBingo", 50)
             configRules.sbGameEnd.value = getConfigValue("sbGameEnd", 0)
             configRules.sbJokerPenalty.value = getConfigValue("sbJokerPenalty", 0)
+            configRules.sbLimitedExchange.value = getConfigValue("sbLimitedExchange", 7)
             configRules.cbAddLetters.checked = getConfigValue("cbAddLetters",
                                                               "true") === "true"
             configRules.cbSubtractLetters.checked = getConfigValue(

@@ -5,7 +5,7 @@ Item {
     anchors.fill: parent
     property int fieldSize
     // property bool showScores: true
-    property alias jokerPicker: jokerPicker //alias needed for newgame > updatemodel
+    property alias jokerPicker: jokerPicker //alias needed for new game > updatemodel
 
     function updateFieldSize() {
         /* var extraHeight = (showScores && GamePlay.numberOfPlayers > 0) ? (playerScoreColumn.height + 8) : 0

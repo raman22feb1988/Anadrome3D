@@ -737,11 +737,11 @@ Item {
         property int wordCheckMode: 2
         property int challengePenalty: 0        //doubtful, but in fact in the rules nothing is written about that issue
         property int challengeTime: 20          //page 20, IV.I.1.
-        property bool jokerExchange:false;
+        property bool jokerExchange: false;
         property bool changeIsPass: true        //page 25, V.C.2
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true    //page 25, V.F.1. (adapted to the current features of Scrabble3D)
+        property bool subtractLetters: true     //page 25, V.F.1. (adapted to the current features of Scrabble3D)
         property bool addLetters: true          //page 25, V.F.1. (adapted to the current features of Scrabble3D)
         property int jokerPenalty: 0
         property int numberOfPasses: 3          //page 25, V.C.2
@@ -806,13 +806,13 @@ Item {
         property bool changeIsPass: true             //page 21, 5.2
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true         //page 21, 5.1.4
+        property bool subtractLetters: true          //page 21, 5.1.4
         property bool addLetters: true               //page 21, 5.1.4
         property int jokerPenalty: 0
         property int numberOfPasses: 3               //page 21, 5.2
         property int limitExchange: 7                //page 11, 3.2.1
         property int endBonus: 0
-        property int scrabbleBonus:50
+        property int scrabbleBonus: 50
         property var letters: [
             "A",1,9,
             "B",3,2,
@@ -873,7 +873,7 @@ Item {
         property bool changeIsPass: true               //treat exchange of tiles from rack as pass or not
         property bool cambioSecco: false               //cambio secco
         property bool cbBackwardWords: false
-        property bool subtractLetters: true           //deduct remaining tiles' value from result
+        property bool subtractLetters: true            //deduct remaining tiles' value from result
         property bool addLetters: true                 //winner get all values that have been subtracted
         property int jokerPenalty: 0                   //penlty for left jokers after game end
         property int numberOfPasses: 3                 //how often every player is allowed to pass in sequence
@@ -998,7 +998,7 @@ Item {
         property bool changeIsPass: true        //page 21, 5.2
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true    //page 21, 5.1.4
+        property bool subtractLetters: true     //page 21, 5.1.4
         property bool addLetters: true          //page 21, 5.1.4
         property int jokerPenalty: 0
         property int numberOfPasses: 3          //page 21, 5.2
@@ -1147,7 +1147,7 @@ Item {
         property bool changeIsPass: false           //not explicitly mentioned, therefore derived indirectly from point 4.2 and 4.3; JE CHANGE ≠ JE PASSE
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true        //point 7
+        property bool subtractLetters: true         //point 7
         property bool addLetters: true              //point 7
         property int jokerPenalty: 0
         property int numberOfPasses: 3              //point 7
@@ -1217,13 +1217,13 @@ Item {
         property bool changeIsPass: false           //not explicitly mentioned, but derived indirectly from point 5.1.b as well as point 3.2 and 3.3
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true        //http://www.scrabble.de/rules.php?f=&sub=2 - point 4 i)
+        property bool subtractLetters: true         //http://www.scrabble.de/rules.php?f=&sub=2 - point 4 i)
         property bool addLetters: true              //http://www.scrabble.de/rules.php?f=&sub=2 - point 4 i)
         property int jokerPenalty: 0
         property int numberOfPasses: 2              //page 12, point 5.1
-        property int limitExchange:7                //page 9, point 3.2.1
+        property int limitExchange: 7               //page 9, point 3.2.1
         property int endBonus: 0
-        property int scrabbleBonus:50
+        property int scrabbleBonus: 50
         property var letters: [
             "A",1,5,
             "B",3,2,
@@ -1284,7 +1284,7 @@ Item {
         property bool changeIsPass: true                //OK - 5.ΤΕΛΟΣ του ΑΓΩΝΑ
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true            //OK - 5.ΤΕΛΟΣ του ΑΓΩΝΑ
+        property bool subtractLetters: true             //OK - 5.ΤΕΛΟΣ του ΑΓΩΝΑ
         property bool addLetters: true
         property int jokerPenalty: 0
         property int numberOfPasses: 3                  //OK - 5.ΤΕΛΟΣ του ΑΓΩΝΑ
@@ -1342,7 +1342,7 @@ Item {
         property int timeControl: 2
         property bool timeControlEnd: false
         property bool timeControlBuy: true
-        property string timePerGame:"0:50:00"       //page 22, 5.3.5
+        property string timePerGame: "0:50:00"      //page 22, 5.3.5
         property int penaltyValue: 10               //page 21, 5.3.2
         property int penaltyCount: 10               //page 21, 5.3.3
         property bool gameLostByTime: true          //page 21, 5.3.3
@@ -1353,10 +1353,10 @@ Item {
         property bool changeIsPass: true            //page 21, 5.2
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true        //page 21, 5.1.4
+        property bool subtractLetters: true         //page 21, 5.1.4
         property bool addLetters: true              //page 21, 5.1.4
         property int jokerPenalty: 0
-        property int numberOfPasses:3               //page 21, 5.2
+        property int numberOfPasses: 3              //page 21, 5.2
         property int limitExchange: 7               //page 11, 3.2.1
         property int endBonus: 0
         property int scrabbleBonus: 50
@@ -1413,7 +1413,7 @@ Item {
         property int penaltyValue: 10
         property int penaltyCount: 10
         property bool gameLostByTime: true
-        property int wordCheckMode:2;
+        property int wordCheckMode: 2;
         property int challengePenalty: 10
         property int challengeTime: 20
         property bool jokerExchange: false
@@ -1499,10 +1499,10 @@ Item {
         property bool changeIsPass: true        //page 21, 5.2
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true    //page 21, 5.1.4
+        property bool subtractLetters: true     //page 21, 5.1.4
         property bool addLetters: true          //page 21, 5.1.4
         property int jokerPenalty: 0
-        property int numberOfPasses:3           //page 21, 5.2
+        property int numberOfPasses: 3          //page 21, 5.2
         property int limitExchange: 7           //page 11, 3.2.1
         property int endBonus: 0
         property int scrabbleBonus: 50
@@ -1569,10 +1569,10 @@ Item {
         property bool changeIsPass: true        //page 11, point 39 b)
         property bool cambioSecco: true         //page 11, point 35
         property bool cbBackwardWords: false
-        property bool subtractLetters: true    //page 12, point 40
+        property bool subtractLetters: true     //page 12, point 40
         property bool addLetters: false         //page 12, point 40 (not explicitly mentioned, but derived indirectly)
         property int jokerPenalty: 7            //page 12, point 40
-        property int numberOfPasses:3           //page 11, point 39 b)
+        property int numberOfPasses: 3          //page 11, point 39 b)
         property int limitExchange: 3           //page 10, point 34
         property int endBonus: 0
         property int scrabbleBonus: 50
@@ -1701,7 +1701,7 @@ Item {
         property bool changeIsPass: true        //page 25, V.C.2
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true    //page 25, V.F.1. (adapted to the current features of Scrabble3D)
+        property bool subtractLetters: true     //page 25, V.F.1. (adapted to the current features of Scrabble3D)
         property bool addLetters: true          //page 25, V.F.1. (adapted to the current features of Scrabble3D)
         property int jokerPenalty: 0
         property int numberOfPasses: 3          //page 25, V.C.2
@@ -1782,7 +1782,7 @@ Item {
         property bool changeIsPass: true        //treat exchange of tiles from rack as pass or not
         property bool cambioSecco: false        //cambio secco
         property bool cbBackwardWords: false
-        property bool subtractLetters: true    //deduct remaining tiles' value from result
+        property bool subtractLetters: true     //deduct remaining tiles' value from result
         property bool addLetters: true          //winner get all values that have been subtracted
         property int jokerPenalty: 0            //penlty for left jokers after game end
         property int numberOfPasses: 3          //how often every player is allowed to pass in sequence
@@ -1897,7 +1897,7 @@ Item {
         property int timeControl: 2
         property bool timeControlEnd: false
         property bool timeControlBuy: true
-        property string timePerGame:"0:50:00"   //page 22, 5.3.5
+        property string timePerGame: "0:50:00"   //page 22, 5.3.5
         property int penaltyValue: 10           //page 21, 5.3.2
         property int penaltyCount: 10           //page 21, 5.3.3
         property bool gameLostByTime: true      //page 21, 5.3.3
@@ -1908,7 +1908,7 @@ Item {
         property bool changeIsPass: true        //page 21, 5.2
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true    //page 21, 5.1.4
+        property bool subtractLetters: true     //page 21, 5.1.4
         property bool addLetters: true          //page 21, 5.1.4
         property int jokerPenalty: 0
         property int numberOfPasses: 3          //page 21, 5.2
@@ -1983,7 +1983,7 @@ Item {
         property bool changeIsPass: true        //page 21, 5.2
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true    //page 21, 5.1.4
+        property bool subtractLetters: true     //page 21, 5.1.4
         property bool addLetters: true          //page 21, 5.1.4
         property int jokerPenalty: 0
         property int numberOfPasses: 3          //page 21, 5.2
@@ -2139,7 +2139,7 @@ Item {
         property bool changeIsPass: false       //point 45.2
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true    //point 45.4
+        property bool subtractLetters: true     //point 45.4
         property bool addLetters: true          //point 45.4
         property int jokerPenalty: 0
         property int numberOfPasses: 2          //point 45.2 (point 45.3 is not a feature in Scrabble3D)
@@ -2272,14 +2272,14 @@ Item {
         property int penaltyValue: 10               //page 21, 5.3.2
         property int penaltyCount: 10               //page 21, 5.3.3
         property bool gameLostByTime: true          //page 21, 5.3.3
-        property int wordCheckMode:2;
+        property int wordCheckMode: 2;
         property int challengePenalty: 5            //one of the possibilities according to WESPA v2, see page 17, 3.10.15 and page 18, 3.10.15 (d)
         property int challengeTime: 20              //chosen arbitrarily, not enshrined in the rules, see page 15, 3.10.3
         property bool jokerExchange: false
         property bool changeIsPass: true            //page 21, 5.2
         property bool cambioSecco: false
         property bool cbBackwardWords: false
-        property bool subtractLetters: true        //page 21, 5.1.4
+        property bool subtractLetters: true         //page 21, 5.1.4
         property bool addLetters: true              //page 21, 5.1.4
         property int jokerPenalty: 0
         property int numberOfPasses: 3              //page 21, 5.2

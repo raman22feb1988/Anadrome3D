@@ -11,7 +11,7 @@ GridLayout {
     property alias cbPlayerColors: cbPlayerColors
     property int selectedTileType: 1
 
-    //aliases for newgame infobox
+    //aliases for new game infobox
     property string boardName: cbDefaultBoard.currentText
     property bool updatingPreset: false
     columns: 2
