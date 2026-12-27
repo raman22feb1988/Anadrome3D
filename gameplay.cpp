@@ -1702,18 +1702,12 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
 
     settings.beginGroup("board");
     {
-        const QVariant rawFields = settings.value("fieldtypes");
-        QVariantList aList = rawFields.toList();
-        if (aList.count() <= 1) {
-            const QStringList parts = rawFields.toString().split(",", Qt::SkipEmptyParts);
-            aList.clear();
-            aList.reserve(parts.count());
-            for (const QString &s : parts)
-                aList.append(s.trimmed().toInt());
-        }
+        QVariantList aList;
+        aList = settings.value("fieldtypes").toList();
         m_pBoard->initialize(aList, bIs3D);
         m_pBoard->setBackwardWords(m_bBackwardWords);
         m_pDictionary->setBackwardWords(m_bBackwardWords);
+        m_pBoardModel->reset();
         if (bIs3D) m_pCubeModel->updateSquare();
         emit boardSizeChanged();
         emit is3DChanged();
@@ -1926,7 +1920,6 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         setActivePosition(settings.value("ActivePosition").toInt());
         emit activePositionChanged();
     }
-    m_pBoardModel->reset();
 
     m_bIsHistory = false;
     delete m_pTempBoard;
