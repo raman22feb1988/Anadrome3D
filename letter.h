@@ -86,6 +86,22 @@ inline QString decodeUcs4(const QString &str) {
     return out;
 }
 
+/* Optional helper to escape only non-ASCII characters (cp > 0x7F) as \uXXXX / \UXXXXXXXX:
+inline QString encodeNonAsciiUcs4(const QString &str) {
+    QString out;
+    const auto ucs4 = str.toUcs4();
+    for (char32_t cp : ucs4) {
+        if (cp <= 0x7F)
+            out += QChar(static_cast<char16_t>(cp));
+        else if (cp <= 0xFFFF)
+            out += QString("\\u%1").arg(static_cast<uint>(cp), 4, 16, QChar('0'));
+        else
+            out += QString("\\U%1").arg(static_cast<uint>(cp), 8, 16, QChar('0'));
+    }
+    return out;
+}
+*/
+
 struct Letter
 {
     QString What = QString(QChar::Null);
