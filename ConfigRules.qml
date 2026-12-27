@@ -7,7 +7,7 @@ GridLayout {
     columnSpacing: 8
     rowSpacing: 8
 
-    property int defaultLetterSet: 0
+    property int defaultLetterSet: -1
     onDefaultLetterSetChanged: {
         sbPasses.value = defaults.languages[defaultLetterSet].numberOfPasses
         sbBingo.value = defaults.languages[defaultLetterSet].scrabbleBonus
