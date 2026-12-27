@@ -1591,20 +1591,12 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
 
     settings.beginGroup("extra");
     {
-        QString encodedLetterSet;
-        const auto ucs4 = m_pDictionary->getLetterSet().toUcs4();
-        for (char32_t cp : ucs4) {
-            if (cp <= 0xFFFF)
-                encodedLetterSet += QString("\\u%1").arg(static_cast<uint>(cp), 4, 16, QChar('0'));
-            else
-                encodedLetterSet += QString("\\U%1").arg(static_cast<uint>(cp), 8, 16, QChar('0'));
-        }
-        settings.setValue("letterset", encodedLetterSet);
+        settings.setValue("letterset", encodeUcs4(m_pDictionary->getLetterSet()));
         settings.setValue("dictionary", m_pDictionary->fileName());
         settings.setValue("categories", m_pDictionary->getCheckedCategories());
         settings.setValue("cbLetterSet", m_nLetterSet);
         if (m_nLetterSet == -1)
-            settings.setValue("cbLetterSetData", m_sLetterSetData);
+            settings.setValue("cbLetterSetData", encodeUcs4(m_sLetterSetData));
     }
     settings.endGroup();
 
@@ -1782,33 +1774,10 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
                 m_pDicListModel->doReset();
             }
         }
-        QString rawLetterSet = settings.value("letterset").toString();
-        QString decodedLetterSet;
-        int idx = 0;
-        while (idx < rawLetterSet.length()) {
-            if (rawLetterSet[idx] == '\\' && idx + 5 < rawLetterSet.length() && rawLetterSet[idx + 1] == 'u') {
-                bool ok = false;
-                char32_t cp = rawLetterSet.mid(idx + 2, 4).toUInt(&ok, 16);
-                if (ok) {
-                    decodedLetterSet += QString::fromUcs4(&cp, 1);
-                    idx += 6;
-                    continue;
-                }
-            } else if (rawLetterSet[idx] == '\\' && idx + 9 < rawLetterSet.length() && rawLetterSet[idx + 1] == 'U') {
-                bool ok = false;
-                char32_t cp = rawLetterSet.mid(idx + 2, 8).toUInt(&ok, 16);
-                if (ok) {
-                    decodedLetterSet += QString::fromUcs4(&cp, 1);
-                    idx += 10;
-                    continue;
-                }
-            }
-            decodedLetterSet += rawLetterSet[idx];
-            ++idx;
-        }
+        const QString decodedLetterSet = decodeUcs4(settings.value("letterset").toString());
         m_pDictionary->setLetterSet(decodedLetterSet);
         m_nLetterSet = settings.value("cbLetterSet", -2).toInt(); // -2 = not present in older save files
-        m_sLetterSetData = settings.value("cbLetterSetData").toString();
+        m_sLetterSetData = decodeUcs4(settings.value("cbLetterSetData").toString());
         m_lLetterSetOrder.clear();
         if (!decodedLetterSet.isEmpty()) {
             const auto ucs4 = decodedLetterSet.toUcs4();

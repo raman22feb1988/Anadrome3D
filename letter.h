@@ -47,6 +47,45 @@ inline QString replaceAllLetters(QString sWord) {
     return sResult;
 }
 
+inline QString encodeUcs4(const QString &str) {
+    QString out;
+    const auto ucs4 = str.toUcs4();
+    for (char32_t cp : ucs4) {
+        if (cp <= 0xFFFF)
+            out += QString("\\u%1").arg(static_cast<uint>(cp), 4, 16, QChar('0'));
+        else
+            out += QString("\\U%1").arg(static_cast<uint>(cp), 8, 16, QChar('0'));
+    }
+    return out;
+}
+
+inline QString decodeUcs4(const QString &str) {
+    QString out;
+    int idx = 0;
+    while (idx < str.length()) {
+        if (str[idx] == '\\' && idx + 5 < str.length() && str[idx + 1] == 'u') {
+            bool ok = false;
+            const char32_t cp = str.mid(idx + 2, 4).toUInt(&ok, 16);
+            if (ok) {
+                out += QString::fromUcs4(&cp, 1);
+                idx += 6;
+                continue;
+            }
+        } else if (str[idx] == '\\' && idx + 9 < str.length() && str[idx + 1] == 'U') {
+            bool ok = false;
+            const char32_t cp = str.mid(idx + 2, 8).toUInt(&ok, 16);
+            if (ok) {
+                out += QString::fromUcs4(&cp, 1);
+                idx += 10;
+                continue;
+            }
+        }
+        out += str[idx];
+        ++idx;
+    }
+    return out;
+}
+
 struct Letter
 {
     QString What = QString(QChar::Null);
@@ -65,7 +104,7 @@ struct Letter
     QVariantList toVariant()
     {
         QVariantList aList;
-        aList.append(What);
+        aList.append(IsEmpty() ? What : encodeUcs4(What));
         aList.append(Value);
         aList.append(IsJoker);
         aList.append(IsRandom);
@@ -81,7 +120,7 @@ struct Letter
         return aList;
     };
     void fromString(QStringList aList) {
-        What = aList[0];
+        What = decodeUcs4(aList[0]);
         Value = aList[1].toUInt();
         IsJoker = aList[2] == "true";
         IsRandom = aList[3] == "true";
