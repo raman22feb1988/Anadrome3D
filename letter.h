@@ -65,7 +65,7 @@ inline QString decodeUcs4(const QString &str) {
     while (idx < str.length()) {
         if (str[idx] == '\\' && idx + 5 < str.length() && str[idx + 1] == 'u') {
             bool ok = false;
-            const char32_t cp = str.mid(idx + 2, 4).toUInt(&ok, 16);
+            const char32_t cp = QStringView(str).mid(idx + 2, 4).toUInt(&ok, 16);
             if (ok) {
                 out += QString::fromUcs4(&cp, 1);
                 idx += 6;
@@ -73,7 +73,7 @@ inline QString decodeUcs4(const QString &str) {
             }
         } else if (str[idx] == '\\' && idx + 9 < str.length() && str[idx + 1] == 'U') {
             bool ok = false;
-            const char32_t cp = str.mid(idx + 2, 8).toUInt(&ok, 16);
+            const char32_t cp = QStringView(str).mid(idx + 2, 8).toUInt(&ok, 16);
             if (ok) {
                 out += QString::fromUcs4(&cp, 1);
                 idx += 10;
