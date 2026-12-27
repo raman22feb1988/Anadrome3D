@@ -706,7 +706,6 @@ void GamePlay::doUpdateRack()
             rackLetter.State = LetterState::lsBag;
             rackLetter.RackPos = 0;
             rackLetter.IsExchange = false;
-            // TODO: gameplay: do not append exchanged letters but randomly insert
             const int insertPos = QRandomGenerator::global()->bounded(m_lBag.count() + 1);
             m_lBag.insert(insertPos, rackLetter);
             m_pRackModel->placeLetter(i, false); // set empty
