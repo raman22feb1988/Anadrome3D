@@ -276,6 +276,7 @@ private:
     bool getIsLocalPlayer() { return (!m_bIsConnected) || (m_pNetwork->localPlayerName() == m_lPlayerNames[m_nCurrentPlayer]); }
     QString getUnseenTiles() const;
     int getUnseenTileCount() const;
+    void buildLetterSetOrder(const QString &chars);
 
     int m_nStatInfoType = 0;
     QString getStatInfo() { return getStatInfoType(m_nStatInfoType); }

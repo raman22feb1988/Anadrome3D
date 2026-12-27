@@ -255,13 +255,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
         Letter aLetter;
         aLetter.What = aLetterList[i].toString();
         sChars += aLetter.What;
-        const auto ucs4 = aLetter.What.toUcs4();
-        for (char32_t cp : ucs4) {
-            const QString ch = QString::fromUcs4(&cp, 1);
-            const QString displayChar = replaceLetter.value(ch, ch);
-            if (!m_lLetterSetOrder.contains(displayChar))
-                m_lLetterSetOrder.append(displayChar);
-        }
+        buildLetterSetOrder(aLetter.What);
         aLetter.Value = aLetterList[i + 1].toInt();
         aLetter.State = LetterState::lsBag;
         for (int j = 0; j < aLetterList[i + 2].toInt(); j++)
@@ -1780,20 +1774,11 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         m_sLetterSetData = decodeUcs4(settings.value("cbLetterSetData").toString());
         m_lLetterSetOrder.clear();
         if (!decodedLetterSet.isEmpty()) {
-            const auto ucs4 = decodedLetterSet.toUcs4();
-            for (char32_t cp : ucs4) {
-                const QString ch = QString::fromUcs4(&cp, 1);
-                const QString displayChar = replaceLetter.value(ch, ch);
-                if (!m_lLetterSetOrder.contains(displayChar))
-                    m_lLetterSetOrder.append(displayChar);
-            }
+            buildLetterSetOrder(decodedLetterSet);
         } else if (!m_sLetterSetData.isEmpty()) {
             const QStringList parts = m_sLetterSetData.split(",");
-            for (int i = 0; i + 2 < parts.count(); i += 3) {
-                const QString displayChar = replaceLetter.value(parts[i], parts[i]);
-                if (!m_lLetterSetOrder.contains(displayChar))
-                    m_lLetterSetOrder.append(displayChar);
-            }
+            for (int i = 0; i + 2 < parts.count(); i += 3)
+                buildLetterSetOrder(parts[i]);
         }
     }
     settings.endGroup();
@@ -2155,4 +2140,15 @@ void GamePlay::initBoard(const QVariantList &fieldTypeArray, bool is3D)
         m_pCubeModel->updateSquare();
     emit boardSizeChanged();
     emit is3DChanged();
+}
+
+void GamePlay::buildLetterSetOrder(const QString &chars)
+{
+    const auto ucs4 = chars.toUcs4();
+    for (char32_t cp : ucs4) {
+        const QString ch = QString::fromUcs4(&cp, 1);
+        const QString displayChar = replaceLetter.value(ch, ch);
+        if (!m_lLetterSetOrder.contains(displayChar))
+            m_lLetterSetOrder.append(displayChar);
+    }
 }
