@@ -699,24 +699,24 @@ void GamePlay::doGameEnd()
 // called from nextPlayer() and cambioSecco()
 void GamePlay::doUpdateRack()
 {
-    for (int i=0; i<m_pRackModel->rackSize(); i++) {
+    // Pass 1: Return all marked-for-exchange tiles into random positions in the bag first
+    for (int i = 0; i < m_pRackModel->rackSize(); i++) {
         Letter rackLetter = m_pRackModel->getLetter(i);
-        if (rackLetter.IsEmpty()) {
-            if (m_lBag.count()>0) {
-                Letter aLetter = m_lBag[0];
-                aLetter.State = LetterState::lsRack;
-                aLetter.RackPos = i;
-                m_pRackModel->setLetter(aLetter);
-                m_lBag.removeAt(0);
-            }
-        }
-        else if (rackLetter.IsExchange) {
+        if (!rackLetter.IsEmpty() && rackLetter.IsExchange) {
             rackLetter.State = LetterState::lsBag;
             rackLetter.RackPos = 0;
             rackLetter.IsExchange = false;
-            //TODO: gameplay: do not append exchanged letters but randomly insert
-            m_lBag.append(rackLetter);
-            m_pRackModel->placeLetter(i, false); //set empty
+            // TODO: gameplay: do not append exchanged letters but randomly insert
+            const int insertPos = QRandomGenerator::global()->bounded(m_lBag.count() + 1);
+            m_lBag.insert(insertPos, rackLetter);
+            m_pRackModel->placeLetter(i, false); // set empty
+        }
+    }
+
+    // Pass 2: Draw new tiles from the bag for all empty rack slots
+    for (int i = 0; i < m_pRackModel->rackSize(); i++) {
+        Letter rackLetter = m_pRackModel->getLetter(i);
+        if (rackLetter.IsEmpty() && !m_lBag.isEmpty()) {
             Letter aLetter = m_lBag[0];
             aLetter.State = LetterState::lsRack;
             aLetter.RackPos = i;
@@ -841,23 +841,26 @@ bool GamePlay::canDrag()
 
 void GamePlay::exchangeLetter(const unsigned int rackIndex)
 {
-    //bag needs to have letters left
-    if (m_lBag.count() < m_pRackModel->rackSize()) {
+    // bag needs to have at least m_nLimitedExchange tiles (and > 0 tiles to draw from)
+    if (m_lBag.count() < static_cast<int>(m_nLimitedExchange)) {
         m_pMoves.last()->setLastError(tr("Not enough tiles left."));
         emit lastErrorChanged();
         return;
     }
-    //no letter must have been placed
+
+    // no letter must have been placed
     const Letter aLetter = m_pRackModel->getLetter(rackIndex);
     if (!aLetter.IsExchange) {
-        for (int i=0; i<m_pRackModel->rackSize(); i++)
+        for (int i = 0; i < m_pRackModel->rackSize(); i++) {
             if (m_pRackModel->getLetter(i).IsEmpty()) {
                 m_pMoves.last()->setLastError(tr("No tile exchange possible after placing."));
                 emit lastErrorChanged();
                 return;
             }
+        }
     }
-    //do toggle
+
+    // do toggle
     m_pRackModel->toggleExchangeFlag(rackIndex);
 }
 
@@ -1372,7 +1375,8 @@ void GamePlay::doComputeMove()
 {
     computeMove();
     if ((m_nComputeResults == 0) &&
-        (m_lBag.count() >= m_pRackModel->rackSize()))
+        !m_lBag.isEmpty() &&
+        (m_lBag.count() >= static_cast<int>(m_nLimitedExchange)))
         m_pComputeMove->markLettersForExchange(m_pRackModel);
     else
     {
@@ -1384,11 +1388,10 @@ void GamePlay::doComputeMove()
 
 void GamePlay::runDemo()
 {
-    while (m_lBag.count() >= m_pRackModel->rackSize())
+    while (!m_lBag.isEmpty() && (m_lBag.count() >= static_cast<int>(m_nLimitedExchange)))
     {
         doComputeMove();
     }
-
 }
 
 void GamePlay::placeBestMove(const int index)
