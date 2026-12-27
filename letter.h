@@ -104,7 +104,7 @@ struct Letter
     QVariantList toVariant()
     {
         QVariantList aList;
-        aList.append(IsEmpty() ? What : encodeUcs4(What));
+        aList.append(What);
         aList.append(Value);
         aList.append(IsJoker);
         aList.append(IsRandom);

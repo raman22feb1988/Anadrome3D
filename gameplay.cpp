@@ -1585,12 +1585,12 @@ void GamePlay::saveGame(QString fileName, const bool bSilent)
 
     settings.beginGroup("extra");
     {
-        settings.setValue("letterset", encodeUcs4(m_pDictionary->getLetterSet()));
+        settings.setValue("letterset", m_pDictionary->getLetterSet());
         settings.setValue("dictionary", m_pDictionary->fileName());
         settings.setValue("categories", m_pDictionary->getCheckedCategories());
         settings.setValue("cbLetterSet", m_nLetterSet);
         if (m_nLetterSet == -1)
-            settings.setValue("cbLetterSetData", encodeUcs4(m_sLetterSetData));
+            settings.setValue("cbLetterSetData", m_sLetterSetData);
     }
     settings.endGroup();
 
