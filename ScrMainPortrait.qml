@@ -87,36 +87,68 @@ ColumnLayout {
             Row {
                 id: spinner
                 property int max: GamePlay.computeResults
-                onMaxChanged: value = 0
                 property int value: 0
-                onValueChanged: GamePlay.placeBestMove(spinner.value)
+                property string editedText: ""
+
+                function commitText() {
+                    if (editedText === "")
+                        return
+                    var raw = editedText
+                    editedText = ""
+                    var parsed = parseInt(raw, 10)
+                    if (!isNaN(parsed))
+                        value = Math.max(0, Math.min(max, parsed))
+                    tiSpinBox.text = Qt.binding(function() { return String(spinner.value) })
+                }
+
+                onMaxChanged: {
+                    editedText = ""
+                    value = 0
+                }
+                onValueChanged: if (!isStepping) GamePlay.placeBestMove(spinner.value)
 
                 ToolbarButton {
                     id: tbSpinBoxDown
                     size: 38
                     text: ""
-                    enabled: lbSpinBox.enabled && spinner.value > 0
-                    onClicked: spinner.value--
+                    enabled: tiSpinBox.enabled && (spinner.editedText !== "" || spinner.value > 0)
+                    onClicked: {
+                        spinner.commitText()
+                        if (spinner.value > 0)
+                            spinner.value--
+                    }
                     icon.source: "qrc:///resources/down.png"
                 }
-                Label {
-                    id: lbSpinBox
+                TextInput {
+                    id: tiSpinBox
                     enabled: (GamePlay.isRunning || GamePlay.isHistory) && (spinner.max > 0)
                     width: 50
                     height: 38
                     font.pixelSize: 20
                     font.weight: Font.Bold
                     color: tbSpinBoxDown.icon.color
-                    text: spinner.value
+                    selectionColor: config.myPalette.highlight
+                    selectedTextColor: config.myPalette.highlightedText
+                    text: String(spinner.value)
                     horizontalAlignment: Qt.AlignHCenter
                     verticalAlignment: Qt.AlignVCenter
+                    inputMethodHints: Qt.ImhDigitsOnly
+                    validator: IntValidator { bottom: 0; top: spinner.max }
+                    selectByMouse: true
+                    onActiveFocusChanged: if (activeFocus) selectAll()
+                    onTextEdited: spinner.editedText = text
+                    onEditingFinished: spinner.commitText()
                 }
                 ToolbarButton {
                     id: tbSpinBoxUp
                     size: 38
                     text: ""
-                    enabled: lbSpinBox.enabled && spinner.value < spinner.max
-                    onClicked: spinner.value++
+                    enabled: tiSpinBox.enabled && (spinner.editedText !== "" || spinner.value < spinner.max)
+                    onClicked: {
+                        spinner.commitText()
+                        if (spinner.value < spinner.max)
+                            spinner.value++
+                    }
                     icon.source: "qrc:///resources/up.png"
                 }
             }
