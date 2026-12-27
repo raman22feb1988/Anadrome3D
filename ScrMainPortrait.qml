@@ -112,6 +112,7 @@ ColumnLayout {
                     id: tbSpinBoxDown
                     size: 38
                     text: ""
+                    focusPolicy: Qt.NoFocus
                     enabled: tiSpinBox.enabled && (spinner.editedText !== "" || spinner.value > 0)
                     onClicked: {
                         spinner.isStepping = true
@@ -146,6 +147,7 @@ ColumnLayout {
                     id: tbSpinBoxUp
                     size: 38
                     text: ""
+                    focusPolicy: Qt.NoFocus
                     enabled: tiSpinBox.enabled && (spinner.editedText !== "" || spinner.value < spinner.max)
                     onClicked: {
                         spinner.isStepping = true
