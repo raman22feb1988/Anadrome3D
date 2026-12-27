@@ -15,6 +15,18 @@ SpinBox {
         color: control.enabled ? "white" : "lightgrey"
     }
 
+    function commitText() {
+        var parsed = control.valueFromText(contentItem.text, control.locale)
+        if (!isNaN(parsed))
+            control.value = Math.max(control.from, Math.min(control.to, parsed))
+        contentItem.text = Qt.binding(function() {
+            return control.textFromValue(control.value, control.locale)
+        })
+    }
+
+    up.onPressedChanged: if (up.pressed) commitText()
+    down.onPressedChanged: if (down.pressed) commitText()
+
     contentItem: TextInput {
         z: 2
         text: control.textFromValue(control.value, control.locale)
@@ -29,15 +41,7 @@ SpinBox {
         readOnly: !control.editable
         validator: control.validator
         inputMethodHints: Qt.ImhFormattedNumbersOnly
-
-        onEditingFinished: {
-            var parsed = control.valueFromText(text, control.locale)
-            if (!isNaN(parsed))
-                control.value = Math.max(control.from, Math.min(control.to, parsed))
-            text = Qt.binding(function() {
-                return control.textFromValue(control.value, control.locale)
-            })
-        }
+        onEditingFinished: control.commitText()
     }
 
     up.indicator: Rectangle {
