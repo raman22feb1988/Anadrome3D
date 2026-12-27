@@ -1654,7 +1654,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
         m_bChangeIsPass = settings.value("ChangeIsPass").toBool();
         m_eTimeControlType = static_cast<TimeControlType>(settings.value("TimeControlType").toInt());
         m_nTimeControlValue = settings.value("TimeControlValue").toUInt();
-        m_nLimitedExchange = settings.value("LimitedExchange").toUInt();
+        m_nLimitedExchange = settings.value("LimitedExchange", aRackSize).toUInt();
         QStringList aList = settings.value("CambioSecco").toString().split(",");
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
         if (aList.count() != m_nPlayerCount)
