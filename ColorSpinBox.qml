@@ -8,24 +8,28 @@ SpinBox {
     implicitHeight: 28
     editable: true
 
+    property string editedText: ""
+
+    function commitText(delta) {
+        var raw = (editedText !== "") ? editedText : contentItem.text
+        editedText = ""
+        var parsed = control.valueFromText(raw, control.locale)
+        if (!isNaN(parsed))
+            control.value = Math.max(control.from, Math.min(control.to, parsed + delta))
+        contentItem.text = Qt.binding(function() {
+            return control.textFromValue(control.value, control.locale)
+        })
+    }
+
+    up.onPressedChanged: if (control.up.pressed && editedText !== "") commitText(control.stepSize)
+    down.onPressedChanged: if (control.down.pressed && editedText !== "") commitText(-control.stepSize)
+
     background: Rectangle {
         anchors.fill: parent
         border.width: 1
         border.color: palette.mid
         color: control.enabled ? "white" : "lightgrey"
     }
-
-    function commitText() {
-        var parsed = control.valueFromText(contentItem.text, control.locale)
-        if (!isNaN(parsed))
-            control.value = Math.max(control.from, Math.min(control.to, parsed))
-        contentItem.text = Qt.binding(function() {
-            return control.textFromValue(control.value, control.locale)
-        })
-    }
-
-    up.onPressedChanged: if (up.pressed) commitText()
-    down.onPressedChanged: if (down.pressed) commitText()
 
     contentItem: TextInput {
         z: 2
@@ -37,15 +41,17 @@ SpinBox {
         horizontalAlignment: Qt.AlignHCenter
         verticalAlignment: Qt.AlignVCenter
         anchors.fill: parent // required for AlignVCenter on Android (Qt 6.2)
-        anchors.rightMargin: up.width
+        anchors.rightMargin: upInd.width
         readOnly: !control.editable
         validator: control.validator
         inputMethodHints: Qt.ImhFormattedNumbersOnly
-        onEditingFinished: control.commitText()
+
+        onTextEdited: control.editedText = text
+        onEditingFinished: control.commitText(0)
     }
 
     up.indicator: Rectangle {
-        id: up
+        id: upInd
         width: control.height / 2
         height: width
         x: control.width - width
@@ -64,7 +70,7 @@ SpinBox {
     }
 
     down.indicator: Rectangle {
-        id: down
+        id: downInd
         width: control.height / 2
         height: width
         x: control.width - width
