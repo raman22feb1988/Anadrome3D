@@ -16,7 +16,6 @@ SpinBox {
     }
 
     contentItem: TextInput {
-        id: textInput
         z: 2
         text: control.textFromValue(control.value, control.locale)
         font: control.font
@@ -31,32 +30,13 @@ SpinBox {
         validator: control.validator
         inputMethodHints: Qt.ImhFormattedNumbersOnly
 
-        onTextEdited: {
-            if (text === "" || text === "-")
-                return
-            var parsed = control.valueFromText(text, control.locale)
-            if (!isNaN(parsed)) {
-                var clamped = Math.max(control.from, Math.min(control.to, parsed))
-                if (control.value !== clamped)
-                    control.value = clamped
-            }
-        }
-
         onEditingFinished: {
+            var parsed = control.valueFromText(text, control.locale)
+            if (!isNaN(parsed))
+                control.value = Math.max(control.from, Math.min(control.to, parsed))
             text = Qt.binding(function() {
                 return control.textFromValue(control.value, control.locale)
             })
-        }
-
-        Connections {
-            target: control
-            function onValueChanged() {
-                if (!textInput.activeFocus) {
-                    textInput.text = Qt.binding(function() {
-                        return control.textFromValue(control.value, control.locale)
-                    })
-                }
-            }
         }
     }
 
@@ -89,9 +69,9 @@ SpinBox {
 
         Text {
             font.pointSize: parent.width < 6 ? 6 : parent.width - 6
+            text: "▼"
             color: control.enabled ? "black" : "darkgrey"
             // anchors.centerIn: parent
-            text: "▼"
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             bottomPadding: 1
