@@ -8,7 +8,6 @@
 
 GamePlay::GamePlay(QQmlEngine *engine)
 {
-
     m_pTranslator = new QTranslator(this);
     m_pEngine = engine;
 

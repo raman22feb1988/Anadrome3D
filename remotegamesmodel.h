@@ -18,7 +18,7 @@ public:
         HasEndedRole = Qt::UserRole + 7,
     };
 
-    explicit remoteGamesModel(QObject *parent = nullptr);;
+    explicit remoteGamesModel(QObject *parent = nullptr);
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const Q_DECL_OVERRIDE;
     QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const Q_DECL_OVERRIDE;
     int rowCount(const QModelIndex &parent) const Q_DECL_OVERRIDE;
