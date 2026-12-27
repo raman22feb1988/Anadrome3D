@@ -174,7 +174,7 @@ GridLayout {
             from: 1
             to: 5000
             value: 1
-            onValueChanged: config.buytimepenalty = value
+            onValueChanged: if (!isStepping) config.buytimepenalty = value
         }
         ColorLabel {
             id: lbPenaltyPointsUnit
@@ -198,7 +198,7 @@ GridLayout {
             from: 1
             to: 5000
             value: 1
-            onValueChanged: config.buytimecount = value
+            onValueChanged: if (!isStepping) config.buytimecount = value
         }
         ColorLabel {
             id: lbPenaltyCountUnit

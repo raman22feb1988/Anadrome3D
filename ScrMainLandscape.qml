@@ -117,7 +117,7 @@ ColumnLayout {
                 id: sbBestMoveSpinner
                 to: GamePlay.computeResults
                 enabled: (GamePlay.isRunning || GamePlay.isHistory) && (to > 0)
-                onValueChanged: GamePlay.placeBestMove(value)
+                onValueChanged: if (!isStepping) GamePlay.placeBestMove(value)
                 onToChanged: value = 0
                 ToolTip {
                     text: qsTr("Iterate through found words")

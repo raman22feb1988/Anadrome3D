@@ -9,6 +9,7 @@ SpinBox {
     editable: true
 
     property string editedText: ""
+    property bool isStepping: false
 
     function commitText(delta) {
         var raw = (editedText !== "") ? editedText : contentItem.text
@@ -21,8 +22,8 @@ SpinBox {
         })
     }
 
-    up.onPressedChanged: if (control.up.pressed && editedText !== "") commitText(0)
-    down.onPressedChanged: if (control.down.pressed && editedText !== "") commitText(0)
+    up.onPressedChanged: if (control.up.pressed && editedText !== "") { isStepping = true; commitText(0); isStepping = false }
+    down.onPressedChanged: if (control.down.pressed && editedText !== "") { isStepping = true; commitText(0); isStepping = false }
 
     background: Rectangle {
         anchors.fill: parent

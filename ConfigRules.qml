@@ -47,7 +47,7 @@ GridLayout {
             from: 1
             to: 99
             value: 3
-            onValueChanged: config.numberOfPasses = value
+            onValueChanged: if (!isStepping) config.numberOfPasses = value
         }
         InfoTip { tiptext: qsTr("The number of moves each player can pass consecutively until the game ends") }
     }
@@ -64,7 +64,7 @@ GridLayout {
             from: 0
             to: 999
             value: 35
-            onValueChanged: config.bingoBonus = value
+            onValueChanged: if (!isStepping) config.bingoBonus = value
         }
         InfoTip { tiptext: qsTr("The 'bingo' bonus when all tiles from the rack are placed at once") }
     }
@@ -81,7 +81,7 @@ GridLayout {
             from: 0
             to: 999
             value: 0
-            onValueChanged: config.gameEndBonus = value
+            onValueChanged: if (!isStepping) config.gameEndBonus = value
         }
         InfoTip { tiptext: qsTr("Extra bonus awarded to the player who ends the game") }
     }
@@ -98,7 +98,7 @@ GridLayout {
             from: 0
             to: 999
             value: 0
-            onValueChanged: config.jokerPenalty = value
+            onValueChanged: if (!isStepping) config.jokerPenalty = value
         }
         InfoTip { tiptext: qsTr("Extra penalty for blank tile on the rack when the game ends") }
     }
@@ -115,7 +115,7 @@ GridLayout {
             from: 0
             to: 999
             value: 7
-            onValueChanged: config.limitedExchange = value
+            onValueChanged: if (!isStepping) config.limitedExchange = value
         }
         InfoTip { tiptext: qsTr("Minimum number of tiles in the bag required to allow exchanging letters") }
     }

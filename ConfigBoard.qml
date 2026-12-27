@@ -187,7 +187,7 @@ GridLayout {
     ColorSpinBox {
         id: sbSize
         value: 15
-        onValueChanged: resizeBoard()
+        onValueChanged: if (!isStepping) resizeBoard()
     }
     ColorLabel {
         id: lbTilePalette

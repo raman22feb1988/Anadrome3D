@@ -232,15 +232,17 @@ GridLayout {
                 from: 1
                 value: 1
                 onValueChanged: {
-                    var idx
-                    var z
-                    for (var i = 0; i < tmLetterSet.rowCount; i++) {
-                        idx = tvLetterSet.model.index(i, 2)
-                        z = tmLetterSet.getRow(i).count
-                        tmLetterSet.setData(idx, (z / multiplier) * value)
+                    if (!isStepping) {
+                        var idx
+                        var z
+                        for (var i = 0; i < tmLetterSet.rowCount; i++) {
+                            idx = tvLetterSet.model.index(i, 2)
+                            z = tmLetterSet.getRow(i).count
+                            tmLetterSet.setData(idx, (z / multiplier) * value)
+                        }
+                        updateLetterSum()
+                        multiplier = value
                     }
-                    updateLetterSum()
-                    multiplier = value
                 }
             }
             ColorLabel {
@@ -268,8 +270,10 @@ GridLayout {
             id: sbJoker
             value: 2
             onValueChanged: {
-                config.numberOfJokers = value
-                updateLetterSum()
+                if (!isStepping) {
+                    config.numberOfJokers = value
+                    updateLetterSum()
+                }
             }
         }
         InfoTip {
@@ -286,7 +290,7 @@ GridLayout {
         ColorSpinBox {
             id: sbPieces
             value: 7
-            onValueChanged: config.numberOfLettersOnRack = value
+            onValueChanged: if (!isStepping) config.numberOfLettersOnRack = value
         }
         InfoTip {
             tiptext: qsTr("You can define how many tiles should be available on the rack")
@@ -303,8 +307,10 @@ GridLayout {
             id: sbRandoms
             value: 0
             onValueChanged: {
-                config.numberOfRandomLetters = value
-                updateLetterSum()
+                if (!isStepping) {
+                    config.numberOfRandomLetters = value
+                    updateLetterSum()
+                }
             }
         }
         InfoTip {

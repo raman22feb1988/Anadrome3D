@@ -97,7 +97,7 @@ GridLayout {
             from: 0 //0sec
             to: 300 //5min
             value: 10
-            onValueChanged: config.wordCheckPeriod = value
+            onValueChanged: if (!isStepping) config.wordCheckPeriod = value
         }
         RowLayout {
             ColorLabel {
@@ -121,7 +121,7 @@ GridLayout {
             from: 0 //points
             to: 100
             value: 10
-            onValueChanged: config.wordCheckPenalty = value
+            onValueChanged: if (!isStepping) config.wordCheckPenalty = value
         }
         RowLayout {
             ColorLabel {
@@ -145,7 +145,7 @@ GridLayout {
             from: 0 //points
             to: 100
             value: 0
-            onValueChanged: config.wordCheckBonus = value
+            onValueChanged: if (!isStepping) config.wordCheckBonus = value
         }
         RowLayout {
             ColorLabel {
