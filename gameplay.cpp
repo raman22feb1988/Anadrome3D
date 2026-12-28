@@ -2154,6 +2154,9 @@ void GamePlay::buildLetterSetOrder(const QString &chars)
 
 bool GamePlay::confirmPass()
 {
+    if (!m_pMoves.last()->PlacedWord.isEmpty() || m_pRackModel->exchangeNumber() > 0)
+        return true;
+
     QMessageBox msgBox;
     msgBox.setWindowTitle(tr("Pass"));
     msgBox.setText(tr("Do you really want to pass?"));

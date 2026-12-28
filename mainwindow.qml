@@ -90,7 +90,7 @@ ApplicationWindow {
         icon.source: "qrc:///resources/nextplayer.png"
         icon.color: iconColor
         onTriggered: {
-            if (main.board.hasPlacedTiles() || GamePlay.confirmPass()) {
+            if (GamePlay.confirmPass()) {
                 GamePlay.isConnected
                     ? GamePlay.syncNextPlayer()
                     : GamePlay.nextPlayer()
