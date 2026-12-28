@@ -213,18 +213,6 @@ GridLayout {
                 }
             }
 
-            /* function removeAllEmptyRows() {
-                for (var i = tmLetterSet.rowCount - 1; i >= 0; i--) {
-                    var r = tmLetterSet.getRow(i)
-                    var emptyLetter = !r.letter || r.letter.toString().trim() === ""
-                    var emptyValue = (r.value === undefined || r.value < 0)
-                    var emptyCount = (r.count === undefined || r.count < 0)
-                    if (emptyLetter && emptyValue && emptyCount) {
-                        tmLetterSet.removeRow(i)
-                    }
-                }
-            } */
-
             delegate: Rectangle {
                 id: rcLetterSet
                 required property int row
@@ -253,7 +241,6 @@ GridLayout {
                     readonly property int column: rcLetterSet.column
                     readonly property var display: rcLetterSet.display
                     // Now row, column, and display are guaranteed to exist directly on textField
-                    property bool navigating: false
                     anchors.fill: parent
                     horizontalAlignment: TextInput.AlignHCenter
                     verticalAlignment: TextInput.AlignVCenter
@@ -262,18 +249,6 @@ GridLayout {
                     selectionColor: myPalette.highlight
                     selectedTextColor: myPalette.highlightedText
                     inputMethodHints: (column === 0) ? Qt.ImhNoPredictiveText : Qt.ImhDigitsOnly
-
-                    onActiveFocusChanged: {
-                        if (!activeFocus && !navigating) {
-                            var table = tvLetterSet
-                            Qt.callLater(function() {
-                                if (table) {
-                                    table.removeAllEmptyRows()
-                                    table.modelChanged()
-                                }
-                            })
-                        }
-                    }
 
                     Component.onCompleted: selectAll()
 
@@ -284,7 +259,6 @@ GridLayout {
 
                     // Mobile virtual keyboard "Next / Done / Enter" support
                     Keys.onDownPressed: (event) => {
-                        navigating = true
                         var table = tvLetterSet
                         var model = tmLetterSet
                         var sel = selectionModel
@@ -320,7 +294,6 @@ GridLayout {
                     }
 
                     Keys.onReturnPressed: (event) => {
-                        navigating = true
                         var table = tvLetterSet
                         var model = tmLetterSet
                         var sel = selectionModel
