@@ -66,6 +66,11 @@ Window {
     property real leftPaneRatio: 0.28
     property int activeTabIndex: 0
 
+    function commitActiveEdits() {
+        configRoot.contentItem.forceActiveFocus()
+        Qt.inputMethod.hide()
+    }
+
     Settings {
         id: configSettings
         category: "ScrConfig"
@@ -282,6 +287,7 @@ Window {
         return configData
     }
     function saveConfig(fileName) {
+        commitActiveEdits()
         GamePlay.saveConfig(fileName, getConfigData())
     }
     function loadConfig(fileName) {
@@ -462,7 +468,10 @@ Window {
     Action {
         id: acClose
         text: qsTr("Close")
-        onTriggered: config.close()
+        onTriggered: {
+            commitActiveEdits()
+            config.close()
+        }
     }
 
     Action {
@@ -491,7 +500,10 @@ Window {
         id: acResetConfig
         text: qsTr("Reset")
         icon.source: "qrc:///resources/reset.png"
-        onTriggered: applyConfig({})
+        onTriggered: {
+            commitActiveEdits()
+            applyConfig({})
+        }
     }
 
     SystemPalette {
