@@ -65,7 +65,9 @@ GridLayout {
         var nSum = 0
         if (tmLetterSet)
             for (var i = 0; i < tmLetterSet.rowCount; i++) {
-                nSum += tmLetterSet.getRow(i).count
+                var c = parseInt(tmLetterSet.getRow(i).count)
+                if (!isNaN(c))
+                    nSum += c
             }
         nSum += (sbJoker ? sbJoker.value : 0) + (sbRandoms ? sbRandoms.value : 0)
         lbNumberOfLetters.text = nSum.toString()
@@ -165,53 +167,133 @@ GridLayout {
             Layout.preferredWidth: contentWidth + sbLetterSet.width
             Layout.minimumHeight: 200
             Layout.preferredHeight: 220
-            // Layout.fillHeight: true
             ScrollBar.vertical: ScrollBar {
                 id: sbLetterSet
                 policy: Qt.ScrollBarAlwaysOn
             }
             clip: true
             model: tmLetterSet
+
+            selectionModel: ItemSelectionModel {
+                id: selectionModel
+                model: tvLetterSet.model
+            }
+
+            function appendEmptyRowAndEdit() {
+                var newRow = tmLetterSet.rowCount
+                tmLetterSet.appendRow({
+                    "letter": "",
+                    "value": "",
+                    "count": ""
+                })
+                tvLetterSet.forceLayout()
+                var idx = tvLetterSet.index(newRow, 0)
+                selectionModel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                tvLetterSet.positionViewAtRow(newRow, TableView.Contain)
+                tvLetterSet.edit(idx)
+            }
+
+            function checkAndRemoveEmptyRow(rowIdx) {
+                if (rowIdx < 0 || rowIdx >= tmLetterSet.rowCount)
+                    return
+                var r = tmLetterSet.getRow(rowIdx)
+                var isLetterEmpty = (r.letter === undefined || r.letter.toString().trim() === "")
+                var isValueEmpty = (r.value === undefined || r.value.toString().trim() === "")
+                var isCountEmpty = (r.count === undefined || r.count.toString().trim() === "")
+
+                if (isLetterEmpty && isValueEmpty && isCountEmpty) {
+                    tmLetterSet.removeRow(rowIdx)
+                }
+            }
+
+            Keys.onDownPressed: (event) => {
+                if (tmLetterSet.rowCount === 0) {
+                    appendEmptyRowAndEdit()
+                    event.accepted = true
+                } else if (selectionModel.currentIndex.row === tmLetterSet.rowCount - 1) {
+                    appendEmptyRowAndEdit()
+                    event.accepted = true
+                } else {
+                    event.accepted = false // let TableView move down normally
+                }
+            }
+
             delegate: Rectangle {
                 id: rcLetterSet
                 required property bool editing
-
+                required property bool current
                 implicitWidth: 75
                 implicitHeight: 20
                 color: myPalette.light
-                border.width: 1
-                border.color: myPalette.dark // midlight not visible on macOS
+                border.width: current ? 2 : 1
+                border.color: current ? myPalette.highlight : myPalette.dark
 
                 Text {
-                    text: display
+                    text: display !== undefined ? display : ""
                     visible: !editing
                     padding: 2
                     color: myPalette.windowText
                     anchors.centerIn: parent
                 }
+
                 TableView.editDelegate: TextInput {
                     id: textField
                     anchors.fill: parent
                     horizontalAlignment: TextInput.AlignHCenter
                     verticalAlignment: TextInput.AlignVCenter
-
-                    text: display
+                    text: display !== undefined ? display : ""
                     color: myPalette.text
                     selectionColor: myPalette.highlight
                     selectedTextColor: myPalette.highlightedText
+                    inputMethodHints: (column === 0) ? Qt.ImhNoPredictiveText : Qt.ImhDigitsOnly
+
                     Component.onCompleted: selectAll()
+
                     validator: RegularExpressionValidator {
-                        regularExpression: (column
-                                            === 0) ? /.+/ // any character, as many as possible
-                                                   : /\d|[1-9][0-9]*/ // either 0..9 or 1:9 followed by 0:9
+                        // Allow empty string so fields can be cleared to trigger row deletion
+                        regularExpression: (column === 0) ? /.*/ : /^(\d|[1-9][0-9]*)?$/
                     }
+
+                    Keys.onDownPressed: (event) => {
+                        tvLetterSet.closeEditor()
+                        if (row === tmLetterSet.rowCount - 1) {
+                            tvLetterSet.appendEmptyRowAndEdit()
+                        } else {
+                            var nextIdx = tvLetterSet.index(row + 1, column)
+                            selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
+                            tvLetterSet.edit(nextIdx)
+                        }
+                        event.accepted = true
+                    }
+
+                    // Mobile virtual keyboard "Next / Done / Enter" support
+                    Keys.onReturnPressed: (event) => {
+                        tvLetterSet.closeEditor()
+                        if (column < 2) {
+                            var nextColIdx = tvLetterSet.index(row, column + 1)
+                            selectionModel.setCurrentIndex(nextColIdx, ItemSelectionModel.ClearAndSelect)
+                            tvLetterSet.edit(nextColIdx)
+                        } else if (row === tmLetterSet.rowCount - 1) {
+                            tvLetterSet.appendEmptyRowAndEdit()
+                        } else {
+                            var nextRowIdx = tvLetterSet.index(row + 1, 0)
+                            selectionModel.setCurrentIndex(nextRowIdx, ItemSelectionModel.ClearAndSelect)
+                            tvLetterSet.edit(nextRowIdx)
+                        }
+                        event.accepted = true
+                    }
+
                     TableView.onCommit: {
+                        var trimmed = text.trim()
+                        var val = (trimmed === "") ? "" : ((column === 0) ? trimmed : parseInt(trimmed))
                         var idx = tvLetterSet.model.index(row, column)
-                        tmLetterSet.setData(idx, (column === 0) ? text : parseInt(text))
+                        tmLetterSet.setData(idx, val)
+                        tvLetterSet.checkAndRemoveEmptyRow(row)
                         tvLetterSet.modelChanged()
                     }
                 }
             }
+
             onModelChanged: {
                 checkDefault()
                 updateLetterSum()
@@ -237,8 +319,9 @@ GridLayout {
                         var z
                         for (var i = 0; i < tmLetterSet.rowCount; i++) {
                             idx = tvLetterSet.model.index(i, 2)
-                            z = tmLetterSet.getRow(i).count
-                            tmLetterSet.setData(idx, (z / multiplier) * value)
+                            z = parseInt(tmLetterSet.getRow(i).count)
+                            if (!isNaN(z))
+                                tmLetterSet.setData(idx, (z / multiplier) * value)
                         }
                         updateLetterSum()
                         multiplier = value
