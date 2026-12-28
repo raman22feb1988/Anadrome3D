@@ -230,6 +230,7 @@ GridLayout {
                 required property int row
                 required property int column
                 required property bool editing
+                required property var display
                 implicitWidth: 75
                 implicitHeight: 20
                 color: myPalette.light
@@ -248,9 +249,6 @@ GridLayout {
                 TableView.editDelegate: TextInput {
                     // Use rcLetterSet.row and rcLetterSet.column instead of declaring required properties here
                     id: textField
-                    required property int row
-                    required property int column
-                    required property var display
                     property bool navigating: false
                     anchors.fill: parent
                     horizontalAlignment: TextInput.AlignHCenter
@@ -315,10 +313,9 @@ GridLayout {
                     }
 
                     TableView.onCommit: {
-                        var r = row
                         var trimmed = text.trim()
                         var val = (column === 0) ? trimmed : (trimmed === "" ? -1 : parseInt(trimmed))
-                        tmLetterSet.setData(tmLetterSet.index(r, column), val)
+                        tmLetterSet.setData(tmLetterSet.index(row, column), val)
                         Qt.callLater(function() {
                             tvLetterSet.removeAllEmptyRows()
                             tvLetterSet.modelChanged()
