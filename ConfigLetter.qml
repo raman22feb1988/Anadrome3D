@@ -183,19 +183,18 @@ GridLayout {
                 model: tvLetterSet.model
             }
 
-            function appendEmptyRowAndEdit() {
+            function appendEmptyRowAndEdit(targetCol) {
+                var col = (targetCol !== undefined) ? targetCol : 0
                 var newRow = tmLetterSet.rowCount
                 tmLetterSet.appendRow({ "letter": "", "value": -1, "count": -1 })
-                var table = tvLetterSet
-                var model = tmLetterSet
-                var sel = selectionModel
+                var table = tvLetterSet, model = tmLetterSet, sel = selectionModel
                 Qt.callLater(function() {
                     if (!table) return
                     table.forceLayout()
                     table.positionViewAtRow(newRow, TableView.AlignBottom)
                     Qt.callLater(function() {
                         if (!table) return
-                        var idx = model.index(newRow, 0)
+                        var idx = model.index(newRow, col)
                         sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
                         table.edit(idx)
                     })
@@ -221,7 +220,7 @@ GridLayout {
                 var cur = selectionModel.currentIndex
                 if (!cur.valid) return
                 if (cur.row === tmLetterSet.rowCount - 1) {
-                    if (!isRowEmpty(cur.row)) appendEmptyRowAndEdit()
+                    if (!isRowEmpty(cur.row)) appendEmptyRowAndEdit(cur.column)
                     else edit(cur)
                 } else {
                     var nextIdx = tmLetterSet.index(cur.row + 1, cur.column)
@@ -300,7 +299,7 @@ GridLayout {
                         table.closeEditor()
                         if (r === model.rowCount - 1) {
                             Qt.callLater(() => {
-                                if (!table.isRowEmpty(r)) table.appendEmptyRowAndEdit()
+                                if (!table.isRowEmpty(r)) table.appendEmptyRowAndEdit(c)
                                 else {
                                     var idx = model.index(r, c)
                                     sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
@@ -337,7 +336,7 @@ GridLayout {
                             })
                         } else if (r === model.rowCount - 1) {
                             Qt.callLater(() => {
-                                if (!table.isRowEmpty(r)) table.appendEmptyRowAndEdit()
+                                if (!table.isRowEmpty(r)) table.appendEmptyRowAndEdit(c)
                                 else {
                                     var idx = model.index(r, 0)
                                     sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
