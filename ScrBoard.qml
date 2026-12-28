@@ -211,40 +211,24 @@ Item {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onEntered: tipMeaning.text = GamePlay.getMeaningAt(index)
                 onPressed: (mouse) => {
-                    if (!isPlaced && (aWhat !== String.fromCharCode(0))) {
-                        if (mouse.button === Qt.RightButton)
-                            GamePlay.removeLetter(index);
-                        if (mouse.button === Qt.LeftButton) {
-                            rackIndex = GamePlay.removeLetter(index)
-                            var p = mapToItem(rackList, mouseX, mouseY)
-                            rackItem = rackList.itemAtIndex(rackIndex)
-                            if (rackItem) {
-                                rackItem.dragStartedAt = Qt.point(rackIndex * (fieldSize + 1), 0)
-                                rackItem.hasDragOrigin = true
-                                rackItem.activeDropTarget = boardDropArea
-                                rackItem.dragAccept = true
-                                rackItem.x = p.x - fieldSize / 2
-                                rackItem.y = p.y - fieldSize / 2
-                                rackItem.z = Infinity
-                                drag.target = rackItem
-                                rackItem.manualDrag = true
-                            }
+                    if (isPlaced || aWhat === String.fromCharCode(0)) return
+                    if (mouse.button === Qt.RightButton) {
+                        GamePlay.removeLetter(index)
+                    } else if (mouse.button === Qt.LeftButton) {
+                        rackIndex = GamePlay.removeLetter(index)
+                        rackItem = rackList.itemAtIndex(rackIndex)
+                        if (rackItem) {
+                            rackItem.startManualDrag(mapToItem(rackList, mouseX, mouseY))
+                            drag.target = rackItem
                         }
                     }
                 }
                 onReleased: (mouse) => {
-                    if ((mouse.button === Qt.LeftButton) && rackItem) {
+                    if (mouse.button === Qt.LeftButton && rackItem) {
                         drag.target = null
                         var item = rackItem
                         rackItem = null
-                        item.maRack.released(mouse)
-                        item.manualDrag = false
-                        item.activeDropTarget = null
-                        item.dragAccept = false
-                        if (item.visible && !item.isSpringingBack) {
-                            item.x = item.rackIndex * (fieldSize + 1)
-                            item.y = 0
-                        }
+                        item.finishManualDrag()
                     }
                 }
             }
@@ -289,6 +273,22 @@ Item {
                 backAnim.stop()
                 x = rackIndex * (fieldSize + 1)
                 y = 0
+            }
+
+            function startManualDrag(posInRack) {
+                dragStartedAt = Qt.point(rackIndex * (fieldSize + 1), 0)
+                hasDragOrigin = true
+                activeDropTarget = null
+                dragAccept = false
+                x = posInRack.x - fieldSize / 2
+                y = posInRack.y - fieldSize / 2
+                z = Infinity
+                manualDrag = true
+            }
+
+            function finishManualDrag() {
+                manualDrag = false
+                maRack.released(null)
             }
 
             DropArea {
