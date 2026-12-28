@@ -41,7 +41,9 @@ GridLayout {
         if (index === -1)
             for (var i = 0; i < tmLetterSet.rowCount; i++) {
                 var r = tmLetterSet.rows[i]
-                letterlist.push(r.letter)
+                if (!r.letter || r.letter.toString().trim() === "")
+                    continue
+                letterlist.push(r.letter.toString().trim())
                 letterlist.push(Math.max(0, r.value))
                 letterlist.push(Math.max(0, r.count))
             }
