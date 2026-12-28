@@ -352,10 +352,11 @@ GridLayout {
                     }
 
                     TableView.onCommit: {
-                        var r = row
+                        var r = rcLetterSet.row
+                        var c = rcLetterSet.column
                         var trimmed = text.trim()
-                        var val = (column === 0) ? trimmed : (trimmed === "" ? -1 : parseInt(trimmed))
-                        tmLetterSet.setData(tmLetterSet.index(r, column), val)
+                        var val = (c === 0) ? trimmed : (trimmed === "" ? -1 : parseInt(trimmed))
+                        tmLetterSet.setData(tmLetterSet.index(r, c), val)
                         var table = tvLetterSet
                         Qt.callLater(function() {
                             if (table) {
