@@ -182,12 +182,18 @@ GridLayout {
             function appendEmptyRowAndEdit() {
                 var newRow = tmLetterSet.rowCount
                 tmLetterSet.appendRow({ "letter": "", "value": -1, "count": -1 })
+                var table = tvLetterSet
+                var model = tmLetterSet
+                var sel = selectionModel
                 Qt.callLater(function() {
-                    tvLetterSet.positionViewAtRow(newRow, TableView.AlignBottom)
+                    if (!table) return
+                    table.forceLayout()
+                    table.positionViewAtRow(newRow, TableView.AlignBottom)
                     Qt.callLater(function() {
-                        var idx = tmLetterSet.index(newRow, 0)
-                        selectionModel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                        tvLetterSet.edit(idx)
+                        if (!table) return
+                        var idx = model.index(newRow, 0)
+                        sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                        table.edit(idx)
                     })
                 })
             }
