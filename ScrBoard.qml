@@ -224,11 +224,12 @@ Item {
                     }
                 }
                 onReleased: (mouse) => {
-                    if (mouse.button === Qt.LeftButton && rackItem) {
+                    if ((mouse.button === Qt.LeftButton) && rackItem) {
                         drag.target = null
                         var item = rackItem
                         rackItem = null
-                        item.finishManualDrag()
+                        item.maRack.released(mouse)
+                        item.manualDrag = false
                     }
                 }
             }
@@ -266,7 +267,7 @@ Item {
             Drag.active: maRack.drag.active || manualDrag
             Drag.keys: "scrPiece"
 
-            onWidthChanged: if (!maRack.drag.active && !manualDrag) snapToSlot()
+            onWidthChanged: if (!maRack.drag.active && !manualDrag && !backAnim.running) snapToSlot()
             onVisibleChanged: if (visible && !maRack.drag.active && !manualDrag) snapToSlot()
             readonly property real slotX: rackIndex * (fieldSize + 1)
 
@@ -348,7 +349,9 @@ Item {
                         rcPiece.dragAccept = false
                         rcPiece.activeDropTarget = null
                         backAnimX.from = rcPiece.x
+                        backAnimX.to = rcPiece.dragStartedAt.x
                         backAnimY.from = rcPiece.y
+                        backAnimY.to = rcPiece.dragStartedAt.y
                         backAnim.start()
                     }
                 }
