@@ -183,6 +183,31 @@ GridLayout {
                 model: tvLetterSet.model
             }
 
+            Connections {
+                target: Qt.inputMethod
+                function onVisibleChanged() {
+                    if (Qt.inputMethod.visible && tvLetterSet.activeFocus) {
+                        Qt.callLater(function() {
+                            var cur = selectionModel.currentIndex
+                            if (cur.valid) {
+                                tvLetterSet.positionViewAtRow(cur.row, TableView.Contain)
+                            }
+                            // Also scroll the outer ScrConfig Flickable/ScrollView if available
+                            var p = tvLetterSet.mapToItem(null, 0, tvLetterSet.height)
+                            var kbTop = Qt.inputMethod.keyboardRectangle.y
+                            if (kbTop > 0 && p.y > kbTop) {
+                                var flick = tvLetterSet.parent
+                                while (flick && !flick.hasOwnProperty("contentY"))
+                                    flick = flick.parent
+                                if (flick) {
+                                    flick.contentY += (p.y - kbTop + 16)
+                                }
+                            }
+                        })
+                    }
+                }
+            }
+
             function appendEmptyRowAndEdit(targetCol) {
                 var col = (targetCol !== undefined) ? targetCol : 0
                 var newRow = tmLetterSet.rowCount
@@ -317,7 +342,6 @@ GridLayout {
                     color: myPalette.text
                     selectionColor: myPalette.highlight
                     selectedTextColor: myPalette.highlightedText
-                    // enterKeyType: (column < 2) ? Qt.EnterKeyNext : Qt.EnterKeyDone
                     inputMethodHints: (column === 0) ? Qt.ImhNoPredictiveText : Qt.ImhDigitsOnly
 
                     Component.onCompleted: {
@@ -497,5 +521,10 @@ GridLayout {
             onCheckedChanged: if (checked)
                                   config.ltr = false
         }
+    }
+
+    Item {
+        Layout.columnSpan: 2
+        Layout.preferredHeight: Qt.inputMethod.visible ? Qt.inputMethod.keyboardRectangle.height : 0
     }
 }
