@@ -2151,3 +2151,15 @@ void GamePlay::buildLetterSetOrder(const QString &chars)
             m_lLetterSetOrder.append(displayChar);
     }
 }
+
+bool GamePlay::confirmPass()
+{
+    QMessageBox msgBox;
+    msgBox.setWindowTitle(tr("Pass"));
+    msgBox.setText(tr("Do you really want to pass?"));
+    msgBox.setIcon(QMessageBox::Question);
+    msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+    msgBox.setDefaultButton(QMessageBox::No);
+    return msgBox.exec() == QMessageBox::Yes;
+}
+

@@ -141,6 +141,7 @@ template <> constexpr inline auto GamePlay::qt_create_metaobjectdata<qt_meta_tag
         "setComputeResults",
         "nResults",
         "download",
+        "confirmPass",
         "checkForUpdates",
         "runDemo",
         "localize",
@@ -467,237 +468,239 @@ template <> constexpr inline auto GamePlay::qt_create_metaobjectdata<qt_meta_tag
         QtMocHelpers::SlotData<void(QString)>(100, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::QString, 62 },
         }}),
+        // Slot 'confirmPass'
+        QtMocHelpers::SlotData<bool()>(101, 2, QMC::AccessPublic, QMetaType::Bool),
         // Method 'checkForUpdates'
-        QtMocHelpers::MethodData<void()>(101, 2, QMC::AccessPublic, QMetaType::Void),
-        // Method 'runDemo'
         QtMocHelpers::MethodData<void()>(102, 2, QMC::AccessPublic, QMetaType::Void),
+        // Method 'runDemo'
+        QtMocHelpers::MethodData<void()>(103, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'localize'
-        QtMocHelpers::MethodData<void(const QString)>(103, 2, QMC::AccessPublic, QMetaType::Void, {{
+        QtMocHelpers::MethodData<void(const QString)>(104, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::QString, 62 },
         }}),
         // Method 'deleteLocFile'
-        QtMocHelpers::MethodData<bool(const QString)>(104, 2, QMC::AccessPublic, QMetaType::Bool, {{
+        QtMocHelpers::MethodData<bool(const QString)>(105, 2, QMC::AccessPublic, QMetaType::Bool, {{
             { QMetaType::QString, 62 },
         }}),
         // Method 'connect'
-        QtMocHelpers::MethodData<void(QString, QString, QString, QString, QString)>(105, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 106 }, { QMetaType::QString, 107 }, { QMetaType::QString, 108 }, { QMetaType::QString, 109 },
-            { QMetaType::QString, 110 },
+        QtMocHelpers::MethodData<void(QString, QString, QString, QString, QString)>(106, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 107 }, { QMetaType::QString, 108 }, { QMetaType::QString, 109 }, { QMetaType::QString, 110 },
+            { QMetaType::QString, 111 },
         }}),
         // Method 'disconnect'
-        QtMocHelpers::MethodData<void()>(111, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(112, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'chat'
-        QtMocHelpers::MethodData<void(QString)>(112, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 113 },
+        QtMocHelpers::MethodData<void(QString)>(113, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 114 },
         }}),
         // Method 'canDrop'
-        QtMocHelpers::MethodData<bool(const unsigned int)>(114, 2, QMC::AccessPublic, QMetaType::Bool, {{
+        QtMocHelpers::MethodData<bool(const unsigned int)>(115, 2, QMC::AccessPublic, QMetaType::Bool, {{
             { QMetaType::UInt, 49 },
         }}),
         // Method 'canDrag'
-        QtMocHelpers::MethodData<bool()>(115, 2, QMC::AccessPublic, QMetaType::Bool),
+        QtMocHelpers::MethodData<bool()>(116, 2, QMC::AccessPublic, QMetaType::Bool),
         // Method 'exchangeLetter'
-        QtMocHelpers::MethodData<void(const unsigned int)>(116, 2, QMC::AccessPublic, QMetaType::Void, {{
+        QtMocHelpers::MethodData<void(const unsigned int)>(117, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::UInt, 48 },
         }}),
         // Method 'getLastError'
-        QtMocHelpers::MethodData<QString()>(117, 2, QMC::AccessPublic, QMetaType::QString),
+        QtMocHelpers::MethodData<QString()>(118, 2, QMC::AccessPublic, QMetaType::QString),
         // Method 'getPlayerName'
-        QtMocHelpers::MethodData<QString(const int)>(118, 2, QMC::AccessPublic, QMetaType::QString, {{
-            { QMetaType::Int, 119 },
+        QtMocHelpers::MethodData<QString(const int)>(119, 2, QMC::AccessPublic, QMetaType::QString, {{
+            { QMetaType::Int, 120 },
         }}),
         // Method 'addMessage'
-        QtMocHelpers::MethodData<void(QString, QString)>(120, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 57 }, { QMetaType::QString, 121 },
+        QtMocHelpers::MethodData<void(QString, QString)>(121, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 57 }, { QMetaType::QString, 122 },
         }}),
         // Method 'addMessage'
-        QtMocHelpers::MethodData<void(QString)>(120, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
+        QtMocHelpers::MethodData<void(QString)>(121, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
             { QMetaType::QString, 57 },
         }}),
         // Method 'saveConfig'
-        QtMocHelpers::MethodData<void(QString, QVariantMap)>(122, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 62 }, { 0x80000000 | 32, 123 },
+        QtMocHelpers::MethodData<void(QString, QVariantMap)>(123, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 62 }, { 0x80000000 | 32, 124 },
         }}),
         // Method 'loadConfig'
-        QtMocHelpers::MethodData<QVariantMap(QString)>(124, 2, QMC::AccessPublic, 0x80000000 | 32, {{
+        QtMocHelpers::MethodData<QVariantMap(QString)>(125, 2, QMC::AccessPublic, 0x80000000 | 32, {{
             { QMetaType::QString, 62 },
         }}),
         // Method 'saveGame'
-        QtMocHelpers::MethodData<void(QString, const bool)>(125, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 62 }, { QMetaType::Bool, 126 },
+        QtMocHelpers::MethodData<void(QString, const bool)>(126, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 62 }, { QMetaType::Bool, 127 },
         }}),
         // Method 'saveGame'
-        QtMocHelpers::MethodData<void(QString)>(125, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
+        QtMocHelpers::MethodData<void(QString)>(126, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
             { QMetaType::QString, 62 },
         }}),
         // Method 'loadGame'
-        QtMocHelpers::MethodData<void(QString, const bool)>(127, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 62 }, { QMetaType::Bool, 126 },
+        QtMocHelpers::MethodData<void(QString, const bool)>(128, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 62 }, { QMetaType::Bool, 127 },
         }}),
         // Method 'loadGame'
-        QtMocHelpers::MethodData<void(QString)>(127, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
+        QtMocHelpers::MethodData<void(QString)>(128, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
             { QMetaType::QString, 62 },
         }}),
         // Method 'getRemoteGames'
-        QtMocHelpers::MethodData<void()>(128, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(129, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'loadRemoteGame'
-        QtMocHelpers::MethodData<void(const int)>(129, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 130 },
+        QtMocHelpers::MethodData<void(const int)>(130, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 131 },
         }}),
         // Method 'loadDictionary'
-        QtMocHelpers::MethodData<void(const QString, const QString)>(131, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 62 }, { QMetaType::QString, 132 },
+        QtMocHelpers::MethodData<void(const QString, const QString)>(132, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 62 }, { QMetaType::QString, 133 },
         }}),
         // Method 'deleteDictionary'
-        QtMocHelpers::MethodData<void(const QString)>(133, 2, QMC::AccessPublic, QMetaType::Void, {{
+        QtMocHelpers::MethodData<void(const QString)>(134, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::QString, 62 },
         }}),
         // Method 'setCategoryChecked'
-        QtMocHelpers::MethodData<void(const QString, const bool, const bool)>(134, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 135 }, { QMetaType::Bool, 136 }, { QMetaType::Bool, 137 },
+        QtMocHelpers::MethodData<void(const QString, const bool, const bool)>(135, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 136 }, { QMetaType::Bool, 137 }, { QMetaType::Bool, 138 },
         }}),
         // Method 'setCategoryChecked'
-        QtMocHelpers::MethodData<void(const QString, const bool)>(134, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
-            { QMetaType::QString, 135 }, { QMetaType::Bool, 136 },
+        QtMocHelpers::MethodData<void(const QString, const bool)>(135, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
+            { QMetaType::QString, 136 }, { QMetaType::Bool, 137 },
         }}),
         // Method 'getCategoryChecked'
-        QtMocHelpers::MethodData<bool(const QString) const>(138, 2, QMC::AccessPublic, QMetaType::Bool, {{
-            { QMetaType::QString, 135 },
+        QtMocHelpers::MethodData<bool(const QString) const>(139, 2, QMC::AccessPublic, QMetaType::Bool, {{
+            { QMetaType::QString, 136 },
         }}),
         // Method 'computeMove'
-        QtMocHelpers::MethodData<void()>(139, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(140, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'placeBestMove'
-        QtMocHelpers::MethodData<void(const int)>(140, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 119 },
+        QtMocHelpers::MethodData<void(const int)>(141, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 120 },
         }}),
         // Method 'getVariation'
-        QtMocHelpers::MethodData<QStringList(const QString)>(141, 2, QMC::AccessPublic, QMetaType::QStringList, {{
-            { QMetaType::QString, 142 },
+        QtMocHelpers::MethodData<QStringList(const QString)>(142, 2, QMC::AccessPublic, QMetaType::QStringList, {{
+            { QMetaType::QString, 143 },
         }}),
         // Method 'wordByIndex'
-        QtMocHelpers::MethodData<QVariantMap(const int)>(143, 2, QMC::AccessPublic, 0x80000000 | 32, {{
-            { QMetaType::Int, 144 },
+        QtMocHelpers::MethodData<QVariantMap(const int)>(144, 2, QMC::AccessPublic, 0x80000000 | 32, {{
+            { QMetaType::Int, 145 },
         }}),
         // Method 'indexByWord'
-        QtMocHelpers::MethodData<int(const QString)>(145, 2, QMC::AccessPublic, QMetaType::Int, {{
-            { QMetaType::QString, 146 },
+        QtMocHelpers::MethodData<int(const QString)>(146, 2, QMC::AccessPublic, QMetaType::Int, {{
+            { QMetaType::QString, 147 },
         }}),
         // Method 'getMeaningAt'
-        QtMocHelpers::MethodData<QString(const int)>(147, 2, QMC::AccessPublic, QMetaType::QString, {{
-            { QMetaType::Int, 119 },
+        QtMocHelpers::MethodData<QString(const int)>(148, 2, QMC::AccessPublic, QMetaType::QString, {{
+            { QMetaType::Int, 120 },
         }}),
         // Method 'statInfoType'
-        QtMocHelpers::MethodData<void(const int)>(148, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 149 },
+        QtMocHelpers::MethodData<void(const int)>(149, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 150 },
         }}),
         // Method 'allStat'
-        QtMocHelpers::MethodData<QString()>(150, 2, QMC::AccessPublic, QMetaType::QString),
-        // Method 'version'
         QtMocHelpers::MethodData<QString()>(151, 2, QMC::AccessPublic, QMetaType::QString),
-        // Method 'config'
+        // Method 'version'
         QtMocHelpers::MethodData<QString()>(152, 2, QMC::AccessPublic, QMetaType::QString),
+        // Method 'config'
+        QtMocHelpers::MethodData<QString()>(153, 2, QMC::AccessPublic, QMetaType::QString),
         // Method 'replaceDigraph'
-        QtMocHelpers::MethodData<QString(const QString)>(153, 2, QMC::AccessPublic, QMetaType::QString, {{
+        QtMocHelpers::MethodData<QString(const QString)>(154, 2, QMC::AccessPublic, QMetaType::QString, {{
             { QMetaType::QString, 55 },
         }}),
         // Method 'networkName'
-        QtMocHelpers::MethodData<QString()>(154, 2, QMC::AccessPublic, QMetaType::QString),
+        QtMocHelpers::MethodData<QString()>(155, 2, QMC::AccessPublic, QMetaType::QString),
         // Method 'doInvite'
-        QtMocHelpers::MethodData<void(QString)>(155, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 156 },
+        QtMocHelpers::MethodData<void(QString)>(156, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 157 },
         }}),
         // Method 'setOpenForGames'
-        QtMocHelpers::MethodData<void(bool)>(157, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Bool, 158 },
+        QtMocHelpers::MethodData<void(bool)>(158, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 159 },
         }}),
         // Method 'doLeave'
-        QtMocHelpers::MethodData<void()>(159, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(160, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'syncNewGame'
-        QtMocHelpers::MethodData<void(QVariantMap)>(160, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { 0x80000000 | 32, 161 },
+        QtMocHelpers::MethodData<void(QVariantMap)>(161, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 32, 162 },
         }}),
         // Method 'rejectNewGame'
-        QtMocHelpers::MethodData<void()>(162, 2, QMC::AccessPublic, QMetaType::Void),
-        // Method 'syncNextPlayer'
         QtMocHelpers::MethodData<void()>(163, 2, QMC::AccessPublic, QMetaType::Void),
-        // Method 'syncChallengeWord'
+        // Method 'syncNextPlayer'
         QtMocHelpers::MethodData<void()>(164, 2, QMC::AccessPublic, QMetaType::Void),
-        // Method 'syncCambioSecco'
+        // Method 'syncChallengeWord'
         QtMocHelpers::MethodData<void()>(165, 2, QMC::AccessPublic, QMetaType::Void),
+        // Method 'syncCambioSecco'
+        QtMocHelpers::MethodData<void()>(166, 2, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'boardModel'
-        QtMocHelpers::PropertyData<boardmodel*>(166, 0x80000000 | 167, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<boardmodel*>(167, 0x80000000 | 168, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'cubeModel'
-        QtMocHelpers::PropertyData<cubemodel*>(168, 0x80000000 | 169, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<cubemodel*>(169, 0x80000000 | 170, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'rackModel'
-        QtMocHelpers::PropertyData<rackmodel*>(170, 0x80000000 | 171, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<rackmodel*>(171, 0x80000000 | 172, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'msgModel'
-        QtMocHelpers::PropertyData<msgmodel*>(172, 0x80000000 | 173, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<msgmodel*>(173, 0x80000000 | 174, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'gamecourseModel'
-        QtMocHelpers::PropertyData<gamecoursemodel*>(174, 0x80000000 | 175, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<gamecoursemodel*>(175, 0x80000000 | 176, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'dicListModel'
-        QtMocHelpers::PropertyData<dictionarymodel*>(176, 0x80000000 | 177, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<dictionarymodel*>(177, 0x80000000 | 178, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'locListModel'
-        QtMocHelpers::PropertyData<locList*>(178, 0x80000000 | 179, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<locList*>(179, 0x80000000 | 180, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'playersTreeModel'
-        QtMocHelpers::PropertyData<playersTree*>(180, 0x80000000 | 181, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<playersTree*>(181, 0x80000000 | 182, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'remoteGames'
-        QtMocHelpers::PropertyData<remoteGamesModel*>(182, 0x80000000 | 183, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<remoteGamesModel*>(183, 0x80000000 | 184, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'isChallenge'
-        QtMocHelpers::PropertyData<bool>(184, QMetaType::Bool, QMC::DefaultPropertyFlags, 4),
+        QtMocHelpers::PropertyData<bool>(185, QMetaType::Bool, QMC::DefaultPropertyFlags, 4),
         // property 'isRunning'
-        QtMocHelpers::PropertyData<bool>(185, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<bool>(186, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
         // property 'isComputing'
-        QtMocHelpers::PropertyData<bool>(186, QMetaType::Bool, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<bool>(187, QMetaType::Bool, QMC::DefaultPropertyFlags, 2),
         // property 'isHistory'
-        QtMocHelpers::PropertyData<bool>(187, QMetaType::Bool, QMC::DefaultPropertyFlags, 3),
+        QtMocHelpers::PropertyData<bool>(188, QMetaType::Bool, QMC::DefaultPropertyFlags, 3),
         // property 'isInitialized'
-        QtMocHelpers::PropertyData<bool>(188, QMetaType::Bool, QMC::DefaultPropertyFlags, 5),
+        QtMocHelpers::PropertyData<bool>(189, QMetaType::Bool, QMC::DefaultPropertyFlags, 5),
         // property 'is3D'
         QtMocHelpers::PropertyData<bool>(65, QMetaType::Bool, QMC::DefaultPropertyFlags, 6),
         // property 'cambioSecco'
-        QtMocHelpers::PropertyData<bool>(189, QMetaType::Bool, QMC::DefaultPropertyFlags, 7),
+        QtMocHelpers::PropertyData<bool>(190, QMetaType::Bool, QMC::DefaultPropertyFlags, 7),
         // property 'boardSize'
-        QtMocHelpers::PropertyData<int>(190, QMetaType::Int, QMC::DefaultPropertyFlags, 0),
+        QtMocHelpers::PropertyData<int>(191, QMetaType::Int, QMC::DefaultPropertyFlags, 0),
         // property 'isAccepted'
-        QtMocHelpers::PropertyData<bool>(191, QMetaType::Bool, QMC::DefaultPropertyFlags, 8),
+        QtMocHelpers::PropertyData<bool>(192, QMetaType::Bool, QMC::DefaultPropertyFlags, 8),
         // property 'currentMove'
-        QtMocHelpers::PropertyData<int>(192, QMetaType::Int, QMC::DefaultPropertyFlags, 12),
+        QtMocHelpers::PropertyData<int>(193, QMetaType::Int, QMC::DefaultPropertyFlags, 12),
         // property 'currentPlayer'
-        QtMocHelpers::PropertyData<int>(193, QMetaType::Int, QMC::DefaultPropertyFlags, 13),
+        QtMocHelpers::PropertyData<int>(194, QMetaType::Int, QMC::DefaultPropertyFlags, 13),
         // property 'numberOfPlayers'
-        QtMocHelpers::PropertyData<int>(194, QMetaType::Int, QMC::DefaultPropertyFlags, 14),
+        QtMocHelpers::PropertyData<int>(195, QMetaType::Int, QMC::DefaultPropertyFlags, 14),
         // property 'activeDimension'
-        QtMocHelpers::PropertyData<int>(195, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 9),
+        QtMocHelpers::PropertyData<int>(196, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 9),
         // property 'activePosition'
-        QtMocHelpers::PropertyData<int>(196, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 10),
+        QtMocHelpers::PropertyData<int>(197, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 10),
         // property 'lastError'
-        QtMocHelpers::PropertyData<QString>(197, QMetaType::QString, QMC::DefaultPropertyFlags, 11),
+        QtMocHelpers::PropertyData<QString>(198, QMetaType::QString, QMC::DefaultPropertyFlags, 11),
         // property 'statInfo'
-        QtMocHelpers::PropertyData<QString>(198, QMetaType::QString, QMC::DefaultPropertyFlags, 19),
+        QtMocHelpers::PropertyData<QString>(199, QMetaType::QString, QMC::DefaultPropertyFlags, 19),
         // property 'statTotal'
-        QtMocHelpers::PropertyData<QVariantList>(199, 0x80000000 | 29, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 20),
+        QtMocHelpers::PropertyData<QVariantList>(200, 0x80000000 | 29, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 20),
         // property 'rackCounts'
-        QtMocHelpers::PropertyData<QVariantList>(200, 0x80000000 | 29, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 19),
+        QtMocHelpers::PropertyData<QVariantList>(201, 0x80000000 | 29, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 19),
         // property 'unseenTiles'
-        QtMocHelpers::PropertyData<QString>(201, QMetaType::QString, QMC::DefaultPropertyFlags, 19),
+        QtMocHelpers::PropertyData<QString>(202, QMetaType::QString, QMC::DefaultPropertyFlags, 19),
         // property 'unseenTileCount'
-        QtMocHelpers::PropertyData<int>(202, QMetaType::Int, QMC::DefaultPropertyFlags, 19),
+        QtMocHelpers::PropertyData<int>(203, QMetaType::Int, QMC::DefaultPropertyFlags, 19),
         // property 'm_lPlayerNames'
-        QtMocHelpers::PropertyData<QStringList>(203, QMetaType::QStringList, QMC::DefaultPropertyFlags, 22),
+        QtMocHelpers::PropertyData<QStringList>(204, QMetaType::QStringList, QMC::DefaultPropertyFlags, 22),
         // property 'seed'
-        QtMocHelpers::PropertyData<QString>(204, QMetaType::QString, QMC::DefaultPropertyFlags, 23),
+        QtMocHelpers::PropertyData<QString>(205, QMetaType::QString, QMC::DefaultPropertyFlags, 23),
         // property 'computeProgress'
-        QtMocHelpers::PropertyData<int>(205, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 16),
+        QtMocHelpers::PropertyData<int>(206, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 16),
         // property 'computeResults'
-        QtMocHelpers::PropertyData<int>(206, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 15),
+        QtMocHelpers::PropertyData<int>(207, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 15),
         // property 'wordCount'
-        QtMocHelpers::PropertyData<int>(207, QMetaType::Int, QMC::DefaultPropertyFlags, 18),
+        QtMocHelpers::PropertyData<int>(208, QMetaType::Int, QMC::DefaultPropertyFlags, 18),
         // property 'isConnected'
-        QtMocHelpers::PropertyData<bool>(208, QMetaType::Bool, QMC::DefaultPropertyFlags, 21),
+        QtMocHelpers::PropertyData<bool>(209, QMetaType::Bool, QMC::DefaultPropertyFlags, 21),
         // property 'isLocalPlayer'
-        QtMocHelpers::PropertyData<bool>(209, QMetaType::Bool, QMC::DefaultPropertyFlags, 25),
+        QtMocHelpers::PropertyData<bool>(210, QMetaType::Bool, QMC::DefaultPropertyFlags, 25),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -790,69 +793,71 @@ void GamePlay::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, vo
         case 66: _t->setComputeProgress((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
         case 67: _t->setComputeResults((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
         case 68: _t->download((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 69: _t->checkForUpdates(); break;
-        case 70: _t->runDemo(); break;
-        case 71: _t->localize((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 72: { bool _r = _t->deleteLocFile((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 69: { bool _r = _t->confirmPass();
             if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
-        case 73: _t->connect((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[4])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[5]))); break;
-        case 74: _t->disconnect(); break;
-        case 75: _t->chat((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 76: { bool _r = _t->canDrop((*reinterpret_cast<std::add_pointer_t<uint>>(_a[1])));
+        case 70: _t->checkForUpdates(); break;
+        case 71: _t->runDemo(); break;
+        case 72: _t->localize((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 73: { bool _r = _t->deleteLocFile((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
-        case 77: { bool _r = _t->canDrag();
+        case 74: _t->connect((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[4])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[5]))); break;
+        case 75: _t->disconnect(); break;
+        case 76: _t->chat((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 77: { bool _r = _t->canDrop((*reinterpret_cast<std::add_pointer_t<uint>>(_a[1])));
             if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
-        case 78: _t->exchangeLetter((*reinterpret_cast<std::add_pointer_t<uint>>(_a[1]))); break;
-        case 79: { QString _r = _t->getLastError();
+        case 78: { bool _r = _t->canDrag();
+            if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
+        case 79: _t->exchangeLetter((*reinterpret_cast<std::add_pointer_t<uint>>(_a[1]))); break;
+        case 80: { QString _r = _t->getLastError();
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 80: { QString _r = _t->getPlayerName((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
+        case 81: { QString _r = _t->getPlayerName((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 81: _t->addMessage((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
-        case 82: _t->addMessage((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 83: _t->saveConfig((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QVariantMap>>(_a[2]))); break;
-        case 84: { QVariantMap _r = _t->loadConfig((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 82: _t->addMessage((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 83: _t->addMessage((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 84: _t->saveConfig((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QVariantMap>>(_a[2]))); break;
+        case 85: { QVariantMap _r = _t->loadConfig((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QVariantMap*>(_a[0]) = std::move(_r); }  break;
-        case 85: _t->saveGame((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2]))); break;
-        case 86: _t->saveGame((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 87: _t->loadGame((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2]))); break;
-        case 88: _t->loadGame((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 89: _t->getRemoteGames(); break;
-        case 90: _t->loadRemoteGame((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 91: _t->loadDictionary((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
-        case 92: _t->deleteDictionary((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 93: _t->setCategoryChecked((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[3]))); break;
-        case 94: _t->setCategoryChecked((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2]))); break;
-        case 95: { bool _r = _t->getCategoryChecked((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 86: _t->saveGame((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2]))); break;
+        case 87: _t->saveGame((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 88: _t->loadGame((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2]))); break;
+        case 89: _t->loadGame((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 90: _t->getRemoteGames(); break;
+        case 91: _t->loadRemoteGame((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 92: _t->loadDictionary((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 93: _t->deleteDictionary((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 94: _t->setCategoryChecked((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[3]))); break;
+        case 95: _t->setCategoryChecked((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2]))); break;
+        case 96: { bool _r = _t->getCategoryChecked((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
-        case 96: _t->computeMove(); break;
-        case 97: _t->placeBestMove((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 98: { QStringList _r = _t->getVariation((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 97: _t->computeMove(); break;
+        case 98: _t->placeBestMove((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 99: { QStringList _r = _t->getVariation((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QStringList*>(_a[0]) = std::move(_r); }  break;
-        case 99: { QVariantMap _r = _t->wordByIndex((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
+        case 100: { QVariantMap _r = _t->wordByIndex((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QVariantMap*>(_a[0]) = std::move(_r); }  break;
-        case 100: { int _r = _t->indexByWord((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 101: { int _r = _t->indexByWord((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<int*>(_a[0]) = std::move(_r); }  break;
-        case 101: { QString _r = _t->getMeaningAt((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
+        case 102: { QString _r = _t->getMeaningAt((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 102: _t->statInfoType((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 103: { QString _r = _t->allStat();
+        case 103: _t->statInfoType((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 104: { QString _r = _t->allStat();
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 104: { QString _r = _t->version();
+        case 105: { QString _r = _t->version();
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 105: { QString _r = _t->config();
+        case 106: { QString _r = _t->config();
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 106: { QString _r = _t->replaceDigraph((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 107: { QString _r = _t->replaceDigraph((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 107: { QString _r = _t->networkName();
+        case 108: { QString _r = _t->networkName();
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 108: _t->doInvite((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 109: _t->setOpenForGames((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
-        case 110: _t->doLeave(); break;
-        case 111: _t->syncNewGame((*reinterpret_cast<std::add_pointer_t<QVariantMap>>(_a[1]))); break;
-        case 112: _t->rejectNewGame(); break;
-        case 113: _t->syncNextPlayer(); break;
-        case 114: _t->syncChallengeWord(); break;
-        case 115: _t->syncCambioSecco(); break;
+        case 109: _t->doInvite((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 110: _t->setOpenForGames((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 111: _t->doLeave(); break;
+        case 112: _t->syncNewGame((*reinterpret_cast<std::add_pointer_t<QVariantMap>>(_a[1]))); break;
+        case 113: _t->rejectNewGame(); break;
+        case 114: _t->syncNextPlayer(); break;
+        case 115: _t->syncChallengeWord(); break;
+        case 116: _t->syncCambioSecco(); break;
         default: ;
         }
     }
@@ -1026,14 +1031,14 @@ int GamePlay::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 116)
+        if (_id < 117)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 116;
+        _id -= 117;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 116)
+        if (_id < 117)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 116;
+        _id -= 117;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty

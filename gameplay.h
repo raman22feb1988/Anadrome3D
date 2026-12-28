@@ -236,6 +236,7 @@ public slots:
     void setComputeProgress(const int aProgress);
     void setComputeResults(const int nResults) { m_nComputeResults = nResults; emit computeResultsChanged(); }
     void download(QString fileName) { m_pDownloadManager->download(fileName); }
+    bool confirmPass();
 
 signals:
     void onSend(const network::MessageType msgType, const QString msgReceiver, QString msgText);

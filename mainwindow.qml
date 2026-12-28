@@ -67,34 +67,6 @@ ApplicationWindow {
             config.applyConfig(configData)
             newgame.setPlayers(configData)
         }
-        function onCurrentPlayerChanged() {
-            if (dlgConfirmPass.opened)
-                dlgConfirmPass.close()
-        }
-    }
-
-    Dialog {
-        id: dlgConfirmPass
-        title: qsTr("Pass")
-        modal: true
-        anchors.centerIn: parent
-        standardButtons: Dialog.Yes | Dialog.No
-
-        RowLayout {
-            spacing: 12
-            Image {
-                source: "image://theme/dialog-question"
-                sourceSize: Qt.size(32, 32)
-                visible: status === Image.Ready
-            }
-            Label {
-                text: qsTr("Do you really want to pass?")
-            }
-        }
-
-        onAccepted: GamePlay.isConnected
-                    ? GamePlay.syncNextPlayer()
-                    : GamePlay.nextPlayer()
     }
 
     Action {
@@ -111,17 +83,17 @@ ApplicationWindow {
     }
     Action {
         id: acNextPlayer
-        text: qsTr(" Next Player")
+        text: qsTr("Next Player")
         shortcut: StandardKey.NextChild
         enabled: GamePlay.isRunning && GamePlay.isAccepted && !GamePlay.isHistory && !GamePlay.isComputing
         property string tip: enabled ? text : GamePlay.getLastError()
-        icon.source: " qrc:///resources/nextplayer.png"
+        icon.source: "qrc:///resources/nextplayer.png"
         icon.color: iconColor
         onTriggered: {
-            if (main.board.hasPlacedTiles()) {
-                GamePlay.isConnected ? GamePlay.syncNextPlayer() : GamePlay.nextPlayer()
-            } else {
-                dlgConfirmPass.open()
+            if (main.board.hasPlacedTiles() || GamePlay.confirmPass()) {
+                GamePlay.isConnected
+                    ? GamePlay.syncNextPlayer()
+                    : GamePlay.nextPlayer()
             }
         }
     }
