@@ -2155,7 +2155,7 @@ void GamePlay::buildLetterSetOrder(const QString &chars)
 bool GamePlay::confirmPass()
 {
     QMessageBox msgBox;
-    msgBox.setWindowTitle(tr("Confirmation"));
+    msgBox.setWindowTitle(tr("Pass"));
     msgBox.setText(tr("Do you really want to pass?"));
     msgBox.setIcon(QMessageBox::Question);
     msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
@@ -2163,6 +2163,7 @@ bool GamePlay::confirmPass()
 
     QObject::connect(this, &GamePlay::currentPlayerChanged, &msgBox, &QMessageBox::reject);
     QObject::connect(this, &GamePlay::isRunningChanged, &msgBox, &QMessageBox::reject);
+    QObject::connect(this, &GamePlay::connectedChanged, &msgBox, &QMessageBox::reject);
 
     return msgBox.exec() == QMessageBox::Yes;
 }
