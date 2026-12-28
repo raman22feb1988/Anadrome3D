@@ -65,8 +65,8 @@ GridLayout {
         var nSum = 0
         if (tmLetterSet)
             for (var i = 0; i < tmLetterSet.rowCount; i++) {
-                var c = parseInt(tmLetterSet.getRow(i).count)
-                if (!isNaN(c))
+                var c = tmLetterSet.getRow(i).count
+                if (c > 0)
                     nSum += c
             }
         nSum += (sbJoker ? sbJoker.value : 0) + (sbRandoms ? sbRandoms.value : 0)
@@ -326,10 +326,11 @@ GridLayout {
                         var idx
                         var z
                         for (var i = 0; i < tmLetterSet.rowCount; i++) {
-                            idx = tvLetterSet.model.index(i, 2)
-                            z = parseInt(tmLetterSet.getRow(i).count)
-                            if (!isNaN(z))
+                            z = tmLetterSet.getRow(i).count
+                            if (z > 0) {
+                                idx = tvLetterSet.model.index(i, 2)
                                 tmLetterSet.setData(idx, (z / multiplier) * value)
+                            }
                         }
                         updateLetterSum()
                         multiplier = value
