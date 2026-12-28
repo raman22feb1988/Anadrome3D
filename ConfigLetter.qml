@@ -294,16 +294,16 @@ GridLayout {
 
                 implicitWidth: 75
                 implicitHeight: 20
-                color: (current || selected) && !editing ? myPalette.highlight : myPalette.light
-                border.width: 1
-                border.color: myPalette.dark // midlight not visible on macOS
+                color: myPalette.light
+                border.width: (current || selected) && !editing ? 2 : 1
+                border.color: (current || selected) && !editing ? myPalette.highlight : myPalette.dark // midlight not visible on macOS
 
                 Text {
                     // Display blank when numeric sentinel is -1
                     text: (column === 0) ? (display ?? "") : (display < 0 ? "" : display)
                     visible: !editing
                     padding: 2
-                    color: (current || selected) ? myPalette.highlightedText : myPalette.windowText
+                    color: myPalette.windowText
                     anchors.centerIn: parent
                 }
 
