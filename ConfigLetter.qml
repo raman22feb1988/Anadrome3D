@@ -181,20 +181,14 @@ GridLayout {
 
             function appendEmptyRowAndEdit() {
                 var newRow = tmLetterSet.rowCount
-                tmLetterSet.appendRow({
-                    "letter": "",
-                    "value": -1,
-                    "count": -1
-                })
+                tmLetterSet.appendRow({ "letter": "", "value": -1, "count": -1 })
                 Qt.callLater(function() {
-                    tvLetterSet.forceLayout()
                     tvLetterSet.positionViewAtRow(newRow, TableView.AlignBottom)
-                    if (tvLetterSet.contentHeight > tvLetterSet.height) {
-                        tvLetterSet.contentY = tvLetterSet.contentHeight - tvLetterSet.height
-                    }
-                    var modelIdx = tmLetterSet.index(newRow, 0)
-                    selectionModel.setCurrentIndex(modelIdx, ItemSelectionModel.ClearAndSelect)
-                    tvLetterSet.edit(modelIdx)
+                    Qt.callLater(function() {
+                        var idx = tmLetterSet.index(newRow, 0)
+                        selectionModel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                        tvLetterSet.edit(idx)
+                    })
                 })
             }
 
@@ -212,12 +206,11 @@ GridLayout {
             }
 
             Keys.onDownPressed: (event) => {
-                if (tmLetterSet.rowCount === 0 || selectionModel.currentIndex.row === tmLetterSet.rowCount - 1) {
-                    appendEmptyRowAndEdit()
-                    event.accepted = true
-                } else {
-                    event.accepted = false // let TableView move down normally
-                }
+                var r = row, c = column
+                tvLetterSet.closeEditor()
+                if (r === tmLetterSet.rowCount - 1) tvLetterSet.appendEmptyRowAndEdit()
+                else Qt.callLater(() => tvLetterSet.edit(tmLetterSet.index(r + 1, c)))
+                event.accepted = true
             }
 
             delegate: Rectangle {
@@ -241,6 +234,9 @@ GridLayout {
 
                 TableView.editDelegate: TextInput {
                     id: textField
+                    required property int row
+                    required property int column
+                    required property var display
                     anchors.fill: parent
                     horizontalAlignment: TextInput.AlignHCenter
                     verticalAlignment: TextInput.AlignVCenter
@@ -293,14 +289,14 @@ GridLayout {
                     }
 
                     TableView.onCommit: {
+                        var r = row
                         var trimmed = text.trim()
-                        var val = (column === 0)
-                                  ? trimmed
-                                  : (trimmed === "" ? -1 : parseInt(trimmed))
-                        var idx = tmLetterSet.index(row, column)
-                        tmLetterSet.setData(idx, val)
-                        tvLetterSet.checkAndRemoveEmptyRow(row)
-                        tvLetterSet.modelChanged()
+                        var val = (column === 0) ? trimmed : (trimmed === "" ? -1 : parseInt(trimmed))
+                        tmLetterSet.setData(tmLetterSet.index(r, column), val)
+                        Qt.callLater(function() {
+                            tvLetterSet.checkAndRemoveEmptyRow(r)
+                            tvLetterSet.modelChanged()
+                        })
                     }
                 }
             }
