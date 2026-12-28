@@ -2158,7 +2158,7 @@ bool GamePlay::confirmPass()
         return true;
 
     QMessageBox msgBox;
-    msgBox.setWindowTitle(tr("Pass"));
+    msgBox.setWindowTitle(tr("Confirmation"));
     msgBox.setText(tr("Do you really want to pass?"));
     msgBox.setIcon(QMessageBox::Question);
     msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);

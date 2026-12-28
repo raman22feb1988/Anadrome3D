@@ -187,8 +187,7 @@ Item {
                     rcPiece.border.color = "transparent"
                     drag.source.dragAccept = false
                     drag.source.activeDropTarget = null
-                    drag.source.x = drag.source.dragStartedAt.x
-                    drag.source.y = drag.source.dragStartedAt.y
+                    drag.source.snapToSlot()
                     GamePlay.dropLetter(drag.source.rackIndex, index)
                     if (drag.source.pieceIsJoker) {
                         var p = mapToItem(board, drag.x, drag.y)
@@ -283,32 +282,33 @@ Item {
             Drag.active: maRack.drag.active || manualDrag
             Drag.keys: "scrPiece"
 
-            onVisibleChanged: {
-                if (visible && !maRack.drag.active && !manualDrag && !backAnim.running) {
-                    x = rackIndex * (fieldSize + 1)
-                    y = 0
-                }
+            onWidthChanged: if (!maRack.drag.active && !manualDrag) snapToSlot()
+            onVisibleChanged: if (visible && !maRack.drag.active && !manualDrag) snapToSlot()
+
+            function snapToSlot() {
+                backAnim.stop()
+                x = rackIndex * (fieldSize + 1)
+                y = 0
             }
 
             DropArea {
                 id: rackDropArea
                 keys: "scrPiece"
                 anchors.fill: parent
-                onEntered: (drag)=> {
+                onEntered: (drag) => {
                     drag.source.activeDropTarget = rackDropArea
                     drag.source.dragAccept = true
                 }
-                onExited: (drag)=> {
+                onExited: (drag) => {
                     if (drag && drag.source && drag.source.activeDropTarget === rackDropArea) {
                         drag.source.dragAccept = false
                         drag.source.activeDropTarget = null
                     }
                 }
-                onDropped: (drag)=> {
+                onDropped: (drag) => {
                     drag.source.dragAccept = false
                     drag.source.activeDropTarget = null
-                    drag.source.x = drag.source.dragStartedAt.x
-                    drag.source.y = drag.source.dragStartedAt.y
+                    drag.source.snapToSlot()
                     GamePlay.dropLetterRack(drag.source.rackIndex, index)
                 }
             }
