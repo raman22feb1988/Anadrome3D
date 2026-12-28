@@ -238,6 +238,37 @@ GridLayout {
                 }
             }
 
+            Keys.onUpPressed: (event) => {
+                var cur = selectionModel.currentIndex
+                if (!cur.valid) return
+                if (cur.row > 0) {
+                    var nextIdx = tmLetterSet.index(cur.row - 1, cur.column)
+                    selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
+                    positionViewAtRow(cur.row - 1, TableView.Contain)
+                }
+                event.accepted = true
+            }
+
+            Keys.onLeftPressed: (event) => {
+                var cur = selectionModel.currentIndex
+                if (!cur.valid) return
+                if (cur.column > 0) {
+                    var nextIdx = tmLetterSet.index(cur.row, cur.column - 1)
+                    selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
+                }
+                event.accepted = true
+            }
+
+            Keys.onRightPressed: (event) => {
+                var cur = selectionModel.currentIndex
+                if (!cur.valid) return
+                if (cur.column < 2) {
+                    var nextIdx = tmLetterSet.index(cur.row, cur.column + 1)
+                    selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
+                }
+                event.accepted = true
+            }
+
             delegate: Rectangle {
                 id: rcLetterSet
                 required property int row
