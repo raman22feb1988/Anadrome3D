@@ -268,15 +268,16 @@ Item {
 
             onWidthChanged: if (!maRack.drag.active && !manualDrag) snapToSlot()
             onVisibleChanged: if (visible && !maRack.drag.active && !manualDrag) snapToSlot()
+            readonly property real slotX: rackIndex * (fieldSize + 1)
 
             function snapToSlot() {
                 backAnim.stop()
-                x = rackIndex * (fieldSize + 1)
+                x = slotX
                 y = 0
             }
 
             function startManualDrag(posInRack) {
-                dragStartedAt = Qt.point(rackIndex * (fieldSize + 1), 0)
+                dragStartedAt = Qt.point(slotX, 0)
                 hasDragOrigin = true
                 activeDropTarget = null
                 dragAccept = false
@@ -325,7 +326,7 @@ Item {
                             GamePlay.exchangeLetter(index)
                     } else if ((mouse.button === Qt.LeftButton) && GamePlay.canDrag()) {
                         drag.target = parent
-                        rcPiece.dragStartedAt = Qt.point(rackIndex * (fieldSize + 1), 0)
+                        rcPiece.dragStartedAt = Qt.point(slotX, 0)
                         rcPiece.hasDragOrigin = true
                         rcPiece.z = Infinity // topmost z-order
                     }
