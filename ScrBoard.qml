@@ -302,8 +302,8 @@ Item {
             }
 
             function finishManualDrag() {
-                manualDrag = false
                 maRack.released(null)
+                manualDrag = false
             }
 
             DropArea {
