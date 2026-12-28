@@ -186,7 +186,7 @@ GridLayout {
             Connections {
                 target: Qt.inputMethod
                 function onVisibleChanged() {
-                    if (tvLetterSet.activeFocus || Qt.application.focusObject !== null) {
+                    if (Qt.inputMethod.visible && configLetter.visible) {
                         Qt.callLater(function() {
                             var cur = selectionModel.currentIndex
                             if (cur.valid) {
