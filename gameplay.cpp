@@ -2154,7 +2154,7 @@ void GamePlay::buildLetterSetOrder(const QString &chars)
 
 bool GamePlay::confirmPass()
 {
-    if (!m_pMoves.last()->PlacedWord.isEmpty() || m_pRackModel->exchangeNumber() > 0)
+    if ((!m_pMoves.isEmpty() && !m_pMoves.last()->PlacedWord.isEmpty()) || m_pRackModel->exchangeNumber() > 0)
         return true;
 
     QMessageBox msgBox;
