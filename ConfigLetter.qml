@@ -217,14 +217,6 @@ GridLayout {
                 }
             }
 
-            Keys.onDownPressed: (event) => {
-                var r = row, c = column
-                tvLetterSet.closeEditor()
-                if (r === tmLetterSet.rowCount - 1) tvLetterSet.appendEmptyRowAndEdit()
-                else Qt.callLater(() => tvLetterSet.edit(tmLetterSet.index(r + 1, c)))
-                event.accepted = true
-            }
-
             delegate: Rectangle {
                 id: rcLetterSet
                 required property int row
@@ -285,14 +277,18 @@ GridLayout {
                     // Mobile virtual keyboard "Next / Done / Enter" support
                     Keys.onDownPressed: (event) => {
                         navigating = true
-                        tvLetterSet.closeEditor()
-                        if (row === tmLetterSet.rowCount - 1) {
-                            tvLetterSet.appendEmptyRowAndEdit()
+                        var table = tvLetterSet
+                        var model = tmLetterSet
+                        var sel = selectionModel
+                        var r = row, c = column
+                        table.closeEditor()
+                        if (r === model.rowCount - 1) {
+                            table.appendEmptyRowAndEdit()
                         } else {
                             Qt.callLater(function() {
-                                var nextIdx = tmLetterSet.index(row + 1, column)
-                                selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
-                                tvLetterSet.edit(nextIdx)
+                                var nextIdx = model.index(r + 1, c)
+                                sel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
+                                table.edit(nextIdx)
                             })
                         }
                         event.accepted = true
@@ -300,20 +296,24 @@ GridLayout {
 
                     Keys.onReturnPressed: (event) => {
                         navigating = true
-                        tvLetterSet.closeEditor()
-                        if (column < 2) {
+                        var table = tvLetterSet
+                        var model = tmLetterSet
+                        var sel = selectionModel
+                        var r = row, c = column
+                        table.closeEditor()
+                        if (c < 2) {
                             Qt.callLater(function() {
-                                var nextColIdx = tmLetterSet.index(row, column + 1)
-                                selectionModel.setCurrentIndex(nextColIdx, ItemSelectionModel.ClearAndSelect)
-                                tvLetterSet.edit(nextColIdx)
+                                var nextColIdx = model.index(r, c + 1)
+                                sel.setCurrentIndex(nextColIdx, ItemSelectionModel.ClearAndSelect)
+                                table.edit(nextColIdx)
                             })
-                        } else if (row === tmLetterSet.rowCount - 1) {
-                            tvLetterSet.appendEmptyRowAndEdit()
+                        } else if (r === model.rowCount - 1) {
+                            table.appendEmptyRowAndEdit()
                         } else {
                             Qt.callLater(function() {
-                                var nextRowIdx = tmLetterSet.index(row + 1, 0)
-                                selectionModel.setCurrentIndex(nextRowIdx, ItemSelectionModel.ClearAndSelect)
-                                tvLetterSet.edit(nextRowIdx)
+                                var nextRowIdx = model.index(r + 1, 0)
+                                sel.setCurrentIndex(nextRowIdx, ItemSelectionModel.ClearAndSelect)
+                                table.edit(nextRowIdx)
                             })
                         }
                         event.accepted = true
@@ -323,9 +323,12 @@ GridLayout {
                         var trimmed = text.trim()
                         var val = (column === 0) ? trimmed : (trimmed === "" ? -1 : parseInt(trimmed))
                         tmLetterSet.setData(tmLetterSet.index(row, column), val)
+                        var table = tvLetterSet
                         Qt.callLater(function() {
-                            tvLetterSet.removeAllEmptyRows()
-                            tvLetterSet.modelChanged()
+                            if (table) {
+                                table.removeAllEmptyRows()
+                                table.modelChanged()
+                            }
                         })
                     }
                 }
