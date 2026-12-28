@@ -291,9 +291,15 @@ GridLayout {
                 }
 
                 TapHandler {
-                    onTapped: {
+                    onTapped: (eventPoint, button) => {
                         tvLetterSet.forceActiveFocus()
-                        selectionModel.setCurrentIndex(tmLetterSet.index(row, column), ItemSelectionModel.ClearAndSelect)
+                        var idx = tmLetterSet.index(row, column)
+                        selectionModel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                        if (point.device.type === PointerDevice.TouchScreen
+                                || Qt.platform.os === "android"
+                                || Qt.platform.os === "ios") {
+                            tvLetterSet.edit(idx)
+                        }
                     }
                 }
 
@@ -311,9 +317,13 @@ GridLayout {
                     color: myPalette.text
                     selectionColor: myPalette.highlight
                     selectedTextColor: myPalette.highlightedText
+                    // enterKeyType: (column < 2) ? Qt.EnterKeyNext : Qt.EnterKeyDone
                     inputMethodHints: (column === 0) ? Qt.ImhNoPredictiveText : Qt.ImhDigitsOnly
 
-                    Component.onCompleted: selectAll()
+                    Component.onCompleted: {
+                        forceActiveFocus()
+                        selectAll()
+                    }
 
                     validator: RegularExpressionValidator {
                         // Allow empty string so fields can be cleared to trigger row deletion
