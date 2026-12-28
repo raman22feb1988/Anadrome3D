@@ -40,9 +40,10 @@ GridLayout {
         var letterlist = []
         if (index === -1)
             for (var i = 0; i < tmLetterSet.rowCount; i++) {
-                letterlist.push(tmLetterSet.rows[i].letter)
-                letterlist.push(tmLetterSet.rows[i].value)
-                letterlist.push(tmLetterSet.rows[i].count)
+                var r = tmLetterSet.rows[i]
+                letterlist.push(r.letter)
+                letterlist.push(Math.max(0, r.value))
+                letterlist.push(Math.max(0, r.count))
             }
         else
             letterlist = defaults.languages[index].letters
@@ -211,7 +212,7 @@ GridLayout {
                 }
             }
 
-            function removeAllEmptyRows() {
+            /* function removeAllEmptyRows() {
                 for (var i = tmLetterSet.rowCount - 1; i >= 0; i--) {
                     var r = tmLetterSet.getRow(i)
                     var emptyLetter = !r.letter || r.letter.toString().trim() === ""
@@ -221,7 +222,7 @@ GridLayout {
                         tmLetterSet.removeRow(i)
                     }
                 }
-            }
+            } */
 
             delegate: Rectangle {
                 id: rcLetterSet
@@ -247,9 +248,9 @@ GridLayout {
                 TableView.editDelegate: TextInput {
                     // Use rcLetterSet.row and rcLetterSet.column instead of declaring required properties here
                     id: textField
-                    required property int row
-                    required property int column
-                    required property var display
+                    readonly property int row: rcLetterSet.row
+                    readonly property int column: rcLetterSet.column
+                    readonly property int display: rcLetterSet.display
                     // Now row, column, and display are guaranteed to exist directly on textField
                     property bool navigating: false
                     anchors.fill: parent
@@ -289,8 +290,21 @@ GridLayout {
                         var r = row, c = column
                         table.closeEditor()
                         if (r === model.rowCount - 1) {
-                            table.appendEmptyRowAndEdit()
+                            var rowData = model.getRow(r)
+                            var isEmpty = (!rowData.letter || rowData.letter.toString().trim() === "")
+                                          && (rowData.value === undefined || rowData.value < 0)
+                                          && (rowData.count === undefined || rowData.count < 0)
+                            if (!isEmpty) {
+                                table.appendEmptyRowAndEdit()
+                            } else {
+                                Qt.callLater(function() {
+                                    var sameIdx = model.index(r, c)
+                                    sel.setCurrentIndex(sameIdx, ItemSelectionModel.ClearAndSelect)
+                                    table.edit(sameIdx)
+                                })
+                            }
                         } else {
+                            // ... move to r + 1
                             Qt.callLater(function() {
                                 var nextIdx = model.index(r + 1, c)
                                 sel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
@@ -314,7 +328,19 @@ GridLayout {
                                 table.edit(nextColIdx)
                             })
                         } else if (r === model.rowCount - 1) {
-                            table.appendEmptyRowAndEdit()
+                            var rowData = model.getRow(r)
+                            var isEmpty = (!rowData.letter || rowData.letter.toString().trim() === "")
+                                          && (rowData.value === undefined || rowData.value < 0)
+                                          && (rowData.count === undefined || rowData.count < 0)
+                            if (!isEmpty) {
+                                table.appendEmptyRowAndEdit()
+                            } else {
+                                Qt.callLater(function() {
+                                    var sameIdx = model.index(r, 0)
+                                    sel.setCurrentIndex(sameIdx, ItemSelectionModel.ClearAndSelect)
+                                    table.edit(sameIdx)
+                                })
+                            }
                         } else {
                             Qt.callLater(function() {
                                 var nextRowIdx = model.index(r + 1, 0)
@@ -326,13 +352,14 @@ GridLayout {
                     }
 
                     TableView.onCommit: {
+                        var r = row
                         var trimmed = text.trim()
                         var val = (column === 0) ? trimmed : (trimmed === "" ? -1 : parseInt(trimmed))
-                        tmLetterSet.setData(tmLetterSet.index(row, column), val)
+                        tmLetterSet.setData(tmLetterSet.index(r, column), val)
                         var table = tvLetterSet
                         Qt.callLater(function() {
                             if (table) {
-                                table.removeAllEmptyRows()
+                                table.checkAndRemoveEmptyRow(r)
                                 table.modelChanged()
                             }
                         })
