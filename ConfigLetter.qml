@@ -235,6 +235,54 @@ GridLayout {
                 }
             }
 
+            Keys.onUpPressed: (event) => {
+                if (row > 0) {
+                    var r = row, c = column, tbl = tvLetterSet, mdl = tmLetterSet, sel = selectionModel
+                    tbl.closeEditor()
+                    Qt.callLater(() => {
+                        if (tbl.isRowEmpty(r)) mdl.removeRow(r)
+                        var idx = mdl.index(r - 1, c)
+                        sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                        tbl.edit(idx)
+                    })
+                }
+                event.accepted = true
+            }
+
+            Keys.onLeftPressed: (event) => {
+                if (selectedText !== "" || cursorPosition > 0 || column === 0) {
+                    event.accepted = false
+                    return
+                }
+                var r = row, c = column, tbl = tvLetterSet, mdl = tmLetterSet, sel = selectionModel
+                tbl.movingAcrossRow = true
+                tbl.closeEditor()
+                Qt.callLater(() => {
+                    var idx = mdl.index(r, c - 1)
+                    sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                    tbl.edit(idx)
+                    tbl.movingAcrossRow = false
+                })
+                event.accepted = true
+            }
+
+            Keys.onRightPressed: (event) => {
+                if (selectedText !== "" || cursorPosition < text.length || column === 2) {
+                    event.accepted = false
+                    return
+                }
+                var r = row, c = column, tbl = tvLetterSet, mdl = tmLetterSet, sel = selectionModel
+                tbl.movingAcrossRow = true
+                tbl.closeEditor()
+                Qt.callLater(() => {
+                    var idx = mdl.index(r, c + 1)
+                    sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                    tbl.edit(idx)
+                    tbl.movingAcrossRow = false
+                })
+                event.accepted = true
+            }
+
             delegate: Rectangle {
                 id: rcLetterSet
                 required property int row
