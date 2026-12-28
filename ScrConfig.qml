@@ -679,6 +679,14 @@ Window {
                 SplitView.minimumWidth: 100
                 SplitView.fillWidth: true
                 color: myPalette.window
+
+                TapHandler {
+                    onTapped: {
+                        rightPane.forceActiveFocus()
+                        Qt.inputMethod.hide()
+                    }
+                }
+
                 ScrollView {
                     id: scrollView
                     anchors.fill: parent
