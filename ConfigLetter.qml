@@ -216,57 +216,54 @@ GridLayout {
                 return emptyLetter && emptyValue && emptyCount
             }
 
-            Keys.onDownPressed: (event) => {
+            function navigate(dRow, dCol, keepEditing, wrapRow) {
                 var cur = selectionModel.currentIndex
                 if (!cur.valid) return
-                if (cur.row === tmLetterSet.rowCount - 1) {
-                    if (!isRowEmpty(cur.row)) appendEmptyRowAndEdit(cur.column)
-                    else edit(cur)
-                } else {
-                    var nextIdx = tmLetterSet.index(cur.row + 1, cur.column)
-                    selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
-                    positionViewAtRow(cur.row + 1, TableView.Contain)
+                var r = cur.row, c = cur.column
+                var table = tvLetterSet, model = tmLetterSet, sel = selectionModel
+
+                if (keepEditing) {
+                    if (dCol !== 0) movingAcrossRow = true
+                    closeEditor()
                 }
-                event.accepted = true
+
+                Qt.callLater(function() {
+                    var removed = keepEditing && dRow !== 0 && table.isRowEmpty(r)
+                    if (removed) model.removeRow(r)
+
+                    var nextRow = removed ? r + (dRow < 0 ? -1 : 0) : r + dRow
+                    var nextCol = c + dCol
+
+                    if (wrapRow && nextCol > 2) {
+                        nextCol = 0
+                        nextRow = removed ? r : r + 1
+                    }
+
+                    if ((dRow > 0 || wrapRow) && nextRow >= model.rowCount) {
+                        if (!table.isRowEmpty(model.rowCount - 1))
+                            table.appendEmptyRowAndEdit(nextCol)
+                        else if (keepEditing)
+                            table.edit(model.index(model.rowCount - 1, nextCol))
+                    } else if (nextRow >= 0 && nextRow < model.rowCount && nextCol >= 0 && nextCol <= 2) {
+                        var idx = model.index(nextRow, nextCol)
+                        sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                        table.positionViewAtRow(nextRow, TableView.Contain)
+                        if (keepEditing) table.edit(idx)
+                    }
+                    table.movingAcrossRow = false
+                })
             }
 
-            Keys.onReturnPressed: (event) => {
+            Keys.onDownPressed: (e) => { navigate(1, 0, false, false); e.accepted = true }
+            Keys.onUpPressed: (e) => { navigate(-1, 0, false, false); e.accepted = true }
+            Keys.onLeftPressed: (e) => { navigate(0, -1, false, false); e.accepted = true }
+            Keys.onRightPressed: (e) => { navigate(0, 1, false, false); e.accepted = true }
+            Keys.onReturnPressed: (e) => {
                 var cur = selectionModel.currentIndex
                 if (cur.valid) {
                     edit(cur)
-                    event.accepted = true
+                    e.accepted = true
                 }
-            }
-
-            Keys.onUpPressed: (event) => {
-                var cur = selectionModel.currentIndex
-                if (!cur.valid) return
-                if (cur.row > 0) {
-                    var nextIdx = tmLetterSet.index(cur.row - 1, cur.column)
-                    selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
-                    positionViewAtRow(cur.row - 1, TableView.Contain)
-                }
-                event.accepted = true
-            }
-
-            Keys.onLeftPressed: (event) => {
-                var cur = selectionModel.currentIndex
-                if (!cur.valid) return
-                if (cur.column > 0) {
-                    var nextIdx = tmLetterSet.index(cur.row, cur.column - 1)
-                    selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
-                }
-                event.accepted = true
-            }
-
-            Keys.onRightPressed: (event) => {
-                var cur = selectionModel.currentIndex
-                if (!cur.valid) return
-                if (cur.column < 2) {
-                    var nextIdx = tmLetterSet.index(cur.row, cur.column + 1)
-                    selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
-                }
-                event.accepted = true
             }
 
             delegate: Rectangle {
@@ -324,118 +321,26 @@ GridLayout {
                     }
 
                     // Mobile virtual keyboard "Next / Done / Enter" support
-                    Keys.onDownPressed: (event) => {
-                        var table = tvLetterSet, model = tmLetterSet, sel = selectionModel
-                        var r = row, c = column
-                        table.closeEditor()
-                        if (r === model.rowCount - 1) {
-                            Qt.callLater(() => {
-                                if (!table.isRowEmpty(r)) table.appendEmptyRowAndEdit(c)
-                                else {
-                                    var idx = model.index(r, c)
-                                    sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                                    table.edit(idx)
-                                }
-                            })
-                        } else {
-                            Qt.callLater(() => {
-                                // ... move to r + 1
-                                var removed = table.isRowEmpty(r)
-                                if (removed) model.removeRow(r)
-                                var nextRow = removed ? r : r + 1
-                                if (nextRow < model.rowCount) {
-                                    var idx = model.index(nextRow, c)
-                                    sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                                    table.edit(idx)
-                                }
-                            })
-                        }
-                        event.accepted = true
-                    }
+                    Keys.onDownPressed: (e) => { tvLetterSet.navigate(1, 0, true, false); e.accepted = true }
+                    Keys.onUpPressed: (e) => { tvLetterSet.navigate(-1, 0, true, false); e.accepted = true }
+                    Keys.onReturnPressed: (e) => { tvLetterSet.navigate(0, 1, true, true); e.accepted = true }
 
-                    Keys.onReturnPressed: (event) => {
-                        var table = tvLetterSet, model = tmLetterSet, sel = selectionModel
-                        var r = row, c = column
-                        table.closeEditor()
-                        if (c < 2) {
-                            table.movingAcrossRow = true
-                            Qt.callLater(() => {
-                                var idx = model.index(r, c + 1)
-                                sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                                table.edit(idx)
-                                table.movingAcrossRow = false
-                            })
-                        } else if (r === model.rowCount - 1) {
-                            Qt.callLater(() => {
-                                if (!table.isRowEmpty(r)) table.appendEmptyRowAndEdit(c)
-                                else {
-                                    var idx = model.index(r, 0)
-                                    sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                                    table.edit(idx)
-                                }
-                            })
-                        } else {
-                            // ... move to r + 1
-                            Qt.callLater(() => {
-                                var removed = table.isRowEmpty(r)
-                                if (removed) model.removeRow(r)
-                                var nextRow = removed ? r : r + 1
-                                if (nextRow < model.rowCount) {
-                                    var idx = model.index(nextRow, 0)
-                                    sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                                    table.edit(idx)
-                                }
-                            })
-                        }
-                        event.accepted = true
-                    }
-
-                    Keys.onUpPressed: (event) => {
-                        if (row > 0) {
-                            var r = row, c = column, tbl = tvLetterSet, mdl = tmLetterSet, sel = selectionModel
-                            tbl.closeEditor()
-                            Qt.callLater(() => {
-                                if (tbl.isRowEmpty(r)) mdl.removeRow(r)
-                                var idx = mdl.index(r - 1, c)
-                                sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                                tbl.edit(idx)
-                            })
-                        }
-                        event.accepted = true
-                    }
-
-                    Keys.onLeftPressed: (event) => {
+                    Keys.onLeftPressed: (e) => {
                         if (selectedText !== "" || cursorPosition > 0 || column === 0) {
-                            event.accepted = false
+                            e.accepted = false
                             return
                         }
-                        var r = row, c = column, tbl = tvLetterSet, mdl = tmLetterSet, sel = selectionModel
-                        tbl.movingAcrossRow = true
-                        tbl.closeEditor()
-                        Qt.callLater(() => {
-                            var idx = mdl.index(r, c - 1)
-                            sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                            tbl.edit(idx)
-                            tbl.movingAcrossRow = false
-                        })
-                        event.accepted = true
+                        tvLetterSet.navigate(0, -1, true, false)
+                        e.accepted = true
                     }
 
-                    Keys.onRightPressed: (event) => {
+                    Keys.onRightPressed: (e) => {
                         if (selectedText !== "" || cursorPosition < text.length || column === 2) {
-                            event.accepted = false
+                            e.accepted = false
                             return
                         }
-                        var r = row, c = column, tbl = tvLetterSet, mdl = tmLetterSet, sel = selectionModel
-                        tbl.movingAcrossRow = true
-                        tbl.closeEditor()
-                        Qt.callLater(() => {
-                            var idx = mdl.index(r, c + 1)
-                            sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                            tbl.edit(idx)
-                            tbl.movingAcrossRow = false
-                        })
-                        event.accepted = true
+                        tvLetterSet.navigate(0, 1, true, false)
+                        e.accepted = true
                     }
 
                     TableView.onCommit: {
