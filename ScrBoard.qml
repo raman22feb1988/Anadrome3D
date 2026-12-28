@@ -216,19 +216,7 @@ Item {
                         GamePlay.removeLetter(index)
                     } else if (mouse.button === Qt.LeftButton) {
                         // Prevent onVisibleChanged from snapping while removeLetter restores visibility
-                        for (var i = 0; i < rackList.count; ++i) {
-                            var candidate = rackList.itemAtIndex(i)
-                            if (candidate && !candidate.visible)
-                                candidate.manualDrag = true
-                        }
                         rackIndex = GamePlay.removeLetter(index)
-                        for (var j = 0; j < rackList.count; ++j) {
-                            if (j !== rackIndex) {
-                                var other = rackList.itemAtIndex(j)
-                                if (other && !other.visible)
-                                    other.manualDrag = false
-                            }
-                        }
                         rackItem = rackList.itemAtIndex(rackIndex)
                         if (rackItem) {
                             rackItem.startManualDrag(mapToItem(rackList, mouseX, mouseY))
@@ -292,6 +280,7 @@ Item {
 
             function startManualDrag(posInRack) {
                 backAnim.stop()
+                dragStartedAt = Qt.point(slotX, 0)
                 hasDragOrigin = true
                 activeDropTarget = null
                 dragAccept = false
