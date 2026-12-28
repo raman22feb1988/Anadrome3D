@@ -215,7 +215,20 @@ Item {
                     if (mouse.button === Qt.RightButton) {
                         GamePlay.removeLetter(index)
                     } else if (mouse.button === Qt.LeftButton) {
+                        // Prevent onVisibleChanged from snapping while removeLetter restores visibility
+                        for (var i = 0; i < rackList.count; ++i) {
+                            var candidate = rackList.itemAtIndex(i)
+                            if (candidate && !candidate.visible)
+                                candidate.manualDrag = true
+                        }
                         rackIndex = GamePlay.removeLetter(index)
+                        for (var j = 0; j < rackList.count; ++j) {
+                            if (j !== rackIndex) {
+                                var other = rackList.itemAtIndex(j)
+                                if (other && !other.visible)
+                                    other.manualDrag = false
+                            }
+                        }
                         rackItem = rackList.itemAtIndex(rackIndex)
                         if (rackItem) {
                             rackItem.startManualDrag(mapToItem(rackList, mouseX, mouseY))
@@ -265,6 +278,7 @@ Item {
 
             Drag.active: maRack.drag.active || manualDrag
             Drag.keys: "scrPiece"
+            Drag.hotSpot: Qt.point(fieldSize / 2, fieldSize / 2)
 
             onWidthChanged: if (!maRack.drag.active && !manualDrag) snapToSlot()
             onVisibleChanged: if (visible && !maRack.drag.active && !manualDrag) snapToSlot()
@@ -278,14 +292,13 @@ Item {
 
             function startManualDrag(posInRack) {
                 backAnim.stop()
-                manualDrag = true
-                dragStartedAt = Qt.point(slotX, 0)
                 hasDragOrigin = true
                 activeDropTarget = null
                 dragAccept = false
                 x = posInRack.x - fieldSize / 2
                 y = posInRack.y - fieldSize / 2
                 z = Infinity
+                manualDrag = true
             }
 
             function finishManualDrag() {
