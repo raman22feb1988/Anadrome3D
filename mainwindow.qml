@@ -69,6 +69,16 @@ ApplicationWindow {
         }
     }
 
+    MessageDialog {
+        id: dlgConfirmPass
+        title: qsTr("Confirmation")
+        text: qsTr("Do you really want to pass?")
+        buttons: MessageDialog.Yes | MessageDialog.No
+        onAccepted: GamePlay.isConnected
+                    ? GamePlay.syncNextPlayer()
+                    : GamePlay.nextPlayer()
+    }
+
     Action {
         id: acNewGame
         text: qsTr("New Game")
@@ -83,15 +93,19 @@ ApplicationWindow {
     }
     Action {
         id: acNextPlayer
-        text: qsTr("Next Player")
+        text: qsTr(" Next Player")
         shortcut: StandardKey.NextChild
         enabled: GamePlay.isRunning && GamePlay.isAccepted && !GamePlay.isHistory && !GamePlay.isComputing
         property string tip: enabled ? text : GamePlay.getLastError()
-        icon.source: "qrc:///resources/nextplayer.png"
+        icon.source: " qrc:///resources/nextplayer.png"
         icon.color: iconColor
-        onTriggered: GamePlay.isConnected
-                     ? GamePlay.syncNextPlayer()
-                     : GamePlay.nextPlayer()
+        onTriggered: {
+            if (main.board.hasPlacedTiles()) {
+                GamePlay.isConnected ? GamePlay.syncNextPlayer() : GamePlay.nextPlayer()
+            } else {
+                dlgConfirmPass.open()
+            }
+        }
     }
     Action {
         id: acChallenge

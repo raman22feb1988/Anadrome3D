@@ -15,6 +15,16 @@ Item {
         var sizeByWidth = width / (GamePlay.boardSize + 1.5)
         fieldSize = Math.max(12, Math.floor(Math.min(sizeByHeight, sizeByWidth)))
     }
+
+    function hasPlacedTiles() {
+        for (var i = 0; i < rackList.count; ++i) {
+            var item = rackList.itemAtIndex(i)
+            if (item && (!item.visible || item.pieceIsExchange))
+                return true
+        }
+        return false
+    }
+
     onWidthChanged: updateFieldSize();
     onHeightChanged: updateFieldSize();
 
@@ -259,6 +269,7 @@ Item {
         ScrPiece {
             id: rcPiece
             property int rackIndex: index
+            property bool pieceIsExchange: isExchange
             property alias maRack: maRack //required to call released() for backAnim
             property bool isSpringingBack: backAnim.running
 
