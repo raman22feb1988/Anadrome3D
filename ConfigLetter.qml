@@ -223,8 +223,12 @@ GridLayout {
                 if (cur.row === tmLetterSet.rowCount - 1) {
                     if (!isRowEmpty(cur.row)) appendEmptyRowAndEdit()
                     else edit(cur)
-                    event.accepted = true
+                } else {
+                    var nextIdx = tmLetterSet.index(cur.row + 1, cur.column)
+                    selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
+                    positionViewAtRow(cur.row + 1, TableView.Contain)
                 }
+                event.accepted = true
             }
 
             Keys.onReturnPressed: (event) => {
