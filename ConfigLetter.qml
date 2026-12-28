@@ -181,16 +181,19 @@ GridLayout {
 
             function appendEmptyRowAndEdit() {
                 var newRow = tmLetterSet.rowCount
-                // Use -1 as sentinel for empty numeric cells so TableModel keeps double/int type
                 tmLetterSet.appendRow({
                     "letter": "",
                     "value": -1,
                     "count": -1
                 })
                 Qt.callLater(function() {
+                    tvLetterSet.forceLayout()
+                    tvLetterSet.positionViewAtRow(newRow, TableView.AlignBottom)
+                    if (tvLetterSet.contentHeight > tvLetterSet.height) {
+                        tvLetterSet.contentY = tvLetterSet.contentHeight - tvLetterSet.height
+                    }
                     var modelIdx = tmLetterSet.index(newRow, 0)
                     selectionModel.setCurrentIndex(modelIdx, ItemSelectionModel.ClearAndSelect)
-                    tvLetterSet.positionViewAtRow(newRow, TableView.Contain)
                     tvLetterSet.edit(modelIdx)
                 })
             }
