@@ -289,6 +289,7 @@ GridLayout {
                         var model = tmLetterSet
                         var sel = selectionModel
                         var r = row, c = column
+                        var prevCount = model.rowCount
                         table.closeEditor()
                         if (r === model.rowCount - 1) {
                             var rowData = model.getRow(r)
@@ -307,9 +308,12 @@ GridLayout {
                         } else {
                             // ... move to r + 1
                             Qt.callLater(function() {
-                                var nextIdx = model.index(r + 1, c)
-                                sel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
-                                table.edit(nextIdx)
+                                var targetRow = (model.rowCount < prevCount) ? r : r + 1
+                                if (targetRow < model.rowCount) {
+                                    var nextIdx = model.index(targetRow, c)
+                                    sel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
+                                    table.edit(nextIdx)
+                                    }
                             })
                         }
                         event.accepted = true
@@ -321,6 +325,7 @@ GridLayout {
                         var model = tmLetterSet
                         var sel = selectionModel
                         var r = row, c = column
+                        var prevCount = model.rowCount
                         table.closeEditor()
                         if (c < 2) {
                             table.movingAcrossRow = true
@@ -347,9 +352,12 @@ GridLayout {
                         } else {
                             // ... move to r + 1
                             Qt.callLater(function() {
-                                var nextRowIdx = model.index(r + 1, 0)
-                                sel.setCurrentIndex(nextRowIdx, ItemSelectionModel.ClearAndSelect)
-                                table.edit(nextRowIdx)
+                                var targetRow = (model.rowCount < prevCount) ? r : r + 1
+                                if (targetRow < model.rowCount) {
+                                    var nextRowIdx = model.index(targetRow, 0)
+                                    sel.setCurrentIndex(nextRowIdx, ItemSelectionModel.ClearAndSelect)
+                                    table.edit(nextRowIdx)
+                                }
                             })
                         }
                         event.accepted = true
