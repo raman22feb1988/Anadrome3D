@@ -205,6 +205,18 @@ GridLayout {
                 }
             }
 
+            function removeAllEmptyRows() {
+                for (var i = tmLetterSet.rowCount - 1; i >= 0; i--) {
+                    var r = tmLetterSet.getRow(i)
+                    var emptyLetter = !r.letter || r.letter.toString().trim() === ""
+                    var emptyValue = (r.value === undefined || r.value < 0)
+                    var emptyCount = (r.count === undefined || r.count < 0)
+                    if (emptyLetter && emptyValue && emptyCount) {
+                        tmLetterSet.removeRow(i)
+                    }
+                }
+            }
+
             Keys.onDownPressed: (event) => {
                 var r = row, c = column
                 tvLetterSet.closeEditor()
@@ -239,6 +251,7 @@ GridLayout {
                     required property int row
                     required property int column
                     required property var display
+                    property bool navigating: false
                     anchors.fill: parent
                     horizontalAlignment: TextInput.AlignHCenter
                     verticalAlignment: TextInput.AlignVCenter
@@ -247,6 +260,15 @@ GridLayout {
                     selectionColor: myPalette.highlight
                     selectedTextColor: myPalette.highlightedText
                     inputMethodHints: (column === 0) ? Qt.ImhNoPredictiveText : Qt.ImhDigitsOnly
+
+                    onActiveFocusChanged: {
+                        if (!activeFocus && !navigating) {
+                            Qt.callLater(function() {
+                                tvLetterSet.removeAllEmptyRows()
+                                tvLetterSet.modelChanged()
+                            })
+                        }
+                    }
 
                     Component.onCompleted: selectAll()
 
@@ -257,6 +279,7 @@ GridLayout {
 
                     // Mobile virtual keyboard "Next / Done / Enter" support
                     Keys.onDownPressed: (event) => {
+                        navigating = true
                         tvLetterSet.closeEditor()
                         if (row === tmLetterSet.rowCount - 1) {
                             tvLetterSet.appendEmptyRowAndEdit()
@@ -271,6 +294,7 @@ GridLayout {
                     }
 
                     Keys.onReturnPressed: (event) => {
+                        navigating = true
                         tvLetterSet.closeEditor()
                         if (column < 2) {
                             Qt.callLater(function() {
@@ -296,7 +320,7 @@ GridLayout {
                         var val = (column === 0) ? trimmed : (trimmed === "" ? -1 : parseInt(trimmed))
                         tmLetterSet.setData(tmLetterSet.index(r, column), val)
                         Qt.callLater(function() {
-                            tvLetterSet.checkAndRemoveEmptyRow(r)
+                            tvLetterSet.removeAllEmptyRows()
                             tvLetterSet.modelChanged()
                         })
                     }
