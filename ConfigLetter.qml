@@ -249,6 +249,10 @@ GridLayout {
                 TableView.editDelegate: TextInput {
                     // Use rcLetterSet.row and rcLetterSet.column instead of declaring required properties here
                     id: textField
+                    required property int row
+                    required property int column
+                    required property var display
+                    // Now row, column, and display are guaranteed to exist directly on textField
                     property bool navigating: false
                     anchors.fill: parent
                     horizontalAlignment: TextInput.AlignHCenter
@@ -261,9 +265,12 @@ GridLayout {
 
                     onActiveFocusChanged: {
                         if (!activeFocus && !navigating) {
+                            var table = tvLetterSet
                             Qt.callLater(function() {
-                                tvLetterSet.removeAllEmptyRows()
-                                tvLetterSet.modelChanged()
+                                if (table) {
+                                    table.removeAllEmptyRows()
+                                    table.modelChanged()
+                                }
                             })
                         }
                     }
