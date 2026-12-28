@@ -522,9 +522,4 @@ GridLayout {
                                   config.ltr = false
         }
     }
-
-    Item {
-        Layout.columnSpan: 2
-        Layout.preferredHeight: Qt.inputMethod.visible ? Qt.inputMethod.keyboardRectangle.height : 0
-    }
 }

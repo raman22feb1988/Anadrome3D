@@ -685,6 +685,7 @@ Window {
                     clip: true
                     contentWidth: scrollContent.implicitWidth
                     contentHeight: scrollContent.implicitHeight + 16
+                                   + (Qt.inputMethod.visible ? Qt.inputMethod.keyboardRectangle.height : 0)
 
                     visible: lView.currentIndex < 5
                     property var tabScrollY: [0, 0, 0, 0, 0]
