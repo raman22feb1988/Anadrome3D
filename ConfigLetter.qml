@@ -186,7 +186,7 @@ GridLayout {
             Connections {
                 target: Qt.inputMethod
                 function onVisibleChanged() {
-                    if (Qt.inputMethod.visible && tvLetterSet.activeFocus) {
+                    if (Qt.inputMethod.visible && configLetter.visible) {
                         Qt.callLater(function() {
                             var cur = selectionModel.currentIndex
                             if (cur.valid) {
@@ -320,7 +320,7 @@ GridLayout {
                         tvLetterSet.forceActiveFocus()
                         var idx = tmLetterSet.index(row, column)
                         selectionModel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                        if (point.device.type === PointerDevice.TouchScreen
+                        if (eventPoint.device.type === PointerDevice.TouchScreen
                                 || Qt.platform.os === "android"
                                 || Qt.platform.os === "ios") {
                             tvLetterSet.edit(idx)

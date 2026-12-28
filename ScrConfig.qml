@@ -479,6 +479,7 @@ Window {
         text: qsTr("Load")
         icon.source: "qrc:///resources/load.png"
         onTriggered: {
+            commitActiveEdits()
             fileDialog.fileMode = FileDialog.OpenFile
             fileDialog.title = qsTr("Load configuration")
             fileDialog.open()
@@ -490,6 +491,7 @@ Window {
         text: qsTr("Save")
         icon.source: "qrc:///resources/save.png"
         onTriggered: {
+            commitActiveEdits()
             fileDialog.fileMode = FileDialog.SaveFile
             fileDialog.title = qsTr("Save configuration")
             fileDialog.open()
@@ -694,8 +696,7 @@ Window {
 
                 TapHandler {
                     onTapped: {
-                        rightPane.forceActiveFocus()
-                        Qt.inputMethod.hide()
+                        commitActiveEdits()
                     }
                 }
 
