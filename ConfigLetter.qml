@@ -164,6 +164,7 @@ GridLayout {
         }
         TableView {
             id: tvLetterSet
+            property bool movingAcrossRow: false
             boundsBehavior: Flickable.StopAtBounds
             Layout.preferredWidth: contentWidth + sbLetterSet.width
             Layout.minimumHeight: 200
@@ -322,10 +323,12 @@ GridLayout {
                         var r = row, c = column
                         table.closeEditor()
                         if (c < 2) {
+                            table.movingAcrossRow = true
                             Qt.callLater(function() {
                                 var nextColIdx = model.index(r, c + 1)
                                 sel.setCurrentIndex(nextColIdx, ItemSelectionModel.ClearAndSelect)
                                 table.edit(nextColIdx)
+                                table.movingAcrossRow = false
                             })
                         } else if (r === model.rowCount - 1) {
                             var rowData = model.getRow(r)
@@ -342,6 +345,7 @@ GridLayout {
                                 })
                             }
                         } else {
+                            // ... move to r + 1
                             Qt.callLater(function() {
                                 var nextRowIdx = model.index(r + 1, 0)
                                 sel.setCurrentIndex(nextRowIdx, ItemSelectionModel.ClearAndSelect)
@@ -352,15 +356,15 @@ GridLayout {
                     }
 
                     TableView.onCommit: {
-                        var r = rcLetterSet.row
-                        var c = rcLetterSet.column
                         var trimmed = text.trim()
+                        var r = row, c = column
                         var val = (c === 0) ? trimmed : (trimmed === "" ? -1 : parseInt(trimmed))
                         tmLetterSet.setData(tmLetterSet.index(r, c), val)
                         var table = tvLetterSet
                         Qt.callLater(function() {
                             if (table) {
-                                table.checkAndRemoveEmptyRow(r)
+                                if (!table.movingAcrossRow)
+                                    table.checkAndRemoveEmptyRow(r)
                                 table.modelChanged()
                             }
                         })
