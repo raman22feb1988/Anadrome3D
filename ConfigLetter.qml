@@ -164,6 +164,8 @@ GridLayout {
         }
         TableView {
             id: tvLetterSet
+            keyNavigationEnabled: true
+            pointerNavigationEnabled: true
             property bool movingAcrossRow: false
             boundsBehavior: Flickable.StopAtBounds
             Layout.preferredWidth: contentWidth + sbLetterSet.width
@@ -215,15 +217,36 @@ GridLayout {
                 return emptyLetter && emptyValue && emptyCount
             }
 
+            Keys.onDownPressed: (event) => {
+                var cur = selectionModel.currentIndex
+                if (!cur.valid) return
+                if (cur.row === tmLetterSet.rowCount - 1) {
+                    if (!isRowEmpty(cur.row)) appendEmptyRowAndEdit()
+                    else edit(cur)
+                    event.accepted = true
+                }
+            }
+
+            Keys.onReturnPressed: (event) => {
+                var cur = selectionModel.currentIndex
+                if (cur.valid) {
+                    edit(cur)
+                    event.accepted = true
+                }
+            }
+
             delegate: Rectangle {
                 id: rcLetterSet
                 required property int row
                 required property int column
                 required property bool editing
+                required property bool current
+                required property bool selected
                 required property var display
+
                 implicitWidth: 75
                 implicitHeight: 20
-                color: myPalette.light
+                color: (current || selected) && !editing ? myPalette.highlight : myPalette.light
                 border.width: 1
                 border.color: myPalette.dark // midlight not visible on macOS
 
@@ -232,8 +255,15 @@ GridLayout {
                     text: (column === 0) ? (display ?? "") : (display < 0 ? "" : display)
                     visible: !editing
                     padding: 2
-                    color: myPalette.windowText
+                    color: (current || selected) ? myPalette.highlightedText : myPalette.windowText
                     anchors.centerIn: parent
+                }
+
+                TapHandler {
+                    onTapped: {
+                        tvLetterSet.forceActiveFocus()
+                        selectionModel.setCurrentIndex(tmLetterSet.index(row, column), ItemSelectionModel.ClearAndSelect)
+                    }
                 }
 
                 TableView.editDelegate: TextInput {
