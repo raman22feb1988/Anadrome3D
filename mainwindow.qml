@@ -67,13 +67,31 @@ ApplicationWindow {
             config.applyConfig(configData)
             newgame.setPlayers(configData)
         }
+        function onCurrentPlayerChanged() {
+            if (dlgConfirmPass.opened)
+                dlgConfirmPass.close()
+        }
     }
 
-    MessageDialog {
+    Dialog {
         id: dlgConfirmPass
-        title: qsTr("Confirmation")
-        text: qsTr("Do you really want to pass?")
-        buttons: MessageDialog.Yes | MessageDialog.No
+        title: qsTr("Pass")
+        modal: true
+        anchors.centerIn: parent
+        standardButtons: Dialog.Yes | Dialog.No
+
+        RowLayout {
+            spacing: 12
+            Image {
+                source: "image://theme/dialog-question"
+                sourceSize: Qt.size(32, 32)
+                visible: status === Image.Ready
+            }
+            Label {
+                text: qsTr("Do you really want to pass?")
+            }
+        }
+
         onAccepted: GamePlay.isConnected
                     ? GamePlay.syncNextPlayer()
                     : GamePlay.nextPlayer()
