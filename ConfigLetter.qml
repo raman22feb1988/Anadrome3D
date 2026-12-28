@@ -250,7 +250,7 @@ GridLayout {
                     id: textField
                     readonly property int row: rcLetterSet.row
                     readonly property int column: rcLetterSet.column
-                    readonly property int display: rcLetterSet.display
+                    readonly property var display: rcLetterSet.display
                     // Now row, column, and display are guaranteed to exist directly on textField
                     property bool navigating: false
                     anchors.fill: parent
