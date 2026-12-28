@@ -201,16 +201,18 @@ GridLayout {
             }
 
             function checkAndRemoveEmptyRow(rowIdx) {
-                if (rowIdx < 0 || rowIdx >= tmLetterSet.rowCount)
-                    return
-                var r = tmLetterSet.getRow(rowIdx)
-                var isLetterEmpty = (r.letter === undefined || r.letter.toString().trim() === "")
-                var isValueEmpty = (r.value === undefined || r.value < 0)
-                var isCountEmpty = (r.count === undefined || r.count < 0)
-
-                if (isLetterEmpty && isValueEmpty && isCountEmpty) {
+                if (isRowEmpty(rowIdx))
                     tmLetterSet.removeRow(rowIdx)
-                }
+            }
+
+            function isRowEmpty(rowIdx) {
+                if (rowIdx < 0 || rowIdx >= tmLetterSet.rowCount)
+                    return false
+                var r = tmLetterSet.getRow(rowIdx)
+                var emptyLetter = (r.letter === undefined || r.letter.toString().trim() === "")
+                var emptyValue = (r.value === undefined || r.value < 0)
+                var emptyCount = (r.count === undefined || r.count < 0)
+                return emptyLetter && emptyValue && emptyCount
             }
 
             delegate: Rectangle {
@@ -259,77 +261,65 @@ GridLayout {
 
                     // Mobile virtual keyboard "Next / Done / Enter" support
                     Keys.onDownPressed: (event) => {
-                        var table = tvLetterSet
-                        var model = tmLetterSet
-                        var sel = selectionModel
+                        var table = tvLetterSet, model = tmLetterSet, sel = selectionModel
                         var r = row, c = column
-                        var prevCount = model.rowCount
                         table.closeEditor()
                         if (r === model.rowCount - 1) {
-                            var rowData = model.getRow(r)
-                            var isEmpty = (!rowData.letter || rowData.letter.toString().trim() === "")
-                                          && (rowData.value === undefined || rowData.value < 0)
-                                          && (rowData.count === undefined || rowData.count < 0)
-                            if (!isEmpty) {
-                                table.appendEmptyRowAndEdit()
-                            } else {
-                                Qt.callLater(function() {
-                                    var sameIdx = model.index(r, c)
-                                    sel.setCurrentIndex(sameIdx, ItemSelectionModel.ClearAndSelect)
-                                    table.edit(sameIdx)
-                                })
-                            }
+                            Qt.callLater(() => {
+                                if (!table.isRowEmpty(r)) table.appendEmptyRowAndEdit()
+                                else {
+                                    var idx = model.index(r, c)
+                                    sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                                    table.edit(idx)
+                                }
+                            })
                         } else {
-                            // ... move to r + 1
-                            Qt.callLater(function() {
-                                var targetRow = (model.rowCount < prevCount) ? r : r + 1
-                                if (targetRow < model.rowCount) {
-                                    var nextIdx = model.index(targetRow, c)
-                                    sel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
-                                    table.edit(nextIdx)
-                                    }
+                            Qt.callLater(() => {
+                                // ... move to r + 1
+                                var removed = table.isRowEmpty(r)
+                                if (removed) model.removeRow(r)
+                                var nextRow = removed ? r : r + 1
+                                if (nextRow < model.rowCount) {
+                                    var idx = model.index(nextRow, c)
+                                    sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                                    table.edit(idx)
+                                }
                             })
                         }
                         event.accepted = true
                     }
 
                     Keys.onReturnPressed: (event) => {
-                        var table = tvLetterSet
-                        var model = tmLetterSet
-                        var sel = selectionModel
+                        var table = tvLetterSet, model = tmLetterSet, sel = selectionModel
                         var r = row, c = column
-                        var prevCount = model.rowCount
                         table.closeEditor()
                         if (c < 2) {
                             table.movingAcrossRow = true
-                            Qt.callLater(function() {
-                                var nextColIdx = model.index(r, c + 1)
-                                sel.setCurrentIndex(nextColIdx, ItemSelectionModel.ClearAndSelect)
-                                table.edit(nextColIdx)
+                            Qt.callLater(() => {
+                                var idx = model.index(r, c + 1)
+                                sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                                table.edit(idx)
                                 table.movingAcrossRow = false
                             })
                         } else if (r === model.rowCount - 1) {
-                            var rowData = model.getRow(r)
-                            var isEmpty = (!rowData.letter || rowData.letter.toString().trim() === "")
-                                          && (rowData.value === undefined || rowData.value < 0)
-                                          && (rowData.count === undefined || rowData.count < 0)
-                            if (!isEmpty) {
-                                table.appendEmptyRowAndEdit()
-                            } else {
-                                Qt.callLater(function() {
-                                    var sameIdx = model.index(r, 0)
-                                    sel.setCurrentIndex(sameIdx, ItemSelectionModel.ClearAndSelect)
-                                    table.edit(sameIdx)
-                                })
-                            }
+                            Qt.callLater(() => {
+                                if (!table.isRowEmpty(r)) table.appendEmptyRowAndEdit()
+                                else {
+                                    var idx = model.index(r, 0)
+                                    sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                                    table.edit(idx)
+                                }
+                            })
                         } else {
                             // ... move to r + 1
-                            Qt.callLater(function() {
-                                var targetRow = (model.rowCount < prevCount) ? r : r + 1
-                                if (targetRow < model.rowCount) {
-                                    var nextRowIdx = model.index(targetRow, 0)
-                                    sel.setCurrentIndex(nextRowIdx, ItemSelectionModel.ClearAndSelect)
-                                    table.edit(nextRowIdx)
+                            Qt.callLater(() => {
+                                var removed = table.isRowEmpty(r)
+                                if (removed) model.removeRow(r)
+                                var nextRow = removed ? r : r + 1
+                                if (nextRow < model.rowCount) {
+                                    var idx = model.index(nextRow, 0)
+                                    sel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                                    table.edit(idx)
                                 }
                             })
                         }
