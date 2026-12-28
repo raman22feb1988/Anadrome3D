@@ -181,16 +181,18 @@ GridLayout {
 
             function appendEmptyRowAndEdit() {
                 var newRow = tmLetterSet.rowCount
+                // Use -1 as sentinel for empty numeric cells so TableModel keeps double/int type
                 tmLetterSet.appendRow({
                     "letter": "",
-                    "value": "",
-                    "count": ""
+                    "value": -1,
+                    "count": -1
                 })
-                tvLetterSet.forceLayout()
-                var idx = tvLetterSet.index(newRow, 0)
-                selectionModel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                tvLetterSet.positionViewAtRow(newRow, TableView.Contain)
-                tvLetterSet.edit(idx)
+                Qt.callLater(function() {
+                    var modelIdx = tmLetterSet.index(newRow, 0)
+                    selectionModel.setCurrentIndex(modelIdx, ItemSelectionModel.ClearAndSelect)
+                    tvLetterSet.positionViewAtRow(newRow, TableView.Contain)
+                    tvLetterSet.edit(modelIdx)
+                })
             }
 
             function checkAndRemoveEmptyRow(rowIdx) {
@@ -198,8 +200,8 @@ GridLayout {
                     return
                 var r = tmLetterSet.getRow(rowIdx)
                 var isLetterEmpty = (r.letter === undefined || r.letter.toString().trim() === "")
-                var isValueEmpty = (r.value === undefined || r.value.toString().trim() === "")
-                var isCountEmpty = (r.count === undefined || r.count.toString().trim() === "")
+                var isValueEmpty = (r.value === undefined || r.value < 0)
+                var isCountEmpty = (r.count === undefined || r.count < 0)
 
                 if (isLetterEmpty && isValueEmpty && isCountEmpty) {
                     tmLetterSet.removeRow(rowIdx)
@@ -207,10 +209,7 @@ GridLayout {
             }
 
             Keys.onDownPressed: (event) => {
-                if (tmLetterSet.rowCount === 0) {
-                    appendEmptyRowAndEdit()
-                    event.accepted = true
-                } else if (selectionModel.currentIndex.row === tmLetterSet.rowCount - 1) {
+                if (tmLetterSet.rowCount === 0 || selectionModel.currentIndex.row === tmLetterSet.rowCount - 1) {
                     appendEmptyRowAndEdit()
                     event.accepted = true
                 } else {
@@ -229,7 +228,8 @@ GridLayout {
                 border.color: current ? myPalette.highlight : myPalette.dark
 
                 Text {
-                    text: display !== undefined ? display : ""
+                    // Display blank when numeric sentinel is -1
+                    text: (column === 0) ? (display ?? "") : (display < 0 ? "" : display)
                     visible: !editing
                     padding: 2
                     color: myPalette.windowText
@@ -241,7 +241,7 @@ GridLayout {
                     anchors.fill: parent
                     horizontalAlignment: TextInput.AlignHCenter
                     verticalAlignment: TextInput.AlignVCenter
-                    text: display !== undefined ? display : ""
+                    text: (column === 0) ? (display ?? "") : (display < 0 ? "" : display)
                     color: myPalette.text
                     selectionColor: myPalette.highlight
                     selectedTextColor: myPalette.highlightedText
@@ -254,39 +254,47 @@ GridLayout {
                         regularExpression: (column === 0) ? /.*/ : /^(\d|[1-9][0-9]*)?$/
                     }
 
+                    // Mobile virtual keyboard "Next / Done / Enter" support
                     Keys.onDownPressed: (event) => {
                         tvLetterSet.closeEditor()
                         if (row === tmLetterSet.rowCount - 1) {
                             tvLetterSet.appendEmptyRowAndEdit()
                         } else {
-                            var nextIdx = tvLetterSet.index(row + 1, column)
-                            selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
-                            tvLetterSet.edit(nextIdx)
+                            Qt.callLater(function() {
+                                var nextIdx = tmLetterSet.index(row + 1, column)
+                                selectionModel.setCurrentIndex(nextIdx, ItemSelectionModel.ClearAndSelect)
+                                tvLetterSet.edit(nextIdx)
+                            })
                         }
                         event.accepted = true
                     }
 
-                    // Mobile virtual keyboard "Next / Done / Enter" support
                     Keys.onReturnPressed: (event) => {
                         tvLetterSet.closeEditor()
                         if (column < 2) {
-                            var nextColIdx = tvLetterSet.index(row, column + 1)
-                            selectionModel.setCurrentIndex(nextColIdx, ItemSelectionModel.ClearAndSelect)
-                            tvLetterSet.edit(nextColIdx)
+                            Qt.callLater(function() {
+                                var nextColIdx = tmLetterSet.index(row, column + 1)
+                                selectionModel.setCurrentIndex(nextColIdx, ItemSelectionModel.ClearAndSelect)
+                                tvLetterSet.edit(nextColIdx)
+                            })
                         } else if (row === tmLetterSet.rowCount - 1) {
                             tvLetterSet.appendEmptyRowAndEdit()
                         } else {
-                            var nextRowIdx = tvLetterSet.index(row + 1, 0)
-                            selectionModel.setCurrentIndex(nextRowIdx, ItemSelectionModel.ClearAndSelect)
-                            tvLetterSet.edit(nextRowIdx)
+                            Qt.callLater(function() {
+                                var nextRowIdx = tmLetterSet.index(row + 1, 0)
+                                selectionModel.setCurrentIndex(nextRowIdx, ItemSelectionModel.ClearAndSelect)
+                                tvLetterSet.edit(nextRowIdx)
+                            })
                         }
                         event.accepted = true
                     }
 
                     TableView.onCommit: {
                         var trimmed = text.trim()
-                        var val = (trimmed === "") ? "" : ((column === 0) ? trimmed : parseInt(trimmed))
-                        var idx = tvLetterSet.model.index(row, column)
+                        var val = (column === 0)
+                                  ? trimmed
+                                  : (trimmed === "" ? -1 : parseInt(trimmed))
+                        var idx = tmLetterSet.index(row, column)
                         tmLetterSet.setData(idx, val)
                         tvLetterSet.checkAndRemoveEmptyRow(row)
                         tvLetterSet.modelChanged()
