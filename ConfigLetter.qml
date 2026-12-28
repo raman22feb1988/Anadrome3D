@@ -285,11 +285,9 @@ GridLayout {
             Keys.onRightPressed: (e) => { navigate(0, 1, false, false); e.accepted = true }
             Keys.onReturnPressed: (e) => {
                 var cur = selectionModel.currentIndex
-                if (cur.valid) {
-                    edit(cur)
-                    e.accepted = true
-                }
+                if (cur.valid) { edit(cur); e.accepted = true }
             }
+            Keys.onEnterPressed: Keys.onReturnPressed
 
             delegate: Rectangle {
                 id: rcLetterSet
@@ -344,6 +342,16 @@ GridLayout {
                     selectedTextColor: myPalette.highlightedText
                     inputMethodHints: (column === 0) ? Qt.ImhNoPredictiveText : Qt.ImhDigitsOnly
 
+                    function handleEditEnter(e) {
+                        if (Qt.platform.os === "android" || Qt.platform.os === "ios") {
+                            tvLetterSet.navigate(0, 1, true, true)
+                        } else {
+                            tvLetterSet.closeEditor()
+                            tvLetterSet.forceActiveFocus()
+                        }
+                        e.accepted = true
+                    }
+
                     Component.onCompleted: {
                         forceActiveFocus()
                         selectAll()
@@ -357,8 +365,8 @@ GridLayout {
                     // Mobile virtual keyboard "Next / Done / Enter" support
                     Keys.onDownPressed: (e) => { tvLetterSet.navigate(1, 0, true, false); e.accepted = true }
                     Keys.onUpPressed: (e) => { tvLetterSet.navigate(-1, 0, true, false); e.accepted = true }
-                    Keys.onReturnPressed: (e) => { tvLetterSet.navigate(0, 1, true, true); e.accepted = true }
-                    Keys.onEnterPressed: (e) => { tvLetterSet.navigate(0, 1, true, true); e.accepted = true }
+                    Keys.onReturnPressed: (e) => handleEditEnter(e)
+                    Keys.onEnterPressed: (e) => handleEditEnter(e)
 
                     Keys.onLeftPressed: (e) => {
                         if (selectedText !== "" || cursorPosition > 0 || column === 0) {
