@@ -215,13 +215,14 @@ GridLayout {
 
             delegate: Rectangle {
                 id: rcLetterSet
+                required property int row
+                required property int column
                 required property bool editing
-                required property bool current
                 implicitWidth: 75
                 implicitHeight: 20
                 color: myPalette.light
-                border.width: current ? 2 : 1
-                border.color: current ? myPalette.highlight : myPalette.dark
+                border.width: 1
+                border.color: myPalette.dark // midlight not visible on macOS
 
                 Text {
                     // Display blank when numeric sentinel is -1
@@ -233,6 +234,7 @@ GridLayout {
                 }
 
                 TableView.editDelegate: TextInput {
+                    // Use rcLetterSet.row and rcLetterSet.column instead of declaring required properties here
                     id: textField
                     required property int row
                     required property int column
