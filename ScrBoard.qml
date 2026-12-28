@@ -277,6 +277,8 @@ Item {
             }
 
             function startManualDrag(posInRack) {
+                backAnim.stop()
+                manualDrag = true
                 dragStartedAt = Qt.point(slotX, 0)
                 hasDragOrigin = true
                 activeDropTarget = null
@@ -284,7 +286,6 @@ Item {
                 x = posInRack.x - fieldSize / 2
                 y = posInRack.y - fieldSize / 2
                 z = Infinity
-                manualDrag = true
             }
 
             function finishManualDrag() {
@@ -325,6 +326,7 @@ Item {
                         if (GamePlay.isRunning && !GamePlay.isHistory)
                             GamePlay.exchangeLetter(index)
                     } else if ((mouse.button === Qt.LeftButton) && GamePlay.canDrag()) {
+                        rcPiece.snapToSlot()
                         drag.target = parent
                         rcPiece.dragStartedAt = Qt.point(slotX, 0)
                         rcPiece.hasDragOrigin = true
@@ -338,15 +340,15 @@ Item {
                 }
                 onReleased: (drag) => {
                     rcPiece.z = rackIndex // original z-order
-                    if (rcPiece.dragAccept) {
+                    if (rcPiece.dragAccept && rcPiece.Drag.target !== null) {
                         rcPiece.hasDragOrigin = false
                         rcPiece.Drag.drop()
                     } else if (rcPiece.hasDragOrigin) {
                         rcPiece.hasDragOrigin = false
+                        rcPiece.dragAccept = false
+                        rcPiece.activeDropTarget = null
                         backAnimX.from = rcPiece.x
-                        backAnimX.to = rcPiece.dragStartedAt.x
                         backAnimY.from = rcPiece.y
-                        backAnimY.to = rcPiece.dragStartedAt.y
                         backAnim.start()
                     }
                 }
@@ -354,9 +356,9 @@ Item {
             ParallelAnimation {
                 id: backAnim
                 SpringAnimation { id: backAnimX; target: rcPiece; property: "x";
-                                  duration: 500; spring: 2; damping: 0.2 }
+                                  to: rcPiece.slotX; duration: 500; spring: 2; damping: 0.2 }
                 SpringAnimation { id: backAnimY; target: rcPiece; property: "y";
-                                  duration: 500; spring: 2; damping: 0.2 }
+                                  to: 0; duration: 500; spring: 2; damping: 0.2 }
             }
         }
     }
@@ -446,8 +448,7 @@ Item {
                 var item = rackList.itemAtIndex(i)
                 if (item) {
                     item.manualDrag = false
-                    item.x = i * (fieldSize + 1)
-                    item.y = 0
+                    item.snapToSlot()
                 }
             }
             rackList.forceLayout()
