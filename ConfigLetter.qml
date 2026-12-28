@@ -358,6 +358,7 @@ GridLayout {
                     Keys.onDownPressed: (e) => { tvLetterSet.navigate(1, 0, true, false); e.accepted = true }
                     Keys.onUpPressed: (e) => { tvLetterSet.navigate(-1, 0, true, false); e.accepted = true }
                     Keys.onReturnPressed: (e) => { tvLetterSet.navigate(0, 1, true, true); e.accepted = true }
+                    Keys.onEnterPressed: (e) => { tvLetterSet.navigate(0, 1, true, true); e.accepted = true }
 
                     Keys.onLeftPressed: (e) => {
                         if (selectedText !== "" || cursorPosition > 0 || column === 0) {
