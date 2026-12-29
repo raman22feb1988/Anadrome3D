@@ -276,6 +276,7 @@ GridLayout {
                         table.positionViewAtRow(nextRow, TableView.Contain)
                         if (keepEditing) table.edit(idx)
                     }
+                    if (keepEditing) table.modelChanged()
                     table.movingAcrossRow = false
                 })
             }
@@ -345,12 +346,32 @@ GridLayout {
 
                     function handleEditEnter(e) {
                         if (Qt.platform.os === "android" || Qt.platform.os === "ios") {
-                            tvLetterSet.navigate(0, 1, true, true)
+                            commitAndNavigate(0, 1, true)
                         } else {
-                            tvLetterSet.closeEditor()
-                            tvLetterSet.forceActiveFocus()
+                            var r = row
+                            var table = tvLetterSet
+                            commitText()
+                            table.closeEditor()
+                            table.forceActiveFocus()
+                            Qt.callLater(function() {
+                                if (table) {
+                                    table.checkAndRemoveEmptyRow(r)
+                                    table.modelChanged()
+                                }
+                            })
                         }
                         e.accepted = true
+                    }
+
+                    function commitText() {
+                        var trimmed = text.trim()
+                        var val = (column === 0) ? trimmed : (trimmed === "" ? -1 : parseInt(trimmed))
+                        tmLetterSet.setData(tmLetterSet.index(row, column), val)
+                    }
+
+                    function commitAndNavigate(dRow, dCol, wrapRow) {
+                        commitText()
+                        tvLetterSet.navigate(dRow, dCol, true, wrapRow)
                     }
 
                     Component.onCompleted: {
@@ -364,8 +385,8 @@ GridLayout {
                     }
 
                     // Mobile virtual keyboard "Next / Done / Enter" support
-                    Keys.onDownPressed: (e) => { tvLetterSet.navigate(1, 0, true, false); e.accepted = true }
-                    Keys.onUpPressed: (e) => { tvLetterSet.navigate(-1, 0, true, false); e.accepted = true }
+                    Keys.onDownPressed: (e) => { commitandNavigate(1, 0, false); e.accepted = true }
+                    Keys.onUpPressed: (e) => { commitandNavigate(-1, 0, false); e.accepted = true }
                     Keys.onReturnPressed: (e) => handleEditEnter(e)
                     Keys.onEnterPressed: (e) => handleEditEnter(e)
 
@@ -374,7 +395,7 @@ GridLayout {
                             e.accepted = false
                             return
                         }
-                        tvLetterSet.navigate(0, -1, true, false)
+                        commitandNavigate(0, -1, false)
                         e.accepted = true
                     }
 
@@ -383,15 +404,13 @@ GridLayout {
                             e.accepted = false
                             return
                         }
-                        tvLetterSet.navigate(0, 1, true, false)
+                        commitandNavigate(0, 1, false)
                         e.accepted = true
                     }
 
                     TableView.onCommit: {
-                        var trimmed = text.trim()
-                        var r = row, c = column
-                        var val = (c === 0) ? trimmed : (trimmed === "" ? -1 : parseInt(trimmed))
-                        tmLetterSet.setData(tmLetterSet.index(r, c), val)
+                        var r = row
+                        commitText()
                         var table = tvLetterSet
                         Qt.callLater(function() {
                             if (table) {
