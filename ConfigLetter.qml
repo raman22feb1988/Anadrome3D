@@ -10,7 +10,7 @@ GridLayout {
     property alias sbRandoms: sbRandoms
     property alias rbReadingDirectionLTR: rbReadingDirectionLTR
     property alias rbReadingDirectionRTL: rbReadingDirectionRTL
-    property alias tvLetterSet: tvLetterSet
+    // property alias tvLetterSet: tvLetterSet
 
     function getLetterSetName() {
         //used at ScrNewGame
@@ -242,6 +242,18 @@ GridLayout {
                 var emptyCount = (r.count === undefined || r.count < 0)
                 return emptyLetter && emptyValue && emptyCount
             }
+
+            /* function removeAllEmptyRows() {
+                for (var i = tmLetterSet.rowCount - 1; i >= 0; i--) {
+                    var r = tmLetterSet.getRow(i)
+                    var emptyLetter = !r.letter || r.letter.toString().trim() === ""
+                    var emptyValue = (r.value === undefined || r.value < 0)
+                    var emptyCount = (r.count === undefined || r.count < 0)
+                    if (emptyLetter && emptyValue && emptyCount) {
+                        tmLetterSet.removeRow(i)
+                    }
+                }
+            } */
 
             function navigate(dRow, dCol, keepEditing, wrapRow) {
                 var cur = selectionModel.currentIndex

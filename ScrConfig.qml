@@ -71,9 +71,6 @@ Window {
         Qt.inputMethod.hide()
     }
 
-    onVisibleChanged: if (!visible) commitActiveEdits()
-    onActiveChanged: if (!active) commitActiveEdits()
-
     Settings {
         id: configSettings
         category: "ScrConfig"
@@ -616,15 +613,6 @@ Window {
         }
     }
 
-    MouseArea {
-        anchors.fill: parent
-        z: -1
-        onPressed: (mouse) => {
-            mouse.accepted = false
-            commitActiveEdits()
-        }
-    }
-
     ColumnLayout {
         anchors {
             fill: parent
@@ -696,11 +684,8 @@ Window {
                 textRole: "name"
                 currentIndex: configRoot.activeTabIndex
                 onCurrentIndexChanged: {
-                    commitActiveEdits()
-                    if (currentIndex >= 0 && configRoot.activeTabIndex !== currentIndex)
-                        configRoot.activeTabIndex = currentIndex
-                    if (catSelector.currentIndex !== currentIndex)
-                        catSelector.currentIndex = currentIndex
+                    if (currentIndex >= 0 && lView.currentIndex !== currentIndex)
+                        lView.currentIndex = currentIndex
                 }
             }
             Rectangle {
@@ -710,15 +695,7 @@ Window {
                 color: myPalette.window
 
                 TapHandler {
-                    gesturePolicy: TapHandler.WithinBounds
-                    onTapped: (eventPoint) => {
-                        if (configLetter.visible) {
-                            var posInTable = configLetter.tvLetterSet.mapFromItem(null, eventPoint.scenePosition.x, eventPoint.scenePosition.y)
-                            if (posInTable.x >= 0 && posInTable.x <= configLetter.tvLetterSet.width
-                                && posInTable.y >= 0 && posInTable.y <= configLetter.tvLetterSet.height) {
-                                return
-                            }
-                        }
+                    onTapped: {
                         commitActiveEdits()
                     }
                 }

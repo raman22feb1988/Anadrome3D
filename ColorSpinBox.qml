@@ -49,7 +49,7 @@ SpinBox {
 
         onTextEdited: control.editedText = text
         onEditingFinished: control.commitText(0)
-        onActiveFocusChanged: if (!activeFocus) control.commitText(0)
+        // onActiveFocusChanged: if (!activeFocus) control.commitText(0)
     }
 
     up.indicator: Rectangle {

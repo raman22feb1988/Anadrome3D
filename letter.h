@@ -47,7 +47,7 @@ inline QString replaceAllLetters(QString sWord) {
     return sResult;
 }
 
-inline QString encodeUcs4(const QString &str) {
+/* inline QString encodeUcs4(const QString &str) {
     QString out;
     const auto ucs4 = str.toUcs4();
     for (char32_t cp : ucs4) {
@@ -57,7 +57,7 @@ inline QString encodeUcs4(const QString &str) {
             out += QString("\\U%1").arg(static_cast<uint>(cp), 8, 16, QChar('0'));
     }
     return out;
-}
+} */
 
 inline QString decodeUcs4(const QString &str) {
     QString out;
