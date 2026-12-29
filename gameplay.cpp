@@ -302,7 +302,7 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     }
 
     // random letters weighted by how many times each (letter, value) row is defined
-    const int nRandom = gameConfig["NumberOfRandomLetters"].toInt();
+    const int nRandom = gameConfig["NumberOfRandoms"].toInt();
     if (nRandom > 0 && !randomPool.isEmpty()) {
         std::mt19937_64 randGen(static_cast<uint64_t>(m_nSeed));
         std::uniform_int_distribution<int> dist(0, randomPool.count() - 1);
