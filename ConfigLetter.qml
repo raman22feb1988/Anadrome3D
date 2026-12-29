@@ -69,9 +69,9 @@ GridLayout {
         var nSum = 0
         if (tmLetterSet)
             for (var i = 0; i < tmLetterSet.rowCount; i++) {
-                var c = tmLetterSet.getRow(i).count
-                if (c > 0)
-                    nSum += c
+                var row = tmLetterSet.getRow(i)
+                if (row.letter && row.letter.toString().trim() !== "" && row.count > 0)
+                    nSum += row.count
             }
         nSum += (sbJoker ? sbJoker.value : 0) + (sbRandoms ? sbRandoms.value : 0)
         lbNumberOfLetters.text = nSum.toString()

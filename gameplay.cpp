@@ -253,6 +253,8 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     for (int i = 0; i < aLetterList.count(); i += 3) {
         Letter aLetter;
         aLetter.What = aLetterList[i].toString();
+        if (aLetter.What.trimmed().isEmpty())
+            continue;
         sChars += aLetter.What;
         buildLetterSetOrder(aLetter.What);
         aLetter.Value = aLetterList[i + 1].toInt();
