@@ -97,41 +97,71 @@ GridLayout {
         Layout.topMargin: 8
         text: qsTr("Letter set:")
     }
-    ColorComboBox {
-        id: cbLetterSet
 
+    RowLayout {
         Layout.topMargin: 8
-        Layout.minimumWidth: 100
-        Layout.preferredWidth: tvLetterSet.width - sbLetterSet.width
-        model: defaults.languages
-        textRole: "nativeName"
+        spacing: 4
 
-        onCurrentIndexChanged: {
-            if (currentIndex >= 0)
-                setLetterSet(defaults.languages[currentIndex].letters)
-            // setLetterSet() can change the index
-            if (currentIndex >= 0) {
-                sbJoker.value = defaults.languages[currentIndex].numberOfJokers
-                sbPieces.value = defaults.languages[currentIndex].numberOfLetters
-                sbRandoms.value = defaults.languages[currentIndex].numberOfRandoms
-                rbReadingDirectionLTR.checked
-                        = defaults.languages[currentIndex].readingDirection === Qt.LeftToRight
-                rbReadingDirectionRTL.checked
-                        = defaults.languages[currentIndex].readingDirection === Qt.RightToLeft
+        ColorComboBox {
+            id: cbLetterSet
 
-                if (!config.isApplyingConfig) {
-                    var targetDic = defaults.languages[currentIndex].dicFile
-                    var excludedCat = defaults.languages[currentIndex].excludedCat
-                    if (targetDic !== "" && configDictionary.dictionaryFile === targetDic) {
-                        configDictionary.applyExcludedCategories(excludedCat)
-                    } else if (targetDic !== "") {
-                        configDictionary.pendingExcludedCat = excludedCat
-                        GamePlay.loadDictionary(targetDic, "")
+            Layout.topMargin: 8
+            Layout.minimumWidth: 100
+            Layout.preferredWidth: tvLetterSet.width - sbLetterSet.width
+            model: defaults.languages
+            textRole: "nativeName"
+
+            onCurrentIndexChanged: {
+                if (currentIndex >= 0)
+                    setLetterSet(defaults.languages[currentIndex].letters)
+                // setLetterSet() can change the index
+                if (currentIndex >= 0) {
+                    sbJoker.value = defaults.languages[currentIndex].numberOfJokers
+                    sbPieces.value = defaults.languages[currentIndex].numberOfLetters
+                    sbRandoms.value = defaults.languages[currentIndex].numberOfRandoms
+                    rbReadingDirectionLTR.checked
+                            = defaults.languages[currentIndex].readingDirection === Qt.LeftToRight
+                    rbReadingDirectionRTL.checked
+                            = defaults.languages[currentIndex].readingDirection === Qt.RightToLeft
+
+                    if (!config.isApplyingConfig) {
+                        var targetDic = defaults.languages[currentIndex].dicFile
+                        var excludedCat = defaults.languages[currentIndex].excludedCat
+                        if (targetDic !== "" && configDictionary.dictionaryFile === targetDic) {
+                            configDictionary.applyExcludedCategories(excludedCat)
+                        } else if (targetDic !== "") {
+                            configDictionary.pendingExcludedCat = excludedCat
+                            GamePlay.loadDictionary(targetDic, "")
+                        }
                     }
                 }
             }
         }
+
+        ColorButton {
+            id: btnAddLetterRow
+            text: "+"
+            implicitWidth: cbLetterSet.height
+            implicitHeight: cbLetterSet.height
+            onClicked: {
+                if (tmLetterSet.rowCount > 0 && tvLetterSet.isRowEmpty(tmLetterSet.rowCount - 1)) {
+                    var idx = tmLetterSet.index(tmLetterSet.rowCount - 1, 0)
+                    selectionModel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                    tvLetterSet.positionViewAtRow(tmLetterSet.rowCount - 1, TableView.AlignBottom)
+                    tvLetterSet.edit(idx)
+                } else {
+                    tvLetterSet.appendEmptyRowAndEdit(0)
+                }
+            }
+            ToolTip {
+                text: qsTr("Add new letter row")
+                visible: btnAddLetterRow.hovered
+                delay: 1000
+                timeout: 5000
+            }
+        }
     }
+
     ColorLabel {
         id: lbLetterDistribution
         Layout.alignment: Qt.AlignTop | Qt.AlignRight
