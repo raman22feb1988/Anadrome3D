@@ -613,6 +613,19 @@ Window {
         }
     }
 
+    TapHandler {
+        gesturePolicy: TapHandler.ReleaseWithinBounds
+        onTapped: (eventPoint) => {
+            // Only commit if the tap occurred outside tvLetterSet
+            var posInTable = configLetter.tvLetterSet.mapFromItem(null, eventPoint.scenePosition.x, eventPoint.scenePosition.y)
+            var insideTable = posInTable.x >= 0 && posInTable.x <= configLetter.tvLetterSet.width
+                           && posInTable.y >= 0 && posInTable.y <= configLetter.tvLetterSet.height
+            if (!insideTable) {
+                commitActiveEdits()
+            }
+        }
+    }
+
     ColumnLayout {
         anchors {
             fill: parent
@@ -693,12 +706,6 @@ Window {
                 SplitView.minimumWidth: 100
                 SplitView.fillWidth: true
                 color: myPalette.window
-
-                TapHandler {
-                    onTapped: {
-                        commitActiveEdits()
-                    }
-                }
 
                 ScrollView {
                     id: scrollView

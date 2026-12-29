@@ -10,6 +10,7 @@ GridLayout {
     property alias sbRandoms: sbRandoms
     property alias rbReadingDirectionLTR: rbReadingDirectionLTR
     property alias rbReadingDirectionRTL: rbReadingDirectionRTL
+    property alias tvLetterSet: tvLetterSet
 
     function getLetterSetName() {
         //used at ScrNewGame
