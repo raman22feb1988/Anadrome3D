@@ -385,8 +385,8 @@ GridLayout {
                     }
 
                     // Mobile virtual keyboard "Next / Done / Enter" support
-                    Keys.onDownPressed: (e) => { commitandNavigate(1, 0, false); e.accepted = true }
-                    Keys.onUpPressed: (e) => { commitandNavigate(-1, 0, false); e.accepted = true }
+                    Keys.onDownPressed: (e) => { commitAndNavigate(1, 0, false); e.accepted = true }
+                    Keys.onUpPressed: (e) => { commitAndNavigate(-1, 0, false); e.accepted = true }
                     Keys.onReturnPressed: (e) => handleEditEnter(e)
                     Keys.onEnterPressed: (e) => handleEditEnter(e)
 
@@ -395,7 +395,7 @@ GridLayout {
                             e.accepted = false
                             return
                         }
-                        commitandNavigate(0, -1, false)
+                        commitAndNavigate(0, -1, false)
                         e.accepted = true
                     }
 
@@ -404,7 +404,7 @@ GridLayout {
                             e.accepted = false
                             return
                         }
-                        commitandNavigate(0, 1, false)
+                        commitAndNavigate(0, 1, false)
                         e.accepted = true
                     }
 
