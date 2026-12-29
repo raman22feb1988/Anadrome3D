@@ -613,6 +613,15 @@ Window {
         }
     }
 
+    MouseArea {
+        anchors.fill: parent
+        z: -1
+        onPressed: (mouse) => {
+            mouse.accepted = false
+            commitActiveEdits()
+        }
+    }
+
     ColumnLayout {
         anchors {
             fill: parent
@@ -622,26 +631,6 @@ Window {
             leftMargin: parent.SafeArea.margins.left
             rightMargin: parent.SafeArea.margins.right
             bottomMargin: parent.SafeArea.margins.bottom
-        }
-
-        TapHandler {
-            parent: configRoot.contentItem
-            gesturePolicy: TapHandler.ReleaseWithinBounds
-            onTapped: (eventPoint) => {
-                // Ignore taps inside tvLetterSet so cell clicks/edits work normally
-                if (configLetter.visible) {
-                    var posInTable = configLetter.tvLetterSet.mapFromItem(null, eventPoint.scenePosition.x, eventPoint.scenePosition.y)
-                    if (posInTable.x >= 0 && posInTable.x <= configLetter.tvLetterSet.width
-                        && posInTable.y >= 0 && posInTable.y <= configLetter.tvLetterSet.height) {
-                        return
-                    }
-                }
-                // If focus is currently inside any text input (tvLetterSet cell, ColorSpinBox, TimeField, etc.), commit it
-                var f = configRoot.activeFocusItem
-                if (f && f !== configRoot.contentItem) {
-                    commitActiveEdits()
-                }
-            }
         }
 
         SplitView {
