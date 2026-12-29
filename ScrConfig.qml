@@ -71,6 +71,9 @@ Window {
         Qt.inputMethod.hide()
     }
 
+    // onClosing: commitActiveEdits()
+    onActiveChanged: if (!active) commitActiveEdits()
+
     Settings {
         id: configSettings
         category: "ScrConfig"
@@ -693,8 +696,11 @@ Window {
                 textRole: "name"
                 currentIndex: configRoot.activeTabIndex
                 onCurrentIndexChanged: {
-                    if (currentIndex >= 0 && lView.currentIndex !== currentIndex)
-                        lView.currentIndex = currentIndex
+                    commitActiveEdits()
+                    if (currentIndex >= 0 && configRoot.activeTabIndex !== currentIndex)
+                        configRoot.activeTabIndex = currentIndex
+                    if (catSelector.currentIndex !== currentIndex)
+                        catSelector.currentIndex = currentIndex
                 }
             }
             Rectangle {
@@ -702,6 +708,20 @@ Window {
                 SplitView.minimumWidth: 100
                 SplitView.fillWidth: true
                 color: myPalette.window
+
+                TapHandler {
+                    gesturePolicy: TapHandler.WithinBounds
+                    onTapped: (eventPoint) => {
+                        if (configLetter.visible) {
+                            var posInTable = configLetter.tvLetterSet.mapFromItem(null, eventPoint.scenePosition.x, eventPoint.scenePosition.y)
+                            if (posInTable.x >= 0 && posInTable.x <= configLetter.tvLetterSet.width
+                                && posInTable.y >= 0 && posInTable.y <= configLetter.tvLetterSet.height) {
+                                return
+                            }
+                        }
+                        commitActiveEdits()
+                    }
+                }
 
                 ScrollView {
                     id: scrollView
