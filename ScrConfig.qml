@@ -71,7 +71,7 @@ Window {
         Qt.inputMethod.hide()
     }
 
-    // onClosing: commitActiveEdits()
+    onVisibleChanged: if (!visible) commitActiveEdits()
     onActiveChanged: if (!active) commitActiveEdits()
 
     Settings {
