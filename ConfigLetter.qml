@@ -89,7 +89,6 @@ GridLayout {
         TableModelColumn { display: "value" }
         TableModelColumn { display: "count" }
     }
-
     ColorLabel {
         id: lbLetterSet
         Layout.alignment: Qt.AlignRight
@@ -97,71 +96,41 @@ GridLayout {
         Layout.topMargin: 8
         text: qsTr("Letter set:")
     }
+    ColorComboBox {
+        id: cbLetterSet
 
-    RowLayout {
         Layout.topMargin: 8
-        spacing: 4
+        Layout.minimumWidth: 100
+        Layout.preferredWidth: tvLetterSet.width - sbLetterSet.width
+        model: defaults.languages
+        textRole: "nativeName"
 
-        ColorComboBox {
-            id: cbLetterSet
+        onCurrentIndexChanged: {
+            if (currentIndex >= 0)
+                setLetterSet(defaults.languages[currentIndex].letters)
+            // setLetterSet() can change the index
+            if (currentIndex >= 0) {
+                sbJoker.value = defaults.languages[currentIndex].numberOfJokers
+                sbPieces.value = defaults.languages[currentIndex].numberOfLetters
+                sbRandoms.value = defaults.languages[currentIndex].numberOfRandoms
+                rbReadingDirectionLTR.checked
+                        = defaults.languages[currentIndex].readingDirection === Qt.LeftToRight
+                rbReadingDirectionRTL.checked
+                        = defaults.languages[currentIndex].readingDirection === Qt.RightToLeft
 
-            Layout.topMargin: 8
-            Layout.minimumWidth: 100
-            Layout.preferredWidth: tvLetterSet.width - sbLetterSet.width
-            model: defaults.languages
-            textRole: "nativeName"
-
-            onCurrentIndexChanged: {
-                if (currentIndex >= 0)
-                    setLetterSet(defaults.languages[currentIndex].letters)
-                // setLetterSet() can change the index
-                if (currentIndex >= 0) {
-                    sbJoker.value = defaults.languages[currentIndex].numberOfJokers
-                    sbPieces.value = defaults.languages[currentIndex].numberOfLetters
-                    sbRandoms.value = defaults.languages[currentIndex].numberOfRandoms
-                    rbReadingDirectionLTR.checked
-                            = defaults.languages[currentIndex].readingDirection === Qt.LeftToRight
-                    rbReadingDirectionRTL.checked
-                            = defaults.languages[currentIndex].readingDirection === Qt.RightToLeft
-
-                    if (!config.isApplyingConfig) {
-                        var targetDic = defaults.languages[currentIndex].dicFile
-                        var excludedCat = defaults.languages[currentIndex].excludedCat
-                        if (targetDic !== "" && configDictionary.dictionaryFile === targetDic) {
-                            configDictionary.applyExcludedCategories(excludedCat)
-                        } else if (targetDic !== "") {
-                            configDictionary.pendingExcludedCat = excludedCat
-                            GamePlay.loadDictionary(targetDic, "")
-                        }
+                if (!config.isApplyingConfig) {
+                    var targetDic = defaults.languages[currentIndex].dicFile
+                    var excludedCat = defaults.languages[currentIndex].excludedCat
+                    if (targetDic !== "" && configDictionary.dictionaryFile === targetDic) {
+                        configDictionary.applyExcludedCategories(excludedCat)
+                    } else if (targetDic !== "") {
+                        configDictionary.pendingExcludedCat = excludedCat
+                        GamePlay.loadDictionary(targetDic, "")
                     }
                 }
             }
         }
-
-        ColorButton {
-            id: btnAddLetterRow
-            text: "+"
-            implicitWidth: cbLetterSet.height
-            implicitHeight: cbLetterSet.height
-            onClicked: {
-                if (tmLetterSet.rowCount > 0 && tvLetterSet.isRowEmpty(tmLetterSet.rowCount - 1)) {
-                    var idx = tmLetterSet.index(tmLetterSet.rowCount - 1, 0)
-                    selectionModel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
-                    tvLetterSet.positionViewAtRow(tmLetterSet.rowCount - 1, TableView.AlignBottom)
-                    tvLetterSet.edit(idx)
-                } else {
-                    tvLetterSet.appendEmptyRowAndEdit(0)
-                }
-            }
-            ToolTip {
-                text: qsTr("Add new letter row")
-                visible: btnAddLetterRow.hovered
-                delay: 1000
-                timeout: 5000
-            }
-        }
     }
-
     ColorLabel {
         id: lbLetterDistribution
         Layout.alignment: Qt.AlignTop | Qt.AlignRight
@@ -441,14 +410,43 @@ GridLayout {
             }
         }
         GridLayout {
-            columns: 2
-            Layout.alignment: Qt.AlignRight
+            columns: 3
+            Layout.fillWidth: true
             Layout.rightMargin: 10
+
+            ColorButton {
+                id: btnAddLetterRow
+                text: "+"
+                implicitWidth: sbMultiplier.height
+                implicitHeight: sbMultiplier.height
+                Layout.alignment: Qt.AlignLeft
+                onClicked: {
+                    var cur = selectionModel.currentIndex
+                    var targetCol = cur.valid ? cur.column : 0
+                    if (tmLetterSet.rowCount > 0 && tvLetterSet.isRowEmpty(tmLetterSet.rowCount - 1)) {
+                        var idx = tmLetterSet.index(tmLetterSet.rowCount - 1, targetCol)
+                        selectionModel.setCurrentIndex(idx, ItemSelectionModel.ClearAndSelect)
+                        tvLetterSet.positionViewAtRow(tmLetterSet.rowCount - 1, TableView.AlignBottom)
+                        tvLetterSet.edit(idx)
+                    } else {
+                        tvLetterSet.appendEmptyRowAndEdit(targetCol)
+                    }
+                }
+                ToolTip {
+                    text: qsTr("Add new letter row")
+                    visible: btnAddLetterRow.hovered
+                    delay: 1000
+                    timeout: 5000
+                }
+            }
+
             ColorLabel {
                 id: lbMultiplier
                 text: qsTr("Multiplier:")
-                Layout.alignment: Qt.AlignRight
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignRight
             }
+
             ColorSpinBox {
                 id: sbMultiplier
                 Layout.preferredWidth: 75
@@ -470,10 +468,16 @@ GridLayout {
                     }
                 }
             }
+
+            Item {
+                Layout.fillWidth: true
+            }
+
             ColorLabel {
                 text: qsTr("Total number of letters:")
                 Layout.alignment: Qt.AlignRight
             }
+
             RowLayout {
                 ColorLabel {
                     id: lbNumberOfLetters
