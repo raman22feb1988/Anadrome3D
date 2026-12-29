@@ -320,29 +320,29 @@ void computeWord::run()
 
             if (canPlace && hasMixedValues) {
                 aRackLetter = initialRack;
-                auto lowMove = QSharedPointer<move>::create(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords);
-                bool okLow = canPlaceWord(sWord, nBoardPos, m_nColRow, m_nOrientation, lowMove, m_pBoard, aRackLetter, false, true);
-                if (okLow && lowMove->letterCount() > 0 && lowMove->checkMove()
-                    && m_pDictionary->checkWords(lowMove->PlacedWord, lowMove->ConnectedWords).isEmpty()) {
-                    emit onValidWord(lowMove);
+                auto lowCand = QSharedPointer<move>::create(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords);
+                if (canPlaceWord(sWord, nBoardPos, m_nColRow, m_nOrientation, lowCand, m_pBoard, aRackLetter, -1, true)
+                    && lowCand->letterCount() > 0 && lowCand->checkMove()
+                    && m_pDictionary->checkWords(lowCand->PlacedWord, lowCand->ConnectedWords).isEmpty()) {
+                    emit onValidWord(lowCand);
                 }
-                clearMoveTiles(lowMove);
+                clearMoveTiles(lowCand);
             }
 
             // Also test blank substitution if rack holds a joker and a matching regular tile
             if (canPlace && sRack.contains(JokerChar)) {
-                aRackLetter = initialRack;
-
-                QSharedPointer<move> aJokerMove = QSharedPointer<move>(new move(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords));
-                bool canPlaceJoker = canPlaceWord(sWord, nBoardPos, m_nColRow, m_nOrientation, aJokerMove, m_pBoard, aRackLetter, true);
-                canPlaceJoker = canPlaceJoker ? (aJokerMove->letterCount() > 0) : false;
-                canPlaceJoker = canPlaceJoker ? aJokerMove->checkMove() : false;
-                canPlaceJoker = canPlaceJoker ? (m_pDictionary->checkWords(aJokerMove->PlacedWord, aJokerMove->ConnectedWords).isEmpty()) : false;
-
-                if (canPlaceJoker)
-                    emit onValidWord(aJokerMove);
-
-                clearMoveTiles(aJokerMove);
+                for (int jIdx = 0; jIdx < sWord.length(); ++jIdx) {
+                    if (!sRack.contains(sWord[jIdx]))
+                        continue;
+                    aRackLetter = initialRack;
+                    auto blankCand = QSharedPointer<move>::create(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords);
+                    if (canPlaceWord(sWord, nBoardPos, m_nColRow, m_nOrientation, blankCand, m_pBoard, aRackLetter, jIdx, false)
+                        && blankCand->letterCount() > 0 && blankCand->checkMove()
+                        && m_pDictionary->checkWords(blankCand->PlacedWord, blankCand->ConnectedWords).isEmpty()) {
+                        emit onValidWord(blankCand);
+                    }
+                    clearMoveTiles(blankCand);
+                }
             }
 
             aRackLetter.clear();
@@ -470,7 +470,7 @@ bool computeWord::hasWalls(const QString sWord, const int nBoardPos, const int n
 
 bool computeWord::canPlaceWord(const QString sWord, const int nBoardPos,
                                const int nColRow, const int dim, QSharedPointer<move> aMove,
-                               board* aBoard, QVector<Letter>& aRackLetter, bool preferJoker, bool preferLowValue)
+                               board* aBoard, QVector<Letter>& aRackLetter, int jokerWordPos, bool preferLowValue)
 {
     Letter aLetter;
     for (int nWordPos = 0; nWordPos < sWord.length(); nWordPos++) {
@@ -481,11 +481,12 @@ bool computeWord::canPlaceWord(const QString sWord, const int nBoardPos,
             aLetter = aBoard->getLetter(nColRow, nBoardPos+nWordPos);
         }
         if ( aLetter.IsEmpty() ) {
-            int nRack = preferJoker ? getRackLetter(aRackLetter, JokerChar)
-                                    : getRackLetter(aRackLetter, sWord[nWordPos], preferLowValue);
+            const bool forceJoker = (nWordPos == jokerWordPos);
+            int nRack = forceJoker ? getRackLetter(aRackLetter, JokerChar)
+                                     : getRackLetter(aRackLetter, sWord[nWordPos], preferLowValue);
             if (nRack == -1)
-                nRack = preferJoker ? getRackLetter(aRackLetter, sWord[nWordPos], preferLowValue)
-                                    : getRackLetter(aRackLetter, JokerChar); // try joker
+                nRack = forceJoker ? getRackLetter(aRackLetter, sWord[nWordPos], preferLowValue)
+                                     : getRackLetter(aRackLetter, JokerChar); // try joker
             if (nRack >= 0) {
                 aLetter = aRackLetter[nRack];
                 if (aLetter.IsJoker) aLetter.What = sWord[nWordPos];

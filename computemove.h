@@ -86,7 +86,7 @@ private:
                       const int nColRow, const int dim,
                       QSharedPointer<move> aMove, board* aBoard,
                       QVector<Letter>& aRackLetter,
-                      bool preferJoker = false, bool preferLowValue = false);
+                      int jokerWordPos = -1, bool preferLowValue = false);
     bool hasNeighbors(const QString sWord, const int nBoardPos,
                       const int nColRow, const int dim);
     bool hasWalls(const QString sWord, const int nBoardPos,
