@@ -22,7 +22,7 @@ public:
     QString getWord(const uint index);
     // return the meaning of the word
     QString getMeanings(const QString aWords);
-    // returns word, meaning, category, incl. excluded for index
+    // returns word, meaning, category, including excluded for index
     QVariantMap wordByIndex(const uint index);
     // returns index of word
     int indexByWord(const QString sFind);
@@ -30,8 +30,16 @@ public:
     // used in dictionaries.data() to update categories
     QString fileName() { return m_sFileName; }
     // the m_sChars are used for variation()
-    // set at newgame() based on letter distribution incl. ? for blank tiles
-    void setLetterSet(QString aChars) { m_sChars = aChars; }
+    // set at newgame() based on letter distribution including ? for blank tiles
+    void setLetterSet(QString aChars) {
+        QString unique;
+        unique.reserve(aChars.size());
+        for (QChar ch : aChars) {
+            if (!unique.contains(ch))
+                unique.append(ch);
+        }
+        m_sChars = unique;
+    }
     QString getLetterSet() { return m_sChars; }
     enum searchResult {srMatch, srDisabled, srNotFound};
     searchResult isWordInDictionary(QString sFind, int *index);

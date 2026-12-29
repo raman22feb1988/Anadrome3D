@@ -249,17 +249,44 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
     m_lBag.clear();
     m_lLetterSetOrder.clear();
     QString sChars;
+    struct DistEntry {
+        QString what;
+        unsigned int value;
+        int count;
+    };
+    QVector<DistEntry> mergedEntries;
+    QVector<QPair<QString, unsigned int>> randomPool;
+
     QVariantList aLetterList = gameConfig["LetterList"].toList();
-    for (int i = 0; i < aLetterList.count(); i += 3) {
-        Letter aLetter;
-        aLetter.What = aLetterList[i].toString();
-        if (aLetter.What.trimmed().isEmpty())
+    for (int i = 0; i + 2 < aLetterList.count(); i += 3) {
+        const QString what = aLetterList[i].toString().trimmed();
+        if (what.isEmpty())
             continue;
-        sChars += aLetter.What;
-        buildLetterSetOrder(aLetter.What);
-        aLetter.Value = aLetterList[i + 1].toInt();
+        const unsigned int val = aLetterList[i + 1].toUInt();
+        const int cnt = aLetterList[i + 2].toInt();
+
+        randomPool.append({what, val});
+
+        bool merged = false;
+        for (DistEntry &entry : mergedEntries) {
+            if (entry.what == what && entry.value == val) {
+                entry.count += cnt;
+                merged = true;
+                break;
+            }
+        }
+        if (!merged)
+            mergedEntries.append({what, val, cnt});
+    }
+
+    for (const DistEntry &entry : std::as_const(mergedEntries)) {
+        sChars += entry.what;
+        buildLetterSetOrder(entry.what);
+        Letter aLetter;
+        aLetter.What = entry.what;
+        aLetter.Value = entry.value;
         aLetter.State = LetterState::lsBag;
-        for (int j = 0; j < aLetterList[i + 2].toInt(); j++)
+        for (int j = 0; j < entry.count; ++j)
             m_lBag.append(aLetter);
     }
     m_pDictionary->setLetterSet(sChars);
@@ -274,16 +301,16 @@ void GamePlay::startNewGame(QVariantMap gameConfig)
         m_sLetterSetData.clear();
     }
 
-    const int nRandom = gameConfig["NumberOfRandoms"].toInt();
-    const int nEntries = aLetterList.count() / 3;
-    if (nRandom > 0 && nEntries > 0) {
+    // random letters weighted by how many times each (letter, value) row is defined
+    const int nRandom = gameConfig["NumberOfRandomLetters"].toInt();
+    if (nRandom > 0 && !randomPool.isEmpty()) {
         std::mt19937_64 randGen(static_cast<uint64_t>(m_nSeed));
-        std::uniform_int_distribution<int> dist(0, nEntries - 1);
+        std::uniform_int_distribution<int> dist(0, randomPool.count() - 1);
         for (int i = 0; i < nRandom; i++) {
-            const int entryIdx = dist(randGen) * 3;
+            const auto &picked = randomPool[dist(randGen)];
             Letter randomTile;
-            randomTile.What = aLetterList[entryIdx].toString();
-            randomTile.Value = aLetterList[entryIdx + 1].toInt();
+            randomTile.What = picked.first;
+            randomTile.Value = picked.second;
             randomTile.IsRandom = true;
             randomTile.State = LetterState::lsBag;
             m_lBag.append(randomTile);
@@ -2082,13 +2109,24 @@ QString GamePlay::getUnseenTiles() const
     if (!m_bIsInitialized)
         return QString();
 
-    QMap<QString, int> counts;
+    auto toSubscript = [](unsigned int val) -> QString {
+        static const QChar subs[10] = { u'₀', u'₁', u'₂', u'₃', u'₄', u'₅', u'₆', u'₇', u'₈', u'₉' };
+        const QString s = QString::number(val);
+        QString out;
+        out.reserve(s.size());
+        for (QChar ch : s)
+            out += subs[ch.digitValue()];
+        return out;
+    };
+
+    QMap<QPair<QString, unsigned int>, int> counts;
     auto addTile = [&counts](const Letter &tile) {
         if (tile.IsEmpty())
             return;
         const QString raw = tile.IsJoker ? JokerChar : tile.What;
         const QString display = replaceLetter.value(raw, raw);
-        counts[display] += 1;
+        const unsigned int val = tile.IsJoker ? 0 : tile.Value;
+        counts[qMakePair(display, val)] += 1;
     };
 
     for (const Letter &bagTile : m_lBag)
@@ -2105,22 +2143,28 @@ QString GamePlay::getUnseenTiles() const
             addTile(m_pRackModel->getLetter(r, p));
     }
 
-    QStringList keys = counts.keys();
-    std::sort(keys.begin(), keys.end(), [this](const QString &a, const QString &b) {
-        if (a == JokerChar) return false;
-        if (b == JokerChar) return true;
-        const int idxA = m_lLetterSetOrder.indexOf(a);
-        const int idxB = m_lLetterSetOrder.indexOf(b);
-        if (idxA != -1 && idxB != -1)
-            return idxA < idxB;
-        if (idxA != -1) return true;
-        if (idxB != -1) return false;
-        return a < b;
+    QList<QPair<QString, unsigned int>> keys = counts.keys();
+    std::sort(keys.begin(), keys.end(), [this](const QPair<QString, unsigned int> &a,
+                                               const QPair<QString, unsigned int> &b) {
+        if (a.first == JokerChar && b.first != JokerChar) return false;
+        if (b.first == JokerChar && a.first != JokerChar) return true;
+        if (a.first != b.first) {
+            const int idxA = m_lLetterSetOrder.indexOf(a.first);
+            const int idxB = m_lLetterSetOrder.indexOf(b.first);
+            if (idxA != -1 && idxB != -1)
+                return idxA < idxB;
+            if (idxA != -1) return true;
+            if (idxB != -1) return false;
+            return a.first < b.first;
+        }
+        return a.second < b.second;
     });
 
     QStringList parts;
-    for (const QString &k : std::as_const(keys))
-        parts.append(QString("%1:%2").arg(k).arg(counts.value(k)));
+    for (const auto &k : std::as_const(keys)) {
+        const QString label = (k.first == JokerChar) ? k.first : (k.first + toSubscript(k.second));
+        parts.append(QString("%1:%2").arg(label).arg(counts.value(k)));
+    }
 
     return parts.join(", ");
 }

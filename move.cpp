@@ -522,7 +522,7 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                       case ftFifty: aRevaluedLetter.setRevalue(50); break;
                       case ftHundred: aRevaluedLetter.setRevalue(100); break;
                       case ftInverter: aRevaluedLetter.setRevalue(std::max(10 - static_cast<int>(aRevaluedLetter.Value), 0)); break;
-                      case ftPositionInAlphabet: aRevaluedLetter.setRevalue(aRevaluedLetter.What.front().toUpper().unicode() - 64); break;
+                      case ftPositionInAlphabet: aRevaluedLetter.setRevalue(aRevaluedLetter.What.isEmpty() ? 0 : (aRevaluedLetter.What.front().toUpper().unicode() - 64)); break;
                       case ftCeiling: aCeiling++; aRevaluedLetter.setRevalue(aRevaluedLetter.Value); break;
                       case ftFloor: aCeiling--; aRevaluedLetter.setRevalue(aRevaluedLetter.Value); break;
                       case ftDoubleConsonants: aDoubleConsonants++; aRevaluedLetter.setRevalue(aRevaluedLetter.Value); break;
@@ -545,7 +545,9 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
             {
                 Letter aCategoryBonusLetter = m_pBoard->getLetter(z);
                 unsigned int aCategoryBonus = (aCeiling == 0 ? aCategoryBonusLetter.getRevalue() : (aCeiling > 0 ? aMaximum : 1));
-                switch (aCategoryBonusLetter.What.front().toUpper().unicode())
+                const ushort chCode = aCategoryBonusLetter.What.isEmpty()
+                                      ? 0 : aCategoryBonusLetter.What.front().toUpper().unicode();
+                switch (chCode)
                 {
                 case 65: aCategoryBonus *= (std::max(aTripleVowels * 3, 1u) * std::max(aDoubleVerticalSymmetry * 2, 1u)); break;
                 case 66: aCategoryBonus *= (std::max(aDoubleConsonants * 2, 1u) * std::max(aTripleHorizontalSymmetry * 3, 1u)); break;
