@@ -313,21 +313,13 @@ void computeWord::run()
                                                     aMove->ConnectedWords).isEmpty()) : false;
 
             //store the move or drop it
-            if (canPlace)
+            if (canPlace) {
                 emit onValidWord(aMove);
+                if (hasMixedValues)
+                    emitMixedValuePermutations(aMove, initialRack);
+            }
 
             clearMoveTiles(aMove);
-
-            if (canPlace && hasMixedValues) {
-                aRackLetter = initialRack;
-                auto lowCand = QSharedPointer<move>::create(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords);
-                if (canPlaceWord(sWord, nBoardPos, m_nColRow, m_nOrientation, lowCand, m_pBoard, aRackLetter, -1, true)
-                    && lowCand->letterCount() > 0 && lowCand->checkMove()
-                    && m_pDictionary->checkWords(lowCand->PlacedWord, lowCand->ConnectedWords).isEmpty()) {
-                    emit onValidWord(lowCand);
-                }
-                clearMoveTiles(lowCand);
-            }
 
             // Also test blank substitution if rack holds a joker and a matching regular tile
             if (canPlace && sRack.contains(JokerChar)) {
@@ -336,10 +328,12 @@ void computeWord::run()
                         continue;
                     aRackLetter = initialRack;
                     auto blankCand = QSharedPointer<move>::create(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords);
-                    if (canPlaceWord(sWord, nBoardPos, m_nColRow, m_nOrientation, blankCand, m_pBoard, aRackLetter, jIdx, false)
+                    if (canPlaceWord(sWord, nBoardPos, m_nColRow, m_nOrientation, blankCand, m_pBoard, aRackLetter, jIdx)
                         && blankCand->letterCount() > 0 && blankCand->checkMove()
                         && m_pDictionary->checkWords(blankCand->PlacedWord, blankCand->ConnectedWords).isEmpty()) {
                         emit onValidWord(blankCand);
+                        if (hasMixedValues)
+                            emitMixedValuePermutations(blankCand, initialRack);
                     }
                     clearMoveTiles(blankCand);
                 }
@@ -351,23 +345,128 @@ void computeWord::run()
     sWordList.clear();
 }
 
-int computeWord::getRackLetter(QVector<Letter>& aRackLetter, const QString& aChar, bool preferLowValue)
+int computeWord::getRackLetter(QVector<Letter>& aRackLetter, const QString& aChar)
 {
-    int bestIdx = -1;
-    for (int i = 0; i < aRackLetter.count(); i++) {
-        if (aRackLetter[i].What == aChar) {
-            if (bestIdx == -1
-                || (!preferLowValue && aRackLetter[i].Value > aRackLetter[bestIdx].Value)
-                || (preferLowValue && aRackLetter[i].Value < aRackLetter[bestIdx].Value))
-                bestIdx = i;
-        }
-    }
-    return bestIdx;
+    for (int i = 0; i < aRackLetter.count(); i++)
+        if (aRackLetter[i].What == aChar)
+            return i;
+    return -1;
 }
 
 void computeWord::clearMoveTiles(const sharedMove& candidate) {
     for (int idx = 0; idx < candidate->letterCount(); ++idx)
         m_pBoard->removeLetter(candidate->getLetter(idx).Where);
+}
+
+void computeWord::emitMixedValuePermutations(const sharedMove& baseMove, const QVector<Letter>& initialRack)
+{
+    const int nPlaced = baseMove->letterCount();
+    if (nPlaced <= 0)
+        return;
+
+    // Collect distinct non-joker letters in baseMove that have multiple point values on the rack
+    QStringList mixedChars;
+    for (int i = 0; i < nPlaced; ++i) {
+        const Letter &placed = baseMove->getLetter(i);
+        if (placed.IsJoker || mixedChars.contains(placed.What))
+            continue;
+
+        bool hasDiff = false;
+        unsigned int firstVal = 0;
+        bool foundFirst = false;
+        for (const Letter &r : initialRack) {
+            if (!r.IsEmpty() && !r.IsJoker && r.What == placed.What) {
+                if (!foundFirst) {
+                    firstVal = r.Value;
+                    foundFirst = true;
+                } else if (r.Value != firstVal) {
+                    hasDiff = true;
+                    break;
+                }
+            }
+        }
+        if (hasDiff)
+            mixedChars.append(placed.What);
+    }
+
+    if (mixedChars.isEmpty())
+        return;
+
+    struct TileChoice {
+        unsigned int value;
+        unsigned int rackPos;
+        bool operator<(const TileChoice &other) const {
+            if (value != other.value) return value < other.value;
+            return rackPos < other.rackPos;
+        }
+    };
+
+    // Snapshot original board tiles for this move so we can restore them cleanly
+    QVector<Letter> origBoardLetters(nPlaced);
+    for (int i = 0; i < nPlaced; ++i)
+        origBoardLetters[i] = m_pBoard->getLetter(baseMove->getLetter(i).Where);
+
+    // For each mixed-value letter group, permute matching rack tiles across the placed positions
+    for (const QString &ch : std::as_const(mixedChars)) {
+        QVector<int> moveSlotIndices;
+        QVector<unsigned int> baseValues;
+        for (int i = 0; i < nPlaced; ++i) {
+            const Letter &placed = baseMove->getLetter(i);
+            if (!placed.IsJoker && placed.What == ch) {
+                moveSlotIndices.append(i);
+                baseValues.append(placed.Value);
+            }
+        }
+        const int k = moveSlotIndices.size();
+        if (k == 0)
+            continue;
+
+        QVector<TileChoice> pool;
+        for (int r = 0; r < initialRack.size(); ++r) {
+            if (!initialRack[r].IsEmpty() && !initialRack[r].IsJoker && initialRack[r].What == ch)
+                pool.append({initialRack[r].Value, static_cast<unsigned int>(r)});
+        }
+        if (pool.size() < k)
+            continue;
+
+        std::sort(pool.begin(), pool.end());
+
+        QVector<QVector<unsigned int>> seenValueTuples;
+        seenValueTuples.append(baseValues); // already emitted by baseMove
+
+        do {
+            QVector<unsigned int> currentTuple(k);
+            for (int j = 0; j < k; ++j)
+                currentTuple[j] = pool[j].value;
+
+            if (seenValueTuples.contains(currentTuple))
+                continue;
+            seenValueTuples.append(currentTuple);
+
+            auto permMove = QSharedPointer<move>::create(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords);
+            for (int i = 0; i < nPlaced; ++i) {
+                Letter tile = origBoardLetters[i];
+                const int groupPos = moveSlotIndices.indexOf(i);
+                if (groupPos != -1) {
+                    tile.Value = pool[groupPos].value;
+                    tile.RackPos = pool[groupPos].rackPos;
+                }
+                m_pBoard->setLetter(tile);
+                permMove->addLetter(tile, false);
+            }
+
+            if (permMove->letterCount() == initialRack.size())
+                permMove->setBonus(m_nScrabbleBonus, true);
+
+            if (permMove->checkMove())
+                emit onValidWord(permMove);
+
+        } while (std::next_permutation(pool.begin(), pool.end()));
+
+        // Restore baseline board tiles before checking any next mixedChar group
+        for (int i = 0; i < nPlaced; ++i)
+            m_pBoard->setLetter(origBoardLetters[i]);
+    }
 }
 
 bool computeWord::isAtStart(const int pos, const int colrow)
@@ -470,7 +569,7 @@ bool computeWord::hasWalls(const QString sWord, const int nBoardPos, const int n
 
 bool computeWord::canPlaceWord(const QString sWord, const int nBoardPos,
                                const int nColRow, const int dim, QSharedPointer<move> aMove,
-                               board* aBoard, QVector<Letter>& aRackLetter, int jokerWordPos, bool preferLowValue)
+                               board* aBoard, QVector<Letter>& aRackLetter, int jokerWordPos)
 {
     Letter aLetter;
     for (int nWordPos = 0; nWordPos < sWord.length(); nWordPos++) {
@@ -483,10 +582,10 @@ bool computeWord::canPlaceWord(const QString sWord, const int nBoardPos,
         if ( aLetter.IsEmpty() ) {
             const bool forceJoker = (nWordPos == jokerWordPos);
             int nRack = forceJoker ? getRackLetter(aRackLetter, JokerChar)
-                                     : getRackLetter(aRackLetter, sWord[nWordPos], preferLowValue);
+                                   : getRackLetter(aRackLetter, sWord[nWordPos]);
             if (nRack == -1)
-                nRack = forceJoker ? getRackLetter(aRackLetter, sWord[nWordPos], preferLowValue)
-                                     : getRackLetter(aRackLetter, JokerChar); // try joker
+                nRack = forceJoker ? getRackLetter(aRackLetter, sWord[nWordPos])
+                                   : getRackLetter(aRackLetter, JokerChar); // try joker
             if (nRack >= 0) {
                 aLetter = aRackLetter[nRack];
                 if (aLetter.IsJoker) aLetter.What = sWord[nWordPos];
