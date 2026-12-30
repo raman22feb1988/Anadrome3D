@@ -600,10 +600,9 @@ GridLayout {
                                   config.ltr = false
         }
     }
-    ColorLabel {
-        text: ""
-    }
     RowLayout {
+        Layout.columnSpan: 2
+        Layout.leftMargin: 8
         ColorCheckBox {
             id: cbHideComputerTiles
             text: qsTr("Hide computer's tiles")
