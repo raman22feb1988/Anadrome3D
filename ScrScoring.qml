@@ -9,10 +9,47 @@ Dialog {
     modal: true
     clip: true
 
-    width: 480 > scrabble3D.width - 24 ? scrabble3D.width - 24 : 480
-    height: 540 > scrabble3D.height - 48 ? scrabble3D.height - 48 : 540
+    width: 500 > scrabble3D.width - 24 ? scrabble3D.width - 24 : 500
+    height: 560 > scrabble3D.height - 48 ? scrabble3D.height - 48 : 560
     x: (scrabble3D.width - scoring.width) / 2
     y: (scrabble3D.height - scoring.height) / 2
+
+    ListModel {
+        id: scoringModel
+    }
+
+    Component.onCompleted: {
+        var sections = [
+            {
+                heading: qsTr("1. First, letters may be revalued:"),
+                indices: [39, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 37, 38, 19, 14]
+            },
+            {
+                heading: qsTr("2. Then, category bonuses are applied to applicable letters:"),
+                indices: [9, 8, 34, 35, 36]
+            },
+            {
+                heading: qsTr("3. Then, single-letter bonuses are applied:"),
+                indices: [1, 2, 3, 4, 12, 13, 15, 16, 17, 18, 20]
+            },
+            {
+                heading: qsTr("4. Then, letter values are combined into a word score:"),
+                indices: [10]
+            },
+            {
+                heading: qsTr("5. Then, word bonuses are applied:"),
+                indices: [5, 6, 7, 11]
+            }
+        ]
+
+        for (var s = 0; s < sections.length; ++s) {
+            scoringModel.append({ "isHeader": true, "headerText": sections[s].heading, "colorIdx": -1 })
+            var idxs = sections[s].indices
+            for (var j = 0; j < idxs.length; ++j) {
+                scoringModel.append({ "isHeader": false, "headerText": "", "colorIdx": idxs[j] })
+            }
+        }
+    }
 
     ListView {
         id: lvScoring
@@ -20,35 +57,52 @@ Dialog {
         anchors.margins: 8
         clip: true
         spacing: 8
-        model: config.colors
+        model: scoringModel
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
 
         delegate: Item {
-            // Skip "Wall" (index 40) and "Pieces" (index 41) which have empty descriptions or non-board roles
-            readonly property bool showRow: index < config.colors.count - 2 && itemDescription !== ""
-            visible: showRow
             width: lvScoring.width - 14
-            height: showRow ? rowLayout.implicitHeight + 4 : 0
+            height: isHeader ? headingLabel.implicitHeight + 10 : itemRow.implicitHeight + 4
+
+            readonly property var colorEntry: (!isHeader && colorIdx >= 0 && colorIdx < config.colors.count)
+                                              ? config.colors.get(colorIdx)
+                                              : null
+
+            Label {
+                id: headingLabel
+                visible: isHeader
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: 2
+                text: headerText
+                font.bold: true
+                font.pixelSize: Qt.application.font.pixelSize + 2
+                color: config.myPalette.windowText
+                wrapMode: Text.WordWrap
+            }
 
             RowLayout {
-                id: rowLayout
-                anchors.fill: parent
+                id: itemRow
+                visible: !isHeader && colorEntry !== null
+                anchors.left: parent.left
+                anchors.right: parent.right
                 spacing: 10
 
                 Rectangle {
                     Layout.preferredWidth: 32
                     Layout.preferredHeight: 32
                     Layout.alignment: Qt.AlignTop
-                    color: itemColor
-                    border.color: Qt.darker(itemColor, 1.3)
+                    color: colorEntry ? colorEntry.itemColor : "transparent"
+                    border.color: colorEntry ? Qt.darker(colorEntry.itemColor, 1.3) : "transparent"
                     radius: 3
 
                     Image {
                         anchors.fill: parent
                         anchors.margins: 2
-                        source: itemImage
+                        source: colorEntry ? colorEntry.itemImage : ""
                         fillMode: Image.PreserveAspectFit
-                        visible: itemImage !== ""
+                        visible: colorEntry !== null && colorEntry.itemImage !== ""
                     }
                 }
 
@@ -58,7 +112,7 @@ Dialog {
 
                     Label {
                         Layout.fillWidth: true
-                        text: itemName
+                        text: colorEntry ? colorEntry.itemName : ""
                         font.bold: true
                         color: config.myPalette.windowText
                         wrapMode: Text.WordWrap
@@ -66,7 +120,7 @@ Dialog {
 
                     Label {
                         Layout.fillWidth: true
-                        text: itemDescription
+                        text: colorEntry ? colorEntry.itemDescription : ""
                         color: config.myPalette.windowText
                         wrapMode: Text.WordWrap
                     }

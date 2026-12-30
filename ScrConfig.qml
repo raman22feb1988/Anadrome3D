@@ -86,7 +86,7 @@ Window {
                       "Triple letter"), qsTr("Quadruple letter"), qsTr(
                       "Double word"), qsTr("Triple word"), qsTr("Quadruple word"),
                       qsTr("Double consonants"), qsTr("Triple vowels"), qsTr("Product"),
-                      qsTr("Word length square"), qsTr("Letter square"), qsTr("Factorial"),
+                      qsTr("Word length squared"), qsTr("Letter squared"), qsTr("Factorial"),
                       qsTr("Floor"), qsTr("Plus"), qsTr("Times"), qsTr("Power"),
                       qsTr("Mimic"), qsTr("Ceiling"), qsTr("Sum"), qsTr("Zero"),
                       qsTr("One"), qsTr("Two"), qsTr("Three"), qsTr("Four"),
