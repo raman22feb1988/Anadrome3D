@@ -352,8 +352,9 @@ Window {
                 console.warn("Unexpected number of player colors in configuration")
             configBoard.cbPlayerColors.checked = getConfigValue("cbPlayerColors",
                                                                 "true") === "true"
-            configBoard.cbRomanLabels.checked = getConfigValue("cbRomanLabels",
-                                                               "false") === "true"
+            if (Object.keys(configData).length === 0 || configData["cbRomanLabels"] !== undefined)
+                configBoard.cbRomanLabels.checked = getConfigValue("cbRomanLabels",
+                                                                   "false") === "true"
 
             //letters
             if (Object.keys(configData).length === 0 || configData["cbLetterSet"] !== undefined || configData["cbLetterSetData"] !== undefined) {
@@ -379,8 +380,9 @@ Window {
                 configLetter.rbReadingDirectionRTL.checked = getConfigValue(
                     "rbReadingDirectionLTR", "true") !== "true"
             }
-            configLetter.cbHideComputerTiles.checked = getConfigValue("cbHideComputerTiles",
-                                                                      "false") === "true"
+            if (Object.keys(configData).length === 0 || configData["cbHideComputerTiles"] !== undefined)
+                configLetter.cbHideComputerTiles.checked = getConfigValue("cbHideComputerTiles",
+                                                                          "false") === "true"
 
             //configWordCheck
             configWordCheck.rbTakeback.checked = getConfigValue("rbTakeback",
