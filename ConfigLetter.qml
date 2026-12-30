@@ -10,6 +10,7 @@ GridLayout {
     property alias sbRandoms: sbRandoms
     property alias rbReadingDirectionLTR: rbReadingDirectionLTR
     property alias rbReadingDirectionRTL: rbReadingDirectionRTL
+    property alias cbHideComputerTiles: cbHideComputerTiles
     // property alias tvLetterSet: tvLetterSet
 
     function getLetterSetName() {
@@ -598,5 +599,16 @@ GridLayout {
             onCheckedChanged: if (checked)
                                   config.ltr = false
         }
+    }
+    ColorLabel {
+        text: ""
+    }
+    RowLayout {
+        ColorCheckBox {
+            id: cbHideComputerTiles
+            text: qsTr("Hide computer's tiles")
+            onCheckedChanged: config.hideComputerTiles = checked
+        }
+        InfoTip { tiptext: qsTr("Hide letters, values, and special tile icons on computer racks") }
     }
 }

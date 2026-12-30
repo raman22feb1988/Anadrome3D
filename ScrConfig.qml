@@ -19,11 +19,13 @@ Window {
     property bool bMarkers: true // ConfigBoard::cbMarkers.checked
     property bool bColoredPlayers: true // ConfigBoard::cbPlayerColors.checked
     property bool bIs3D: false // ConfigBoard::rb3D.checked
+    property bool romanLabels: false // ConfigBoard::cbRomanLabels
 
     property int numberOfLettersOnRack: 7 // ConfigLetter::sbPieces.value
     property int numberOfRandomLetters: 0 // ConfigLetter::sbRandoms.value
     property int numberOfJokers: 2 // ConfigLetter::sbJoker.value
-    property bool ltr: true // configLetter::rbReadingDirectionLTR
+    property bool ltr: true // ConfigLetter::rbReadingDirectionLTR
+    property bool hideComputerTiles: false // ConfigLetter::cbHideComputerTiles
 
     property int numberOfPasses: 3 // ConfigTime::sbPasses
     property int timeControl: 0 // ConfigTime::rbNoLimit/rbPerMove/rbPerGame
@@ -38,15 +40,13 @@ Window {
     property bool changeIsPass: false // ConfigRules::cbChangeIsPass
     property bool cambiosecco: false // ConfigRules::cbCambioSecco
     property int performance: 0 // ConfigRules::slPerformance
+    property bool backwardWords: false // ConfigRules::cbBackwardWords
 
     property int wordCheckMode: 0 // ConfigWordCheck::rbTakeback = 0, rbPoll = 1, rbChallenge = 2
     property int wordCheckPeriod: 10 // ConfigWordCheck::sbPeriod.value
     property int wordCheckPenalty: 10 // ConfigWordCheck::sbPenalty.value
     property int wordCheckBonus: 0 // ConfigWordCheck::sbBonus.value
     property bool clabbers: false // ConfigWordCheck::cbClabbers
-    property bool backwardWords: false // ConfigWordCheck::cbBackwardWords
-    property bool hideComputerTiles: false // ConfigRules::cbHideComputerTiles
-    property bool romanLabels: false // ConfigRules::cbRomanLabels
 
     property bool canbuytime: false // ConfigTimeControl::rbGameEnd/rbPenalty
     property int buytimecount: 0 // ConfigTimeControl::sbPenaltyCount
@@ -236,8 +236,7 @@ Window {
                 aColors.push(scrPlayerColors.get(i).itemColor.toString())
             configData["playercolors"] = aColors.toString()
             configData["cbPlayerColors"] = configBoard.cbPlayerColors.checked
-            configData["cbHideComputerTiles"] = configRules.cbHideComputerTiles.checked
-            configData["cbRomanLabels"] = configRules.cbRomanLabels.checked
+            configData["cbRomanLabels"] = configBoard.cbRomanLabels.checked
         }
         //letter
         configData["cbLetterSet"] = configLetter.cbLetterSet.currentIndex
@@ -246,8 +245,10 @@ Window {
         configData["sbJokers"] = configLetter.sbJoker.value
         configData["sbPieces"] = configLetter.sbPieces.value
         configData["sbRandoms"] = configLetter.sbRandoms.value
-        if (bComplete)
+        if (bComplete) {
             configData["rbReadingDirectionLTR"] = configLetter.rbReadingDirectionLTR.checked
+            configData["cbHideComputerTiles"] = configLetter.cbHideComputerTiles.checked
+        }
         //configWordCheck
         configData["rbTakeback"] = configWordCheck.rbTakeback.checked
         configData["rbPoll"] = configWordCheck.rbPoll.checked
@@ -349,9 +350,10 @@ Window {
                     scrPlayerColors.setProperty(i, "itemColor", aColors[i].trim())
             } else
                 console.warn("Unexpected number of player colors in configuration")
-
             configBoard.cbPlayerColors.checked = getConfigValue("cbPlayerColors",
                                                                 "true") === "true"
+            configBoard.cbRomanLabels.checked = getConfigValue("cbRomanLabels",
+                                                               "false") === "true"
 
             //letters
             if (Object.keys(configData).length === 0 || configData["cbLetterSet"] !== undefined || configData["cbLetterSetData"] !== undefined) {
@@ -377,6 +379,8 @@ Window {
                 configLetter.rbReadingDirectionRTL.checked = getConfigValue(
                     "rbReadingDirectionLTR", "true") !== "true"
             }
+            configLetter.cbHideComputerTiles.checked = getConfigValue("cbHideComputerTiles",
+                                                                      "false") === "true"
 
             //configWordCheck
             configWordCheck.rbTakeback.checked = getConfigValue("rbTakeback",
@@ -425,10 +429,6 @@ Window {
                                                                "false") === "true"
             configRules.cbBackwardWords.checked = getConfigValue("cbBackwardWords",
                                                                  "false") === "true"
-            configRules.cbHideComputerTiles.checked = getConfigValue("cbHideComputerTiles",
-                                                                     "false") === "true"
-            configRules.cbRomanLabels.checked = getConfigValue("cbRomanLabels",
-                                                               "false") === "true"
             configRules.slPerformance.value = getConfigValue("slPerformance", 10)
 
             // dictionary

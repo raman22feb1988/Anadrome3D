@@ -9,6 +9,7 @@ GridLayout {
     property alias rb3D: rb3D
     property alias sbSize: sbSize
     property alias cbPlayerColors: cbPlayerColors
+    property alias cbRomanLabels: cbRomanLabels
     property int selectedTileType: 1
 
     //aliases for new game infobox
@@ -432,5 +433,16 @@ GridLayout {
         text: qsTr("Use on board")
         checkState: Qt.Checked
         onCheckedChanged: config.bColoredPlayers = checked
+    }
+    ColorLabel {
+        text: ""
+    }
+    RowLayout {
+        ColorCheckBox {
+            id: cbRomanLabels
+            text: qsTr("Co-ordinates with Roman labels")
+            onCheckedChanged: config.romanLabels = checked
+        }
+        InfoTip { tiptext: qsTr("Use Roman numerals instead of Greek letters for z-axis coordinates") }
     }
 }

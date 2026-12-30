@@ -32,8 +32,6 @@ GridLayout {
     property alias cbCambioSecco: cbCambioSecco
     property alias slPerformance: slPerformance
     property alias cbBackwardWords: cbBackwardWords
-    property alias cbHideComputerTiles: cbHideComputerTiles
-    property alias cbRomanLabels: cbRomanLabels
 
     ColorLabel {
         id: lbPasses
@@ -171,26 +169,6 @@ GridLayout {
             onCheckStateChanged: config.backwardWords = checked
         }
         InfoTip { tiptext: qsTr("Check this option to allow playing words in backward direction") }
-    }
-    RowLayout {
-        Layout.columnSpan: 2
-        Layout.leftMargin: 8
-        ColorCheckBox {
-            id: cbHideComputerTiles
-            text: qsTr("Hide computer's tiles")
-            onCheckStateChanged: config.hideComputerTiles = checked
-        }
-        InfoTip { tiptext: qsTr("Hide letters, values, and special tile icons on computer racks") }
-    }
-    RowLayout {
-        Layout.columnSpan: 2
-        Layout.leftMargin: 8
-        ColorCheckBox {
-            id: cbRomanLabels
-            text: qsTr("Co-ordinates with Roman labels")
-            onCheckStateChanged: config.romanLabels = checked
-        }
-        InfoTip { tiptext: qsTr("Use Roman numerals instead of Greek letters for Z-axis coordinates") }
     }
 
     ColorLabel {
