@@ -338,8 +338,8 @@ private:
     bool m_bIsCLABBERS;                       // FEATURE: gameplay: whether CLABBER variant is allowed
     uint m_nPerformance = 1;                  // absolute value: 0 = always the best word; > 0 = randomly picked => doComputeMove()
     QList<sharedMove> m_pMoves;
-    int m_nCurrentMove;
-    int m_nMoveHistory;
+    int m_nCurrentMove = 0;
+    int m_nMoveHistory = 0;
     int m_nCurrentPlayer = 0;
     uint m_nPasses;
     uint m_nPlayerCount = 1; // movecount % playercount=0 crashes

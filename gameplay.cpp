@@ -1954,6 +1954,7 @@ void GamePlay::loadGame(QString fileName, const bool bSilent)
     emit numberOfPlayersChanged();
     emit playerNamesChanged();
     emit currentPlayerChanged();
+    emit currentMoveChanged();
 
     if (m_bIsRunning && (m_pMoves.last()->letterCount() == 0)) {
         if (m_pMoves.count() > 1) {
