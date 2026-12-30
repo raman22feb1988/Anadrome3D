@@ -100,7 +100,7 @@ Item {
         {
             switch (axis) {
             case 0:
-                horizLabelModel.append({"label": i + 1})
+                horizLabelModel.append({"label": String(i + 1)})
                 vertLabelModel.append({"label": numberToLetters(i)}); // A..Z, AA..AZ, BA..BZ...
                 break
             case 1:
@@ -108,11 +108,11 @@ Item {
                 vertLabelModel.append({"label": zLabel(i)}); // I..XV or α..ω, αα..αω, βα..βω...
                 break
             case 2:
-                horizLabelModel.append({"label": i + 1})
+                horizLabelModel.append({"label": String(i + 1)})
                 vertLabelModel.append({"label": zLabel(i)}); // I..XV or α..ω, αα..αω, βα..βω...
                 break
             default:
-                horizLabelModel.append({"label": i + 1})
+                horizLabelModel.append({"label": String(i + 1)})
                 vertLabelModel.append({"label": numberToLetters(i)}); // A..Z, AA..AZ, BA..BZ...
             }
         }
