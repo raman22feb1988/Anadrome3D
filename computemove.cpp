@@ -407,66 +407,81 @@ void computeWord::emitMixedValuePermutations(const sharedMove& baseMove, const Q
         origBoardLetters[i] = m_pBoard->getLetter(baseMove->getLetter(i).Where);
 
     // For each mixed-value letter group, permute matching rack tiles across the placed positions
-    for (const QString &ch : std::as_const(mixedChars)) {
-        QVector<int> moveSlotIndices;
-        QVector<unsigned int> baseValues;
+    QVector<QPair<QVector<int>, QVector<QVector<TileChoice>>>> charGroups;
+    for (const auto &letterKey : std::as_const(mixedChars)) {
+        // collect slotList, initVals, initChoices; sort rack pool; permute unique k-tuples into choiceList
+        QVector<int> slotList;
+        QVector<unsigned int> initVals;
+        QVector<TileChoice> initChoices;
         for (int i = 0; i < nPlaced; ++i) {
             const Letter &placed = baseMove->getLetter(i);
-            if (!placed.IsJoker && placed.What == ch) {
-                moveSlotIndices.append(i);
-                baseValues.append(placed.Value);
+            if (!placed.IsJoker && placed.What == letterKey) {
+                slotList.append(i);
+                initVals.append(placed.Value);
+                initChoices.append({placed.Value, placed.RackPos});
             }
         }
-        const int k = moveSlotIndices.size();
+        const int k = slotList.size();
         if (k == 0)
             continue;
 
-        QVector<TileChoice> pool;
+        QVector<TileChoice> rackPool;
         for (int r = 0; r < initialRack.size(); ++r) {
-            if (!initialRack[r].IsEmpty() && !initialRack[r].IsJoker && initialRack[r].What == ch)
-                pool.append({initialRack[r].Value, static_cast<unsigned int>(r)});
+            if (!initialRack[r].IsEmpty() && !initialRack[r].IsJoker && initialRack[r].What == letterKey)
+                rackPool.append({initialRack[r].Value, static_cast<unsigned int>(r)});
         }
-        if (pool.size() < k)
+        if (rackPool.size() < k)
             continue;
 
-        std::sort(pool.begin(), pool.end());
+        std::sort(rackPool.begin(), rackPool.end());
 
-        QVector<QVector<unsigned int>> seenValueTuples;
-        seenValueTuples.append(baseValues); // already emitted by baseMove
+        QVector<QVector<unsigned int>> valueHistory = {initVals};
+        QVector<QVector<TileChoice>> choiceList = {initChoices}; // already emitted by baseMove
 
         do {
-            QVector<unsigned int> currentTuple(k);
+            QVector<unsigned int> seq(k);
             for (int j = 0; j < k; ++j)
-                currentTuple[j] = pool[j].value;
+                seq[j] = rackPool[j].value;
 
-            if (seenValueTuples.contains(currentTuple))
-                continue;
-            seenValueTuples.append(currentTuple);
-
-            auto permMove = QSharedPointer<move>::create(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords);
-            for (int i = 0; i < nPlaced; ++i) {
-                Letter tile = origBoardLetters[i];
-                const int groupPos = moveSlotIndices.indexOf(i);
-                if (groupPos != -1) {
-                    tile.Value = pool[groupPos].value;
-                    tile.RackPos = pool[groupPos].rackPos;
-                }
-                m_pBoard->setLetter(tile);
-                permMove->addLetter(tile, false);
+            if (!valueHistory.contains(seq)) {
+                valueHistory.append(seq);
+                choiceList.append(rackPool.mid(0, k));
             }
+        } while (std::next_permutation(rackPool.begin(), rackPool.end()));
 
-            if (permMove->letterCount() == initialRack.size())
-                permMove->setBonus(m_nScrabbleBonus, true);
-
-            if (permMove->checkMove())
-                emit onValidWord(permMove);
-
-        } while (std::next_permutation(pool.begin(), pool.end()));
-
-        // Restore baseline board tiles before checking any next mixedChar group
-        for (int i = 0; i < nPlaced; ++i)
-            m_pBoard->setLetter(origBoardLetters[i]);
+        charGroups.append(qMakePair(slotList, choiceList));
     }
+
+    QVector<Letter> workTiles = origBoardLetters;
+    auto stepGroups = [&](auto &self, int idx, bool isZero) -> void {
+        if (idx == charGroups.size()) {
+            if (isZero)
+                return;
+            auto cand = QSharedPointer<move>::create(m_bIsFirstMove, m_pBoard, m_pDictionary, m_bBackwardWords);
+            for (Letter t : std::as_const(workTiles)) {
+                m_pBoard->setLetter(t);
+                cand->addLetter(t, false);
+            }
+            if (cand->letterCount() == initialRack.size())
+                cand->setBonus(m_nScrabbleBonus, true);
+            if (cand->checkMove())
+                emit onValidWord(cand);
+            return;
+        }
+        for (int c = 0; c < charGroups[idx].second.size(); ++c) {
+            for (int j = 0; j < charGroups[idx].first.size(); ++j) {
+                workTiles[charGroups[idx].first[j]].Value = charGroups[idx].second[c][j].value;
+                workTiles[charGroups[idx].first[j]].RackPos = charGroups[idx].second[c][j].rackPos;
+            }
+            self(self, idx + 1, isZero && (c == 0));
+        }
+    };
+
+    stepGroups(stepGroups, 0, true);
+
+    // Restore baseline board tiles before checking any next mixedChar group
+    for (int i = 0; i < nPlaced; ++i)
+        m_pBoard->setLetter(origBoardLetters[i]);
 }
 
 bool computeWord::isAtStart(const int pos, const int colrow)
