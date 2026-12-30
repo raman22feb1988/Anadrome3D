@@ -3,31 +3,35 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 Dialog {
-    id: scoringDialog
+    id: scoring
     title: qsTr("Scoring")
-    modal: true
-    anchors.centerIn: Overlay.overlay
-    width: Math.min(parent ? parent.width - 32 : 520, 560)
-    height: Math.min(parent ? parent.height - 48 : 600, 620)
     standardButtons: Dialog.Close
+    modal: true
+    clip: true
+
+    width: 480 > scrabble3D.width - 24 ? scrabble3D.width - 24 : 480
+    height: 540 > scrabble3D.height - 48 ? scrabble3D.height - 48 : 540
+    x: (scrabble3D.width - scoring.width) / 2
+    y: (scrabble3D.height - scoring.height) / 2
 
     ListView {
         id: lvScoring
         anchors.fill: parent
+        anchors.margins: 8
         clip: true
         spacing: 8
         model: config.colors
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
 
         delegate: Item {
-            // Hide "Wall" (index 40) and "Pieces" (index 41) which have empty descriptions or non-board roles
+            // Skip "Wall" (index 40) and "Pieces" (index 41) which have empty descriptions or non-board roles
             readonly property bool showRow: index < config.colors.count - 2 && itemDescription !== ""
             visible: showRow
-            width: lvScoring.width - 16
-            height: showRow ? rowContent.implicitHeight + 6 : 0
+            width: lvScoring.width - 14
+            height: showRow ? rowLayout.implicitHeight + 4 : 0
 
             RowLayout {
-                id: rowContent
+                id: rowLayout
                 anchors.fill: parent
                 spacing: 10
 
@@ -42,7 +46,7 @@ Dialog {
                     Image {
                         anchors.fill: parent
                         anchors.margins: 2
-                        source: itemImage !== "" ? itemImage : ""
+                        source: itemImage
                         fillMode: Image.PreserveAspectFit
                         visible: itemImage !== ""
                     }
