@@ -33,6 +33,7 @@ GridLayout {
     property alias slPerformance: slPerformance
     property alias cbBackwardWords: cbBackwardWords
     property alias cbHideComputerTiles: cbHideComputerTiles
+    property alias cbRomanLabels: cbRomanLabels
 
     ColorLabel {
         id: lbPasses
@@ -180,6 +181,16 @@ GridLayout {
             onCheckStateChanged: config.hideComputerTiles = checked
         }
         InfoTip { tiptext: qsTr("Hide letters, values, and special tile icons on computer racks") }
+    }
+    RowLayout {
+        Layout.columnSpan: 2
+        Layout.leftMargin: 8
+        ColorCheckBox {
+            id: cbRomanLabels
+            text: qsTr("Co-ordinates with Roman labels")
+            onCheckStateChanged: config.romanLabels = checked
+        }
+        InfoTip { tiptext: qsTr("Use Roman numerals instead of Greek letters for Z-axis coordinates") }
     }
 
     ColorLabel {

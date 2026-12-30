@@ -6,6 +6,7 @@ Item {
     property int fieldSize
     // property bool showScores: true
     property alias jokerPicker: jokerPicker //alias needed for new game > updatemodel
+    property int currentAxis: 0
 
     function updateFieldSize() {
         /* var extraHeight = (showScores && GamePlay.numberOfPlayers > 0) ? (playerScoreColumn.height + 8) : 0
@@ -30,6 +31,11 @@ Item {
         // dynamicRoles: true
     }
     Component.onCompleted: updateLabelsModel(0);
+
+    Connections {
+        target: config
+        function onRomanLabelsChanged() { updateLabelsModel(currentAxis) }
+    }
 
     // Converts 0 -> "A", 25 -> "Z", 26 -> "AA", 51 -> "AZ"
     function numberToLetters(number) {
@@ -69,9 +75,27 @@ Item {
         return result
     }
 
+    // Converts 0 -> "I", 1 -> "II", 2 -> "III", ..., 14 -> "XV"
+    function numberToRoman(number) {
+        if (number < 0) return ""
+        let n = number + 1
+        const vals = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
+        const syms = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]
+        let res = ""
+        for (let i = 0; i < vals.length; ++i) {
+            while (n >= vals[i]) {
+                res += syms[i]
+                n -= vals[i]
+            }
+        }
+        return res
+    }
+
     function updateLabelsModel(axis) {
+        currentAxis = axis
         horizLabelModel.clear()
         vertLabelModel.clear()
+        const zLabel = (idx) => config.romanLabels ? numberToRoman(idx) : numberToGreekLetters(idx)
         for (var i = 0; i < GamePlay.boardSize; i++)
         {
             switch (axis) {
@@ -81,11 +105,11 @@ Item {
                 break
             case 1:
                 horizLabelModel.append({"label": numberToLetters(i)}) // A..Z, AA..AZ, BA..BZ...
-                vertLabelModel.append({"label": numberToGreekLetters(i)}); // α..ω, αα..αω, βα..βω...
+                vertLabelModel.append({"label": zLabel(i)}); // I..XV or α..ω, αα..αω, βα..βω...
                 break
             case 2:
                 horizLabelModel.append({"label": i + 1})
-                vertLabelModel.append({"label": numberToGreekLetters(i)}); // α..ω, αα..αω, βα..βω...
+                vertLabelModel.append({"label": zLabel(i)}); // I..XV or α..ω, αα..αω, βα..βω...
                 break
             default:
                 horizLabelModel.append({"label": i + 1})

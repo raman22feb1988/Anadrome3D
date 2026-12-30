@@ -46,6 +46,7 @@ Window {
     property bool clabbers: false // ConfigWordCheck::cbClabbers
     property bool backwardWords: false // ConfigWordCheck::cbBackwardWords
     property bool hideComputerTiles: false // ConfigRules::cbHideComputerTiles
+    property bool romanLabels: false // ConfigRules::cbRomanLabels
 
     property bool canbuytime: false // ConfigTimeControl::rbGameEnd/rbPenalty
     property int buytimecount: 0 // ConfigTimeControl::sbPenaltyCount
@@ -236,6 +237,7 @@ Window {
             configData["playercolors"] = aColors.toString()
             configData["cbPlayerColors"] = configBoard.cbPlayerColors.checked
             configData["cbHideComputerTiles"] = configRules.cbHideComputerTiles.checked
+            configData["cbRomanLabels"] = configRules.cbRomanLabels.checked
         }
         //letter
         configData["cbLetterSet"] = configLetter.cbLetterSet.currentIndex
@@ -425,6 +427,8 @@ Window {
                                                                  "false") === "true"
             configRules.cbHideComputerTiles.checked = getConfigValue("cbHideComputerTiles",
                                                                      "false") === "true"
+            configRules.cbRomanLabels.checked = getConfigValue("cbRomanLabels",
+                                                               "false") === "true"
             configRules.slPerformance.value = getConfigValue("slPerformance", 10)
 
             // dictionary
