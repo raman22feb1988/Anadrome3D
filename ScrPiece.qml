@@ -12,6 +12,7 @@ Rectangle {
     property color bonusLeft: "transparent"
     property color bonusRight: "transparent"
     property color bonusBottom: "transparent"
+    property bool hidePiece: false
 
     property int cMarkerSize: width/5
 
@@ -21,7 +22,7 @@ Rectangle {
 //    border.color: (pieceLabel === "") ? Qt.lighter(color) : "transparent"
 
     Text {
-        text: (pieceLabel === String.fromCharCode(0) || pieceLabel === "?") ? "" : pieceLabel
+        text: (hidePiece || pieceLabel === String.fromCharCode(0) || pieceLabel === "?") ? "" : pieceLabel
         color: pieceShadow
         anchors.centerIn: parent
         anchors.verticalCenterOffset: 1
@@ -29,13 +30,13 @@ Rectangle {
         font.pixelSize: parent.height*0.75
     }
     Text {
-        text: (pieceLabel === String.fromCharCode(0) || pieceLabel === "?") ? "" : pieceLabel
+        text: (hidePiece || pieceLabel === String.fromCharCode(0) || pieceLabel === "?") ? "" : pieceLabel
         anchors.centerIn: parent
         font.pixelSize: parent.height*0.75
     }
 
     Text {
-        text: (pieceValue > 0) ? pieceValue.toString() : ""
+        text: (!hidePiece && pieceValue > 0) ? pieceValue.toString() : ""
         anchors.bottom: parent.bottom
         anchors.right: parent.right
         anchors.rightMargin: 3
@@ -43,7 +44,7 @@ Rectangle {
     }
 
     Image {
-        visible: pieceIsJoker || pieceIsRandom
+        visible: !hidePiece && (pieceIsJoker || pieceIsRandom)
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.leftMargin: 3

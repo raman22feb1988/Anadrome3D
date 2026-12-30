@@ -32,6 +32,7 @@ GridLayout {
     property alias cbCambioSecco: cbCambioSecco
     property alias slPerformance: slPerformance
     property alias cbBackwardWords: cbBackwardWords
+    property alias cbHideComputerTiles: cbHideComputerTiles
 
     ColorLabel {
         id: lbPasses
@@ -169,6 +170,16 @@ GridLayout {
             onCheckStateChanged: config.backwardWords = checked
         }
         InfoTip { tiptext: qsTr("Check this option to allow playing words in backward direction") }
+    }
+    RowLayout {
+        Layout.columnSpan: 2
+        Layout.leftMargin: 8
+        ColorCheckBox {
+            id: cbHideComputerTiles
+            text: qsTr("Hide computer's tiles")
+            onCheckStateChanged: config.hideComputerTiles = checked
+        }
+        InfoTip { tiptext: qsTr("Hide letters, values, and special tile icons on computer racks") }
     }
 
     ColorLabel {

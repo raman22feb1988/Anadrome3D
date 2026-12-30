@@ -45,6 +45,7 @@ Window {
     property int wordCheckBonus: 0 // ConfigWordCheck::sbBonus.value
     property bool clabbers: false // ConfigWordCheck::cbClabbers
     property bool backwardWords: false // ConfigWordCheck::cbBackwardWords
+    property bool hideComputerTiles: false // ConfigRules::cbHideComputerTiles
 
     property bool canbuytime: false // ConfigTimeControl::rbGameEnd/rbPenalty
     property int buytimecount: 0 // ConfigTimeControl::sbPenaltyCount
@@ -234,6 +235,7 @@ Window {
                 aColors.push(scrPlayerColors.get(i).itemColor.toString())
             configData["playercolors"] = aColors.toString()
             configData["cbPlayerColors"] = configBoard.cbPlayerColors.checked
+            configData["cbHideComputerTiles"] = configRules.cbHideComputerTiles.checked
         }
         //letter
         configData["cbLetterSet"] = configLetter.cbLetterSet.currentIndex
@@ -420,7 +422,9 @@ Window {
             configRules.cbCambioSecco.checked = getConfigValue("cbCambioSecco",
                                                                "false") === "true"
             configRules.cbBackwardWords.checked = getConfigValue("cbBackwardWords",
-                                                                "false") === "true"
+                                                                 "false") === "true"
+            configRules.cbHideComputerTiles.checked = getConfigValue("cbHideComputerTiles",
+                                                                     "false") === "true"
             configRules.slPerformance.value = getConfigValue("slPerformance", 10)
 
             // dictionary

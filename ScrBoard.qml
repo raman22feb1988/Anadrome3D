@@ -258,6 +258,8 @@ Item {
             pieceValue: value
             pieceIsJoker: isJoker
             pieceIsRandom: isRandom
+            hidePiece: config.hideComputerTiles && !GamePlay.isConnected
+                       && GamePlay.getPlayerName(GamePlay.currentPlayer) === "Computer"
             property bool dragAccept: false
             property var activeDropTarget: null
             property bool manualDrag: false
