@@ -171,7 +171,8 @@ GridLayout {
             pointerNavigationEnabled: true
             property bool movingAcrossRow: false
             boundsBehavior: Flickable.StopAtBounds
-            Layout.preferredWidth: contentWidth + sbLetterSet.width
+            columnWidthProvider: function(column) { return 75 }
+            Layout.preferredWidth: 225 + sbLetterSet.width
             Layout.minimumHeight: 200
             Layout.preferredHeight: 220
             ScrollBar.vertical: ScrollBar {
@@ -600,9 +601,8 @@ GridLayout {
                                   config.ltr = false
         }
     }
+    Item {}
     RowLayout {
-        Layout.columnSpan: 2
-        Layout.leftMargin: 8
         ColorCheckBox {
             id: cbHideComputerTiles
             text: qsTr("Hide computer's tiles")
