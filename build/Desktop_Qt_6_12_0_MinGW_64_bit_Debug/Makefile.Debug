@@ -2461,6 +2461,7 @@ debug/qrc_qml.cpp: ../../qml.qrc \
 		../../ColorCheckBox.qml \
 		../../ScrWordSearch.qml \
 		../../ProgressButton.qml \
+		../../ScrScoring.qml \
 		../../ColorPicker.qml \
 		../../ScrPiece.qml \
 		../../ScrNewGame.qml \
@@ -5236,7 +5237,25 @@ debug/board.o: ../../board.cpp ../../board.h \
 		C:/Qt/6.12.0/mingw_64/include/QtCore/q20utility.h \
 		C:/Qt/6.12.0/mingw_64/include/QtCore/QPoint \
 		C:/Qt/6.12.0/mingw_64/include/QtCore/qpoint.h \
-		C:/Qt/6.12.0/mingw_64/include/QtCore/qcheckedint_impl.h
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qcheckedint_impl.h \
+		../../configpath.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/QDir \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qdir.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qdirlisting.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qfiledevice.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qiodevice.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qspan.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/q20iterator.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qdatetime.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qcalendar.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qlocale.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qfile.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qfileinfo.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qtimezone.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/QStandardPaths \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qstandardpaths.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/QSettings \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/qsettings.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\board.o ..\..\board.cpp
 
 debug/boardmodel.o: ../../boardmodel.cpp ../../boardmodel.h \
@@ -6048,6 +6067,7 @@ debug/dictionary.o: ../../dictionary.cpp ../../dictionary.h \
 		C:/Qt/6.12.0/mingw_64/include/QtConcurrent/qtconcurrentrun.h \
 		C:/Qt/6.12.0/mingw_64/include/QtConcurrent/qtconcurrenttask.h \
 		C:/Qt/6.12.0/mingw_64/include/QtConcurrent/qtconcurrentversion.h \
+		C:/Qt/6.12.0/mingw_64/include/QtCore/QSet \
 		C:/Qt/6.12.0/mingw_64/include/QtCore/QDebug
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\dictionary.o ..\..\dictionary.cpp
 

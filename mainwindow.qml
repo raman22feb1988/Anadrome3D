@@ -211,6 +211,11 @@ ApplicationWindow {
         onTriggered: about.open()
     }
     Action {
+        id: acScoring
+        text: qsTr("Scoring")
+        onTriggered: scoring.open()
+    }
+    Action {
         id: acCambioSecco
         text: qsTr("Cambio Secco")
         icon.source: "qrc:///resources/cambiosecco.png"
@@ -253,6 +258,7 @@ ApplicationWindow {
     ScrWordSearch  { id: dictionary }
     ScrNetwork     { id: network }
     ScrAbout       { id: about }
+    ScrScoring     { id: scoring }
     ScrRemoteGames { id: remotegames}
     ScrConfig      { id: config } //needs to come last trigger system palette change
 

@@ -366,5 +366,6 @@
         <file>assets/fd9c8c20-23c4-4a0e-aeaf-0a2b740f5607.png</file>
         <file>assets/Wall.png</file>
         <file>ScrPlayerScores.qml</file>
+        <file>ScrScoring.qml</file>
     </qresource>
 </RCC>

@@ -344,6 +344,7 @@ ColumnLayout {
                     portraitRoot.positionButton()
                 }
             }
+            LongMenuItem { action: acScoring }
             LongMenuItem { action: acAbout }
             MenuSeparator { }
             LongMenuItem { action: acExit }

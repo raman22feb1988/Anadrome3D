@@ -59,6 +59,7 @@ ColumnLayout {
         Menu {
             id: helpMenu
             title: qsTr("&Help")
+            LongMenuItem { action: acScoring }
             LongMenuItem { action: acAbout }
 //            LongMenuItem { action: acDemo } // testing purpose
         }
