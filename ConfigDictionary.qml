@@ -267,7 +267,7 @@ ListView {
 
                 ColorLabel {
                     Layout.alignment: Qt.AlignTop
-                    text: qsTr("Comment:")
+                    text: qsTr("Comments:")
                 }
                 ColorLabel {
                     Layout.fillWidth: true
