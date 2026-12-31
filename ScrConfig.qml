@@ -68,6 +68,13 @@ Window {
     property real leftPaneRatio: 0.28
     property int activeTabIndex: 0
 
+    onActiveTabIndexChanged: {
+        if (lView.currentIndex !== activeTabIndex)
+            lView.currentIndex = activeTabIndex
+        if (catSelector.currentIndex !== activeTabIndex)
+            catSelector.currentIndex = activeTabIndex
+    }
+
     function commitActiveEdits() {
         configRoot.contentItem.forceActiveFocus()
         Qt.inputMethod.hide()

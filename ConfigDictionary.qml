@@ -291,7 +291,7 @@ ListView {
                     wrapMode: Text.WordWrap
                     text: model.fileSizeBytes === 1
                           ? qsTr("1 byte (%1)").arg(model.fileSizeFormatted)
-                          : qsTr("%1 bytes (%2)").arg(model.fileSizeBytes).arg(model.fileSizeFormatted)
+                          : qsTr("%1 bytes (%2)").arg(Number(model.fileSizeBytes).toFixed(0)).arg(model.fileSizeFormatted)
                 }
 
                 ColorLabel {
