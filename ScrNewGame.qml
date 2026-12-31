@@ -326,14 +326,20 @@ Dialog {
         gameConfig["slPerformance"] = config.performance
         gameConfig["ReadingDirectionLTR"] = config.ltr
 
-        if (!GamePlay.isConnected)
-            GamePlay.startNewGame(gameConfig)
-        else
+        if (!GamePlay.isConnected) {
+            newgame.close()
+            Qt.callLater(function() {
+                GamePlay.startNewGame(gameConfig)
+                main.board.jokerPicker.updatePickerModel() //use current letterlist for joker picker
+                main.board.updateLabelsModel(0) //redraw labels on x/y axis
+                main.board.updateFieldSize() //changing the number of fields should result in resizing
+            })
+        } else {
             GamePlay.startNewGameLater(gameConfig)
-
-        main.board.jokerPicker.updatePickerModel() //use current letterlist for joker picker
-        main.board.updateLabelsModel(0) //redraw labels on x/y axis
-        main.board.updateFieldSize() //changing the number of fields should result in resizing
+            main.board.jokerPicker.updatePickerModel() //use current letterlist for joker picker
+            main.board.updateLabelsModel(0) //redraw labels on x/y axis
+            main.board.updateFieldSize() //changing the number of fields should result in resizing
+        }
 
         //save last game settings except when in network mode
         if (!GamePlay.isConnected) {
