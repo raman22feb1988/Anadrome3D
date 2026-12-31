@@ -218,6 +218,7 @@ void dictionarymodel::getInfo(dicListData *aData)
         aData->FileSizeFormatted = (unitIdx == 0)
                                    ? tr("%n byte(s)", "", static_cast<int>(aData->FileSizeBytes))
                                    : QString("%1 %2").arg(QString::number(sz, 'f', 2), units[unitIdx]);
+        // or fileInfo.lastModified().toString(Qt::TextDate)
         aData->FileDate = QLocale().toString(fileInfo.lastModified(), "dd-MM-yyyy HH:mm:ss");
 
         int wordLines = 0;

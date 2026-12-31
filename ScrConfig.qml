@@ -605,7 +605,7 @@ Window {
         id: lViewDelegates
         Rectangle {
             width: ListView.view ? ListView.view.width : 0
-            height: 48 + 12
+            height: 60
             color: ListView.isCurrentItem ? myPalette.highlight : "transparent"
             Image {
                 id: delegateImage
