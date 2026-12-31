@@ -5,8 +5,8 @@
 #include <QMessageBox>
 #include <QThread>
 #include <QtConcurrent>
-#include <QThreadPool>
 #include <QSet>
+// #include <QThreadPool>
 
 #if defined(Q_OS_LINUX) && defined(QT_DEBUG)
 #include <QDebug>
@@ -255,10 +255,11 @@ void dictionary::loadDictionary(const QString fileName, const QString categories
         if (msgBox.exec() == QMessageBox::Yes)
             emit onDownload("Dictionaries/raw/main/" + fileName + ".zip");
     } else {
-        // load in extra thread
+        /* load in extra thread
         QFuture<void> future = QtConcurrent::run(QThreadPool::globalInstance(), [this, fileName, categories]() {
             doLoad(fileName, categories);
-        });
+        }); */
+        (void) QtConcurrent::run(&dictionary::doLoad, this, fileName, categories);
     }
 }
 
