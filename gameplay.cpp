@@ -171,6 +171,7 @@ void GamePlay::doDownloadFinished(DlType fileType, QString fileName)
         break;
     }
     } //switch
+    emit usedWordCountChanged();
 }
 
 void GamePlay::syncChallengeWord()
@@ -774,8 +775,8 @@ bool GamePlay::doCheckWords(const bool bPrevious)
         const int wordCount = filteredWords.count();
         // const QString unknownHeader = tr("%n unknown word(s):", "", wordCount);
         const QString unknownHeader = (wordCount == 1)
-                                          ? tr("Unknown word:")
-                                          : tr("Unknown words:");
+                                      ? tr("Unknown word:")
+                                      : tr("Unknown words:");
 
         if (m_bBackwardWords) {
             QStringList reversedWords;
@@ -789,8 +790,8 @@ bool GamePlay::doCheckWords(const bool bPrevious)
 
             // const QString reversedHeader = tr("%n reversed word(s):", "", wordCount);
             const QString reversedHeader = (wordCount == 1)
-                                               ? tr("Reversed word:")
-                                               : tr("Reversed words:");
+                                           ? tr("Reversed word:")
+                                           : tr("Reversed words:");
 
             msgBox.setText(QString("%1\n%2").arg(unknownHeader, aInvalid));
             msgBox.setInformativeText(QString("%1\n%2").arg(reversedHeader, replaceAllLetters(reversedWords.join(","))));

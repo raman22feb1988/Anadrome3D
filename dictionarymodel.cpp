@@ -4,6 +4,7 @@
 
 #include <QXmlStreamReader>
 #include <QSettings>
+#include <QLocale>
 
 dictionarymodel::dictionarymodel(QObject *parent)
 {
@@ -28,6 +29,10 @@ QVariant dictionarymodel::data(const QModelIndex &index, int role) const
         case CommentRole: return aData.Comment; break;
         case CategoriesRole: return aData.Categories; break;
         case IsLoadedRole: return (index.row() == m_nLoadedDictionary); break;
+        case FileSizeBytesRole: return aData.FileSizeBytes; break;
+        case FileSizeFormattedRole: return aData.FileSizeFormatted; break;
+        case FileDateRole: return aData.FileDate; break;
+        case TotalWordsRole: return aData.TotalWords; break;
     }
     return QVariant();
 }
@@ -144,26 +149,32 @@ void dictionarymodel::updateList()
 
 void dictionarymodel::getInfo(dicListData *aData)
 {
+    auto readIniText = [](const QSettings &s, const QString &k) -> QString {
+        const QVariant v = s.value(k);
+        return (v.typeId() == QMetaType::QStringList)
+               ? v.toStringList().join(", ")
+               : v.toString();
+    };
     const QString sFileName = config::file(aData->FileName);
     QFileInfo fileInfo(sFileName);
     if (fileInfo.exists())
     {
         QSettings settings(sFileName, QSettings::IniFormat);
-        QString aVersion = settings.value("Header/Version").toString();
+        QString aVersion = readIniText(settings, "Header/Version");
         if (aVersion.isEmpty())
             aData->InstalledVersionNumber = -1;
         else
             aData->InstalledVersionNumber = aVersion.toInt();
         aData->InstalledVersion = version::toString(aData->InstalledVersionNumber);
         // INFO: use quotes for strings containing commas or semicolons
-        aData->Author  = settings.value("Header/Author" ).toString();
-        aData->License = settings.value("Header/Licence").toString();
+        aData->Author = readIniText(settings, "Header/Author");
+        aData->License = readIniText(settings, "Header/Licence");
         if (aData->License.isEmpty())
-            aData->License = settings.value("Header/License").toString();
-        aData->Release = settings.value("Header/Release").toString();
+            aData->License = readIniText(settings, "Header/License");
+        aData->Release = readIniText(settings, "Header/Release");
         if (aData->Release.isEmpty())
-            aData->Release = settings.value("Header/Version").toString();
-        aData->Comment = settings.value("Header/Comment").toString();
+            aData->Release = readIniText(settings, "Header/Version");
+        aData->Comment = readIniText(settings, "Header/Comment");
         // letter distribution
         aData->LetterDistribution.clear();
         QStringList aLetters = settings.value("Header/Letters").toStringList();
@@ -178,7 +189,7 @@ void dictionarymodel::getInfo(dicListData *aData)
             aData->LetterDistribution.chop(1); // removes trailing comma
         }
         // categories
-        aData->StandardCategory = settings.value("Header/StandardCategory").toString();
+        aData->StandardCategory = readIniText(settings, "Header/StandardCategory");
         if (aData->StandardCategory.isEmpty())
             aData->StandardCategory = QObject::tr("Standard");
         settings.beginGroup("Categories");
@@ -194,8 +205,37 @@ void dictionarymodel::getInfo(dicListData *aData)
             return a < b;
         });
         for (int i = 0; i < aKeys.count(); i++)
-            aData->Categories.append(settings.value(aKeys[i]).toString());
+            aData->Categories.append(readIniText(settings, aKeys[i]));
         settings.endGroup();
+        aData->FileSizeBytes = fileInfo.size();
+        static const QStringList units = { "bytes", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB" };
+        double sz = static_cast<double>(aData->FileSizeBytes);
+        int unitIdx = 0;
+        while (sz >= 1000.0 && unitIdx < units.size() - 1) {
+            sz /= 1024.0;
+            ++unitIdx;
+        }
+        aData->FileSizeFormatted = (unitIdx == 0)
+                                   ? tr("%n byte(s)", "", static_cast<int>(aData->FileSizeBytes))
+                                   : QString("%1 %2").arg(QString::number(sz, 'f', 2)).arg(units[unitIdx]);
+        aData->FileDate = QLocale().toString(fileInfo.lastModified(), QLocale::ShortFormat);
+
+        int wordLines = 0;
+        QFile dicFile(sFileName);
+        if (dicFile.open(QIODevice::ReadOnly)) {
+            QTextStream ts(&dicFile);
+            bool inWords = false;
+            while (!ts.atEnd()) {
+                const QString line = ts.readLine();
+                if (!inWords) {
+                    if (line == u"[Words]")
+                        inWords = true;
+                } else if (!line.isEmpty()) {
+                    ++wordLines;
+                }
+            }
+        }
+        aData->TotalWords = wordLines;
         // update
         if ((aData->InstalledVersionNumber > -1) &&
             (aData->InstalledVersionNumber < aData->AvailableVersionNumber))
@@ -239,6 +279,10 @@ QHash<int, QByteArray> dictionarymodel::roleNames() const
     roles[CommentRole] = "comment";
     roles[CategoriesRole] = "categories";
     roles[IsLoadedRole] = "isLoaded";
+    roles[FileSizeBytesRole] = "fileSizeBytes";
+    roles[FileSizeFormattedRole] = "fileSizeFormatted";
+    roles[FileDateRole] = "fileDate";
+    roles[TotalWordsRole] = "totalWords";
     return roles;
 }
 

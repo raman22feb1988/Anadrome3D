@@ -27,6 +27,16 @@ public:
     // returns index of word
     int indexByWord(const QString sFind);
     int count() const { return m_Words.count(); }
+    int enabledWordCount() const {
+        int total = 0;
+        for (const dicEntry &entry : m_Words) {
+            if (entry.category >= 0 && entry.category < m_CategoryNames.count()
+                && m_CategoryNames[entry.category].enabled) {
+                ++total;
+            }
+        }
+        return total;
+    }
     // used in dictionaries.data() to update categories
     QString fileName() { return m_sFileName; }
     // the m_sChars are used for variation()

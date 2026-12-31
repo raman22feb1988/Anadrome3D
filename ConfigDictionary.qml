@@ -14,7 +14,7 @@ ListView {
     boundsMovement: Flickable.StopAtBounds
     currentIndex: -1
 
-    ScrollBar.vertical: ScrollBar { policy: Qt.ScrollBarAlwaysOn }
+    ScrollBar.vertical: ScrollBar { id: sbDictView; policy: Qt.ScrollBarAlwaysOn }
     // onVisibleChanged: if (visible) positionViewAtBeginning()
 
     property string dictionaryName: "" //used via ScrConfig in ScrNewGame
@@ -233,23 +233,43 @@ ListView {
             }
             GridLayout {
                 id: dictViewDetails
-                width: dictView.width
+                width: dictView.width - sbDictView.width - 24
                 visible: (dictView.currentIndex === index) && (model.installedversion !== "")
-
                 columns: 2
-                rowSpacing: 1
+                columnSpacing: 8
+                rowSpacing: 4
                 x: 16
 
                 ColorLabel {
                     Layout.topMargin: 12
                     Layout.alignment: Qt.AlignTop
-                    text: qsTr("Author:")
+                    text: qsTr("File name:")
                 }
                 ColorLabel {
                     Layout.topMargin: 12
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
+                    text: model.filename
+                }
+
+                ColorLabel {
+                    Layout.alignment: Qt.AlignTop
+                    text: qsTr("Author:")
+                }
+                ColorLabel {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
                     text: model.author
+                }
+
+                ColorLabel {
+                    Layout.alignment: Qt.AlignTop
+                    text: qsTr("Version:")
+                }
+                ColorLabel {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: model.installedversion
                 }
 
                 ColorLabel {
@@ -262,17 +282,78 @@ ListView {
                     text: model.license
                 }
 
-                ColorLabel { text: qsTr("Release:"); }
-                ColorLabel { text: model.release }
+                ColorLabel {
+                    Layout.alignment: Qt.AlignTop
+                    text: qsTr("File size:")
+                }
+                ColorLabel {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: qsTr("%1 bytes (%2)").arg(Number(model.fileSizeBytes).toLocaleString(Qt.locale(), 'f', 0)).arg(model.fileSizeFormatted)
+                }
 
                 ColorLabel {
                     Layout.alignment: Qt.AlignTop
-                    text: qsTr("Comments:")
+                    text: qsTr("Release:")
+                }
+                ColorLabel {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: model.release
+                }
+
+                ColorLabel {
+                    Layout.alignment: Qt.AlignTop
+                    text: qsTr("File date:")
+                }
+                ColorLabel {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: model.fileDate
+                }
+
+                ColorLabel {
+                    Layout.alignment: Qt.AlignTop
+                    text: qsTr("Word count:")
+                }
+                ColorLabel {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: Number(model.totalWords).toLocaleString(Qt.locale(), 'f', 0)
+                }
+
+                ColorLabel {
+                    visible: model.isLoaded
+                    Layout.alignment: Qt.AlignTop
+                    text: qsTr("Used words:")
+                }
+                ColorLabel {
+                    visible: model.isLoaded
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: Number(GamePlay.usedWordCount).toLocaleString(Qt.locale(), 'f', 0)
+                }
+
+                ColorLabel {
+                    Layout.alignment: Qt.AlignTop
+                    text: qsTr("Comment:")
                 }
                 ColorLabel {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     text: model.comment
+                }
+
+                ColorLabel {
+                    Layout.alignment: Qt.AlignTop
+                    text: qsTr("Word check mode:")
+                }
+                ColorLabel {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    textFormat: Text.StyledText
+                    text: "<a href='wordcheck'>" + (config.wordCheckMode === 0 ? qsTr("Takeback") : (config.wordCheckMode === 1 ? qsTr("Poll") : qsTr("Challenge"))) + "</a>"
+                    onLinkActivated: config.activeTabIndex = 2
                 }
 
                 ColorLabel {
@@ -292,13 +373,13 @@ ListView {
                         model: parent.isLoaded ? parent.catModel : "" // don't show if not loaded (but keep bottom margin)
                         delegate: ColorCheckBox {
                             padding: 2
-                            enabled: (index > 0) //first standard category is the default
+                            enabled: (index > 0) // first standard category is the default
                             checked: GamePlay.getCategoryChecked(modelData)
                             onCheckedChanged: GamePlay.setCategoryChecked(modelData, checked)
                             text: modelData
                         }
-                    } //Repeater
-                } //Column
+                    } // Repeater
+                } // Column
             }
         }
     }

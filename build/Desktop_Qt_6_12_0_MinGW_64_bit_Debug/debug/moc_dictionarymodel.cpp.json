@@ -14,7 +14,7 @@
                     ],
                     "index": 4,
                     "isConst": true,
-                    "lineNumber": 29,
+                    "lineNumber": 33,
                     "name": "get",
                     "returnType": "QVariantMap"
                 }
@@ -25,7 +25,7 @@
                 {
                     "access": "public",
                     "index": 0,
-                    "lineNumber": 38,
+                    "lineNumber": 42,
                     "name": "onClearDictionary",
                     "returnType": "void"
                 },
@@ -42,7 +42,7 @@
                         }
                     ],
                     "index": 1,
-                    "lineNumber": 39,
+                    "lineNumber": 43,
                     "name": "onMessage",
                     "returnType": "void"
                 },
@@ -56,7 +56,7 @@
                     ],
                     "index": 2,
                     "isCloned": true,
-                    "lineNumber": 39,
+                    "lineNumber": 43,
                     "name": "onMessage",
                     "returnType": "void"
                 }
@@ -71,7 +71,7 @@
                         }
                     ],
                     "index": 3,
-                    "lineNumber": 42,
+                    "lineNumber": 46,
                     "name": "doLoadingFinished",
                     "returnType": "void"
                 }

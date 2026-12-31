@@ -19,6 +19,10 @@ public:
         CommentRole,
         CategoriesRole,
         IsLoadedRole,
+        FileSizeBytesRole,
+        FileSizeFormattedRole,
+        FileDateRole,
+        TotalWordsRole,
     };
 
     explicit dictionarymodel(QObject *parent = nullptr);
@@ -60,6 +64,10 @@ private:
         QString Comment;
         QStringList Categories; // checked status get/set via dictionary
         QString LetterDistribution;
+        qint64 FileSizeBytes = 0;
+        QString FileSizeFormatted;
+        QString FileDate;
+        int TotalWords = 0;
     };
 
     int m_nLoadedDictionary = -1; //index of currently selected dic

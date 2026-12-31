@@ -73,6 +73,7 @@ class GamePlay : public QObject
     Q_PROPERTY(int computeResults READ getcomputeResults WRITE setComputeResults NOTIFY computeResultsChanged)
     //dictionary
     Q_PROPERTY(int wordCount READ getWordCount NOTIFY wordCountChanged)
+    Q_PROPERTY(int usedWordCount READ usedWordCount NOTIFY usedWordCountChanged)
 
     //network
     Q_PROPERTY(bool isConnected READ getIsConnected NOTIFY connectedChanged)
@@ -103,6 +104,7 @@ signals:
     void connectedChanged();
     void playerNamesChanged();
     void seedChanged();
+    void usedWordCountChanged();
 
     void showPoll(bool); //true = poll is running, false = no poll/hide the pieseries
     void isLocalPlayerChanged();
@@ -149,7 +151,8 @@ public:
     Q_INVOKABLE void deleteDictionary(const QString fileName) { m_pDicListModel->deleteDic(fileName); }
     Q_INVOKABLE void setCategoryChecked(const QString catName, const bool isChecked, const bool doReset = false)
         { m_pDictionary->setCategoryChecked(catName,isChecked);
-          if (doReset) m_pDicListModel->doReset(); }
+          if (doReset) m_pDicListModel->doReset();
+          emit usedWordCountChanged(); }
     Q_INVOKABLE bool getCategoryChecked(const QString catName) const { return m_pDictionary->getCategoryChecked(catName); }
 
     Q_INVOKABLE void computeMove();
@@ -186,6 +189,7 @@ public:
     playersTree *playersTreeModel() { return m_PlayersTreeModel; }
     remoteGamesModel *remoteGames() { return m_RemoteGamesModel; }
     QString getValidWords(QString aString);
+    int usedWordCount() const { return m_pDictionary ? m_pDictionary->enabledWordCount() : 0; }
 
 public slots:
     void startNewGame(QVariantMap gameConfig);
