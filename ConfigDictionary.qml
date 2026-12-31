@@ -289,7 +289,9 @@ ListView {
                 ColorLabel {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
-                    text: qsTr("%1 bytes (%2)").arg(Number(model.fileSizeBytes).toLocaleString(Qt.locale(), 'f', 0)).arg(model.fileSizeFormatted)
+                    text: model.fileSizeBytes === 1
+                          ? qsTr("1 byte (%1)").arg(model.fileSizeFormatted)
+                          : qsTr("%1 bytes (%2)").arg(model.fileSizeBytes).arg(model.fileSizeFormatted)
                 }
 
                 ColorLabel {
@@ -319,7 +321,7 @@ ListView {
                 ColorLabel {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
-                    text: Number(model.totalWords).toLocaleString(Qt.locale(), 'f', 0)
+                    text: model.totalWords
                 }
 
                 ColorLabel {
@@ -331,12 +333,12 @@ ListView {
                     visible: model.isLoaded
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
-                    text: Number(GamePlay.usedWordCount).toLocaleString(Qt.locale(), 'f', 0)
+                    text: GamePlay.usedWordCount
                 }
 
                 ColorLabel {
                     Layout.alignment: Qt.AlignTop
-                    text: qsTr("Comment:")
+                    text: qsTr("Comments:")
                 }
                 ColorLabel {
                     Layout.fillWidth: true
@@ -349,11 +351,15 @@ ListView {
                     text: qsTr("Word check mode:")
                 }
                 ColorLabel {
+                    id: lbWordCheckLink
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     textFormat: Text.StyledText
                     text: "<a href='wordcheck'>" + (config.wordCheckMode === 0 ? qsTr("Takeback") : (config.wordCheckMode === 1 ? qsTr("Poll") : qsTr("Challenge"))) + "</a>"
                     onLinkActivated: config.activeTabIndex = 2
+                    HoverHandler {
+                        cursorShape: lbWordCheckLink.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    }
                 }
 
                 ColorLabel {
