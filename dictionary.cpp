@@ -265,9 +265,9 @@ int dictionary::indexByWord(const QString sFind)
 {
     int index;
     if (isWordInDictionary(sFind, &index) == srNotFound) {
-        const QString upper = sFind.toUpper();
-        if (upper == sFind || isWordInDictionary(upper, &index) == srNotFound)
-            index = -1;
+        /* const QString upper = sFind.toUpper();
+        if (upper == sFind || isWordInDictionary(upper, &index) == srNotFound) */
+        index = -1;
     }
     return index;
 }
