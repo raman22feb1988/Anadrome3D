@@ -58,13 +58,13 @@ Dialog {
                 columns: 2
                 rowSpacing: 8
                 Label { text: qsTr("Word:") }
-                //FEATURE: wordsearch: digraph replacement (Espanol -> 1ACA = LLACA)
+                //FEATURE: wordsearch: digraph replacement (Espanol -> 2ACA = LLACA)
                 TextField {
                     id: dicWord
                     property string bgcolor: palette.light
                     Layout.preferredWidth: 200
                     verticalAlignment: Text.AlignVCenter
-                    font.capitalization: Font.AllUppercase
+                    // font.capitalization: Font.AllUppercase
                     leftPadding: 3
                     placeholderText: qsTr("Enter word")
                     background: Rectangle {
@@ -147,15 +147,19 @@ Dialog {
                     id: dicPattern
                     Layout.preferredWidth: 200
                     verticalAlignment: Text.AlignVCenter
-                    font.capitalization: Font.AllUppercase
+                    // font.capitalization: Font.AllUppercase
                     leftPadding: 3
                     placeholderText: qsTr("Enter letters")
                     enabled: dicIndex.to > 0 // empty dictionary
                     onTextChanged: {
                         var aWords = GamePlay.getVariation(dicPattern.text)
                         dicSearchModel.clear()
-                        for (var i = 0; i < aWords.length; i++)
-                            dicSearchModel.append({"word":aWords[i]})
+                        for (var i = 0; i < aWords.length; i++) {
+                            dicSearchModel.append({
+                                "word": GamePlay.replaceDigraph(aWords[i]),
+                                "rawWord": aWords[i]
+                            })
+                        }
                     }
                 }
 
@@ -187,7 +191,7 @@ Dialog {
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {
-                                dicWord.text = delegateText.text
+                                dicWord.text = rawWord
                                 dicSearchResult.currentIndex = index
                             }
                         }

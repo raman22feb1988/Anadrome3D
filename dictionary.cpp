@@ -264,8 +264,11 @@ void dictionary::loadDictionary(const QString fileName, const QString categories
 int dictionary::indexByWord(const QString sFind)
 {
     int index;
-    if (isWordInDictionary(sFind.toUpper(), &index) == srNotFound)
-        index = -1;
+    if (isWordInDictionary(sFind, &index) == srNotFound) {
+        const QString upper = sFind.toUpper();
+        if (upper == sFind || isWordInDictionary(upper, &index) == srNotFound)
+            index = -1;
+    }
     return index;
 }
 

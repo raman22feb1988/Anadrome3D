@@ -155,7 +155,7 @@ public:
     Q_INVOKABLE void computeMove();
     Q_INVOKABLE void placeBestMove(const int index);
 
-    Q_INVOKABLE QStringList getVariation(const QString sPattern) { return m_pDictionary->variation(sPattern.toUpper(), false); };
+    Q_INVOKABLE QStringList getVariation(const QString sPattern) { return m_pDictionary->variation(sPattern, false); };
     Q_INVOKABLE QVariantMap wordByIndex(const int nIndex) { return  m_pDictionary->wordByIndex(nIndex); };
     Q_INVOKABLE int indexByWord(const QString sWord) { return m_pDictionary->indexByWord(sWord); };
     Q_INVOKABLE QString getMeaningAt(const int index);
@@ -164,7 +164,7 @@ public:
     Q_INVOKABLE QString allStat() { return getAllStat(); }
     Q_INVOKABLE QString version() { return version::current() + " / " + QStringLiteral(__DATE__); }
     Q_INVOKABLE QString config() { return config::ini(); }
-    Q_INVOKABLE QString replaceDigraph(const QString aLetter) { return replaceLetter.value(aLetter, aLetter); }
+    Q_INVOKABLE QString replaceDigraph(const QString aLetter) { return replaceAllLetters(aLetter); }
 
     Q_INVOKABLE QString networkName() { return m_pNetwork->localPlayerName(); }
     Q_INVOKABLE void doInvite(QString sName);
