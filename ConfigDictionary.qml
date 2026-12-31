@@ -348,7 +348,7 @@ ListView {
 
                 ColorLabel {
                     Layout.alignment: Qt.AlignTop
-                    text: qsTr("Word check mode:")
+                    text: qsTr("Word check\nmode:")
                 }
                 ColorLabel {
                     id: lbWordCheckLink
