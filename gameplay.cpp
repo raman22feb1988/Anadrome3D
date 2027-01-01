@@ -1396,9 +1396,12 @@ void GamePlay::computeMove()
 void GamePlay::doComputeMove()
 {
     computeMove();
-    const bool noPositiveMove = (m_nComputeResults == 0)
-                                || (m_pComputeMove->result(0)->Value() < 0);
-    if (noPositiveMove)
+    int nonNegCount = 0;
+    const int limit = qMin(m_nComputeResults, static_cast<int>(m_nPerformance));
+    while (nonNegCount < limit && m_pComputeMove->result(nonNegCount)->Value() >= 0)
+        ++nonNegCount;
+
+    if (nonNegCount == 0)
     {
         if (!m_lBag.isEmpty() && (m_lBag.count() >= static_cast<int>(m_nLimitedExchange)))
             m_pComputeMove->markLettersForExchange(m_pRackModel);
@@ -1406,7 +1409,7 @@ void GamePlay::doComputeMove()
     }
     else
     {
-        int nMove = QRandomGenerator::global()->bounded(m_nPerformance);
+        int nMove = QRandomGenerator::global()->bounded(nonNegCount);
         placeBestMove(nMove + 1);
     }
     nextPlayer();
