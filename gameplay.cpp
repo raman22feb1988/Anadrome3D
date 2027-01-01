@@ -1396,20 +1396,35 @@ void GamePlay::computeMove()
 void GamePlay::doComputeMove()
 {
     computeMove();
-    int nonNegCount = 0;
-    const int limit = qMin(m_nComputeResults, static_cast<int>(m_nPerformance));
-    while (nonNegCount < limit && m_pComputeMove->result(nonNegCount)->Value() >= 0)
-        ++nonNegCount;
+    const bool canExchange = !m_lBag.isEmpty()
+                             && (m_lBag.count() >= static_cast<int>(m_nLimitedExchange));
 
-    if (nonNegCount == 0)
+    auto isAcceptableMove = [&](const sharedMove &m) -> bool {
+        if (m->Value() >= 0)
+            return true;
+        if (canExchange)
+            return false; // Prefer exchanging over taking negative points when bag has tiles
+        // Endgame (cannot exchange): playing is better than passing if dumped tile values offset the penalty
+        mpz_class dumpedValue = 0;
+        for (int i = 0; i < m->letterCount(); ++i)
+            dumpedValue += m->getLetter(i).Value;
+        return (m->Value() + dumpedValue) >= 0;
+    };
+
+    int validCount = 0;
+    const int limit = qMin(m_nComputeResults, static_cast<int>(m_nPerformance));
+    while (validCount < limit && isAcceptableMove(m_pComputeMove->result(validCount)))
+        ++validCount;
+
+    if (validCount == 0)
     {
-        if (!m_lBag.isEmpty() && (m_lBag.count() >= static_cast<int>(m_nLimitedExchange)))
+        if (canExchange)
             m_pComputeMove->markLettersForExchange(m_pRackModel);
-        // Otherwise do nothing: nextPlayer() will treat it as a pass (0 points) instead of taking a negative score
+        // Otherwise pass (0 points) rather than taking a net negative score
     }
     else
     {
-        int nMove = QRandomGenerator::global()->bounded(nonNegCount);
+        int nMove = QRandomGenerator::global()->bounded(validCount);
         placeBestMove(nMove + 1);
     }
     nextPlayer();
