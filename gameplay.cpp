@@ -1399,16 +1399,23 @@ void GamePlay::doComputeMove()
     const bool canExchange = !m_lBag.isEmpty()
                              && (m_lBag.count() >= static_cast<int>(m_nLimitedExchange));
 
+    int rackTiles = 0;
+    for (int i = 0; i < m_pRackModel->rackSize(); ++i)
+        if (!m_pRackModel->getLetter(i).IsEmpty())
+            ++rackTiles;
+
     auto isAcceptableMove = [&](const sharedMove &m) -> bool {
         if (m->Value() >= 0)
             return true;
         if (canExchange)
             return false; // Prefer exchanging over taking negative points when bag has tiles
-        // Endgame (cannot exchange): playing is better than passing if dumped tile values offset the penalty
+        // Endgame (cannot exchange): dumped tiles avoid end-of-game subtraction (2x if going out on empty bag)
         mpz_class dumpedValue = 0;
         for (int i = 0; i < m->letterCount(); ++i)
             dumpedValue += m->getLetter(i).Value;
-        return (m->Value() + dumpedValue) >= 0;
+        const bool goesOut = m_lBag.isEmpty() && (m->letterCount() == rackTiles);
+        const mpz_class savedValue = goesOut ? (2 * dumpedValue) : dumpedValue;
+        return (m->Value() + savedValue) >= 0;
     };
 
     int validCount = 0;
