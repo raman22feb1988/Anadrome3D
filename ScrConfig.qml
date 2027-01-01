@@ -349,7 +349,7 @@ Window {
             #72106a,#6adc6a,#1bc51b,#1b1bc5,#107210,#6a6adc,#101072,#7d7d7d,#dc6a6a,#c51b1b,
             #721010,#dcdc6a,#c5c51b,#727210,#363636,#eec9a5,#eeeea5,#c9eea5,#a5eea5,#a5eec9,
             #a5eeee,#a5c9ee,#a5a5ee,#c9a5ee,#eea5ee,#eea5c9,#f0f0f0,#a36adc,#701bc5,#411072,
-            #6adcb6,#1bc58c,#107251,#B4B400,#969600,#646400,#323200,#000000,#ffff00"
+            #6adcb6,#1bc58c,#107251,#b4b400,#969600,#646400,#323200,#000000,#ffff00"
             var rawColors = String(getConfigValue("colors", defaultBoardPalette))
             var aColors = rawColors.indexOf("[object") !== -1 ? defaultBoardPalette.split(",") : rawColors.split(",")
             if (scrColors.count === aColors.length) {

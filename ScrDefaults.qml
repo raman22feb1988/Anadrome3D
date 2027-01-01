@@ -2364,7 +2364,7 @@ Item {
         ListElement { itemColor: "#6adcb6"; itemName: qsTr("Inverter") } // Qt.rgba(106/255, 220/255, 182/255, 1)
         ListElement { itemColor: "#1bc58c"; itemName: qsTr("Position in alphabet") } // Qt.rgba(27/255, 197/255, 140/255, 1)
         ListElement { itemColor: "#107251"; itemName: qsTr("Reviver") } // Qt.rgba(16/255, 114/255, 81/255, 1)
-        ListElement { itemColor: "#B4B400"; itemName: qsTr("Single letter malus") } // Qt.rgba(180/255, 180/255, 0/255, 1)
+        ListElement { itemColor: "#b4b400"; itemName: qsTr("Single letter malus") } // Qt.rgba(180/255, 180/255, 0/255, 1)
         ListElement { itemColor: "#969600"; itemName: qsTr("Double letter malus") } // Qt.rgba(150/255, 150/255, 0/255, 1)
         ListElement { itemColor: "#646400"; itemName: qsTr("Triple letter malus") } // Qt.rgba(100/255, 100/255, 0/255, 1)
         ListElement { itemColor: "#323200"; itemName: qsTr("Quadruple letter malus") } // Qt.rgba(50/255, 50/255, 0/255, 1)
