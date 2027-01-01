@@ -1409,12 +1409,18 @@ void GamePlay::doComputeMove()
             return true;
         if (canExchange)
             return false; // Prefer exchanging over taking negative points when bag has tiles
-        // Endgame (cannot exchange): dumped tiles avoid end-of-game subtraction (2x if going out on empty bag)
+
         mpz_class dumpedValue = 0;
         for (int i = 0; i < m->letterCount(); ++i)
             dumpedValue += m->getLetter(i).Value;
+
         const bool goesOut = m_lBag.isEmpty() && (m->letterCount() == rackTiles);
-        const mpz_class savedValue = goesOut ? (2 * dumpedValue) : dumpedValue;
+        mpz_class savedValue = 0;
+        if (m_bSubtract)
+            savedValue += dumpedValue;
+        if (m_bAdd && goesOut)
+            savedValue += dumpedValue; // Fair estimate of opponents' remaining rack bonus without peeking
+
         return (m->Value() + savedValue) >= 0;
     };
 
