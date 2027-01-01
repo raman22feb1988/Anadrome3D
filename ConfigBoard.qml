@@ -199,14 +199,14 @@ GridLayout {
 
     GridLayout {
         id: glTilePalette
-        columns: 14
+        columns: 15
         columnSpacing: 2
         rowSpacing: 2
 
         Repeater {
             model: colors.count > 0 ? colors.count - 1 : 0
             Rectangle {
-                property int tileSize: Math.max(24, Math.floor((Math.max(200, rightPane.width - 200)) / 14) - 2)
+                property int tileSize: Math.max(24, Math.floor((Math.max(200, rightPane.width - 200)) / 15) - 2)
                 Layout.preferredWidth: tileSize
                 Layout.preferredHeight: tileSize
                 color: colors.get(index).itemColor

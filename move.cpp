@@ -604,6 +604,10 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                       case ftDoubleLetter: aLetterBonus = aSingleLetterBonus * 2; break;
                       case ftTripleLetter: aLetterBonus = aSingleLetterBonus * 3; break;
                       case ftQuadrupleLetter: aLetterBonus = aSingleLetterBonus * 4; break;
+                      case ftSingleLetterMalus: aLetterBonus = -aSingleLetterBonus; break;
+                      case ftDoubleLetterMalus: aLetterBonus = -aSingleLetterBonus * 2; break;
+                      case ftTripleLetterMalus: aLetterBonus = -aSingleLetterBonus * 3; break;
+                      case ftQuadrupleLetterMalus: aLetterBonus = -aSingleLetterBonus * 4; break;
                       case ftLetterSquare: aLetterBonus = aSingleLetterBonus * aSingleLetterBonus; break;
                       case ftFactorial: aLetterBonus = cachedFactorial(m_pBoard->getLetter(z).getRevalue()); break;
                       case ftPlus: aLetterBonus = aSingleLetterBonus + m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue(); break;

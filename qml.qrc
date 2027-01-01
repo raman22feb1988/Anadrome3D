@@ -367,5 +367,9 @@
         <file>assets/Wall.png</file>
         <file>ScrPlayerScores.qml</file>
         <file>ScrScoring.qml</file>
+        <file>assets/malus_1L.png</file>
+        <file>assets/malus_2L.png</file>
+        <file>assets/malus_3L.png</file>
+        <file>assets/malus_4L.png</file>
     </qresource>
 </RCC>

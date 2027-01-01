@@ -43,9 +43,13 @@ enum FieldType {ftStart=0,
                 ftQuadrupleRotationalSymmetry=36,
                 ftInverter=37,
                 ftPositionInAlphabet=38,
-                ftReviver=39,
-                ftWall=40,
-                ftPiece=41};
+                ftReviver = 39,
+                ftSingleLetterMalus = 40,
+                ftDoubleLetterMalus = 41,
+                ftTripleLetterMalus = 42,
+                ftQuadrupleLetterMalus = 43,
+                ftWall = 44,
+                ftPiece = 45};
 
 enum Dimension {
     dmAbscissa  = 0, //x-axis

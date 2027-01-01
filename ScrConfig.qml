@@ -103,15 +103,16 @@ Window {
                       qsTr("Nine"), qsTr("Ten"), qsTr("Fifty"), qsTr("Hundred"),
                       qsTr("Double vertical symmetry"), qsTr("Triple horizontal symmetry"),
                       qsTr("Quadruple rotational symmetry"), qsTr("Inverter"),
-                      qsTr("Position in alphabet"), qsTr("Reviver"), qsTr("Wall"),
-                      qsTr("Pieces")]
+                      qsTr("Position in alphabet"), qsTr("Reviver"), qsTr("Single letter malus"),
+                      qsTr("Double letter malus"), qsTr("Triple letter malus"),
+                      qsTr("Quadruple letter malus"), qsTr("Wall"), qsTr("Pieces")]
         /* var cLabels = ["★", "", "2L", "3L", "4L", "2W",
                        "3W", "4W", "2C", "3V", "∏", "...²",
-                       "L²", "!", ":1", "✚", "✱", "^",
-                       "⤺", "Γ", "∑", "0", "1", "2",
-                       "3", "4", "5", "6", "7", "8",
-                       "9", "10", "50", "100", "2┋", "3┉",
-                       "4⭯", "10−", "A1", "☥", "", ""] */
+                       "L²", "!", ":1", "✚", "✱", "^", "⤺",
+                       "Γ", "∑", "0", "1", "2", "3", "4", "5",
+                       "6", "7", "8", "9", "10", "50", "100",
+                       "2┋", "3┉", "4⭯", "10−", "A1", "☥",
+                       "−1L", "−2L", "−3L", "−4L", "", ""] */
         var cImages = ["assets/08e9eb8a-6859-47da-9e24-710ebc2ef3bd.png",
                        "assets/a8e570ec-a197-40e9-8a03-f13c08b01f15.png",
                        "assets/2c6acac7-d85f-4c17-accc-a9e07f568b45.png",
@@ -152,6 +153,10 @@ Window {
                        "assets/fd9c8c20-23c4-4a0e-aeaf-0a2b740f5607.png",
                        "assets/d6c9450b-15a5-4144-a137-4fc08bc6c4ff.png",
                        "assets/c747f0c9-a700-4025-96c0-14af353f826f.png",
+                       "assets/malus_1L",
+                       "assets/malus_2L",
+                       "assets/malus_3L",
+                       "assets/malus_4L",
                        "assets/12616d88-beb2-4dfd-bf14-80fe9d7d3aec.png",
                        ""]
         var cDescription = [qsTr("Starting square"),
@@ -194,6 +199,10 @@ Window {
                        qsTr("Inverts letter value by subtracting it from 10"),
                        qsTr("Letter value is its place in alphabet (A=1, B=2, ..., Z=26)"),
                        qsTr("Always makes all tiles in its word usable, consumed or not"),
+                       qsTr("Subtracts the letter value"),
+                       qsTr("Subtracts twice the letter value"),
+                       qsTr("Subtracts thrice the letter value"),
+                       qsTr("Subtracts four times the letter value"),
                        qsTr("Out of bounds"),
                        qsTr("")]
         for (var i = 0; i < cNames.length; i++)
@@ -340,7 +349,7 @@ Window {
             #72106a,#6adc6a,#1bc51b,#1b1bc5,#107210,#6a6adc,#101072,#7d7d7d,#dc6a6a,#c51b1b,
             #721010,#dcdc6a,#c5c51b,#727210,#363636,#eec9a5,#eeeea5,#c9eea5,#a5eea5,#a5eec9,
             #a5eeee,#a5c9ee,#a5a5ee,#c9a5ee,#eea5ee,#eea5c9,#f0f0f0,#a36adc,#701bc5,#411072,
-            #6adcb6,#1bc58c,#107251,#000000,#ffff00"
+            #6adcb6,#1bc58c,#107251,#B4B400,#969600,#646400,#323200,#000000,#ffff00"
             var rawColors = String(getConfigValue("colors", defaultBoardPalette))
             var aColors = rawColors.indexOf("[object") !== -1 ? defaultBoardPalette.split(",") : rawColors.split(",")
             if (scrColors.count === aColors.length) {

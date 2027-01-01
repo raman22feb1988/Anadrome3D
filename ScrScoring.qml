@@ -30,7 +30,7 @@ Dialog {
             },
             {
                 heading: qsTr("3. Then, single-letter bonuses are applied:"),
-                indices: [1, 2, 3, 4, 12, 13, 15, 16, 17, 18, 20]
+                indices: [1, 2, 3, 4, 40, 41, 42, 43, 12, 13, 15, 16, 17, 18, 20]
             },
             {
                 heading: qsTr("4. Then, letter values are combined into a word score:"),

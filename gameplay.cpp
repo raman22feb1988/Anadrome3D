@@ -1396,10 +1396,14 @@ void GamePlay::computeMove()
 void GamePlay::doComputeMove()
 {
     computeMove();
-    if ((m_nComputeResults == 0) &&
-        !m_lBag.isEmpty() &&
-        (m_lBag.count() >= static_cast<int>(m_nLimitedExchange)))
-        m_pComputeMove->markLettersForExchange(m_pRackModel);
+    const bool noPositiveMove = (m_nComputeResults == 0)
+                                || (m_pComputeMove->result(0)->Value() < 0);
+    if (noPositiveMove)
+    {
+        if (!m_lBag.isEmpty() && (m_lBag.count() >= static_cast<int>(m_nLimitedExchange)))
+            m_pComputeMove->markLettersForExchange(m_pRackModel);
+        // Otherwise do nothing: nextPlayer() will treat it as a pass (0 points) instead of taking a negative score
+    }
     else
     {
         int nMove = QRandomGenerator::global()->bounded(m_nPerformance);
