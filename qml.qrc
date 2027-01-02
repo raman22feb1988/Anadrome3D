@@ -446,5 +446,12 @@
         <file>assets/tile_118.png</file>
         <file>assets/tile_119.png</file>
         <file>assets/tile_120.png</file>
+        <file>assets/tile_121.png</file>
+        <file>assets/tile_122.png</file>
+        <file>assets/tile_123.png</file>
+        <file>assets/tile_124.png</file>
+        <file>assets/tile_125.png</file>
+        <file>assets/tile_126.png</file>
+        <file>assets/tile_127.png</file>
     </qresource>
 </RCC>

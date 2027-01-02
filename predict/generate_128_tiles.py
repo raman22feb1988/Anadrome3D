@@ -224,7 +224,16 @@ for n in range(3, 11):
 for n in range(3, 11):
     entries.append((f"...{to_superscript(n)}", f"Word length power {n}", ramp_WP(n), f"tile_{len(entries):03d}.png", f"Adds word length raised to power {n}"))
 
-# 128: Wall (transparent PNG over solid black itemColor)
+# 120..126: Word length^1, LCM 1..n, Motzkin, Schröder, Multiset, Rising factorial, Hyper-power
+entries.append(("...", "Word length", ramp_WP(1), "tile_120.png", "Adds word length"))
+entries.append(("[n]", "LCM 1..n", (145, 120, 32), "tile_121.png", "Least common multiple of 1 to letter value"))
+entries.append(("Mₙ", "Motzkin", (130, 105, 28), "tile_122.png", "Motzkin number of the letter value"))
+entries.append(("Sₙ", "Schröder", (115, 92, 24), "tile_123.png", "Schröder number of the letter value"))
+entries.append(("⟨,⟩", "Multiset coefficient", (165, 125, 85), "tile_124.png", "Multiset coefficient with next letter value"))
+entries.append(("↑", "Rising factorial", (140, 105, 165), "tile_125.png", "Rising factorial with next letter value"))
+entries.append(("^^", "Hyper-power", (175, 70, 130), "tile_126.png", "Raises letter value to product of current and next letter values"))
+
+# 127: Wall (transparent PNG over solid black itemColor)
 entries.append(("", "Wall", (0, 0, 0), "tile_127.png", "Impassable wall square"))
 
 # Image.new("RGBA", (100, 100), (0, 0, 0, 0)).save(os.path.join(OUT_DIR, "tile_127.png"), "PNG")
