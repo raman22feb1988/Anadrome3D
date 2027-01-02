@@ -72,6 +72,7 @@ HEADERS += \
         playersmodel.h \
         rackmodel.h \
         remotegamesmodel.h \
+        sequences.h \
         version.h \
         zip.h
 
