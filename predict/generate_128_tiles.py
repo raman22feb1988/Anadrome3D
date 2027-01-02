@@ -224,14 +224,14 @@ for n in range(3, 11):
 for n in range(3, 11):
     entries.append((f"...{to_superscript(n)}", f"Word length power {n}", ramp_WP(n), f"tile_{len(entries):03d}.png", f"Adds word length raised to power {n}"))
 
-# 120: Wall (transparent PNG over solid black itemColor)
-entries.append(("", "Wall", (0, 0, 0), "tile_120.png", "Impassable wall square"))
+# 128: Wall (transparent PNG over solid black itemColor)
+entries.append(("", "Wall", (0, 0, 0), "tile_127.png", "Impassable wall square"))
 
-# Image.new("RGBA", (100, 100), (0, 0, 0, 0)).save(os.path.join(OUT_DIR, "tile_120.png"), "PNG")
+# Image.new("RGBA", (100, 100), (0, 0, 0, 0)).save(os.path.join(OUT_DIR, "tile_127.png"), "PNG")
 
-assert len(entries) == 121, f"Expected 121 entries (0..120), got {len(entries)}"
+assert len(entries) == 128, f"Expected 128 entries (0..127), got {len(entries)}"
 
 for idx, (lbl, name, rgb, fname, desc) in enumerate(entries):
-    make_tile(lbl, rgb, os.path.join(OUT_DIR, fname), transparent=(idx == 120))
+    make_tile(lbl, rgb, os.path.join(OUT_DIR, fname), transparent=(idx == 127))
 
 print(f"Generated {len(entries)} uniform 100x100 PNG icons in ./{OUT_DIR}/!")
