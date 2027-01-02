@@ -2,23 +2,98 @@
 #include <vector>
 
 namespace {
-const mpz_class& cachedFactorial(const unsigned int n)
-{
-    constexpr unsigned int MAX_FAC = 1200; // 1200! has 3,176 digits (~0.8 MB total)
+constexpr unsigned int MAX_SEQ = 1200;
 
-    static const std::vector<mpz_class> table = []() {
-        std::vector<mpz_class> v(MAX_FAC + 1);
-        v[0] = 1;
-        for (unsigned int i = 1; i <= MAX_FAC; ++i)
-            v[i] = v[i - 1] * i;
-        return v;
+const mpz_class& cachedSequence(const FieldType ft, const unsigned int n)
+{
+    static const auto tables = []() {
+        std::vector<std::vector<mpz_class>> t(13, std::vector<mpz_class>(MAX_SEQ + 1));
+        t[12][0] = 1;
+        for (unsigned int i = 0; i <= MAX_SEQ; ++i) {
+            mpz_fib_ui(t[0][i].get_mpz_t(), i);
+            mpz_lucnum_ui(t[1][i].get_mpz_t(), i);
+            mpz_primorial_ui(t[2][i].get_mpz_t(), i);
+            mpz_bin_uiui(t[4][i].get_mpz_t(), 2 * i, i);
+            t[3][i] = t[4][i] / (i + 1);
+            mpz_2fac_ui(t[11][i].get_mpz_t(), i);
+            if (i >= 1) t[12][i] = t[12][i - 1] * i;
+        }
+        t[5][0] = 1;
+        for (unsigned int i = 1; i <= MAX_SEQ; ++i) {
+            mpz_class acc = 0;
+            for (unsigned int k = 1;; ++k) {
+                const unsigned int g1 = k * (3 * k - 1) / 2;
+                if (g1 > i) break;
+                acc += (k & 1) ? t[5][i - g1] : -t[5][i - g1];
+                const unsigned int g2 = k * (3 * k + 1) / 2;
+                if (g2 > i) break;
+                acc += (k & 1) ? t[5][i - g2] : -t[5][i - g2];
+            }
+            t[5][i] = acc;
+        }
+        t[6][0] = 1;
+        for (unsigned int i = 1; i <= MAX_SEQ; ++i)
+            t[6][i] = t[6][i - 1] * i + ((i & 1) ? -1 : 1);
+        std::vector<mpz_class> bellRow(MAX_SEQ + 1);
+        t[7][0] = bellRow[0] = 1;
+        for (unsigned int i = 1; i <= MAX_SEQ; ++i) {
+            mpz_class prev = bellRow[0];
+            bellRow[0] = bellRow[i - 1];
+            for (unsigned int j = 1; j <= i; ++j) {
+                mpz_class nextVal = bellRow[j - 1] + prev;
+                prev = bellRow[j];
+                bellRow[j] = nextVal;
+            }
+            t[7][i] = bellRow[0];
+        }
+        t[8][1] = t[9][1] = t[9][2] = t[10][1] = t[10][2] = 1;
+        t[10][3] = 2;
+        for (unsigned int i = 2; i <= MAX_SEQ; ++i) {
+            t[8][i] = 2 * t[8][i - 1] + t[8][i - 2];
+            if (i >= 3) t[9][i] = t[9][i - 1] + t[9][i - 2] + t[9][i - 3];
+            if (i >= 4) t[10][i] = t[10][i - 1] + t[10][i - 2] + t[10][i - 3] + t[10][i - 4];
+        }
+        return t;
     }();
 
-    if (n <= MAX_FAC)
-        return table[n];
+    const unsigned int slot = (ft == ftFactorial) ? 12u : static_cast<unsigned int>(ft - ftFibonacci);
+    if (n <= MAX_SEQ)
+        return tables[slot][n];
 
     thread_local mpz_class fallback;
-    mpz_fac_ui(fallback.get_mpz_t(), n);
+    switch (ft) {
+    case ftFibonacci:       mpz_fib_ui(fallback.get_mpz_t(), n); break;
+    case ftLucas:           mpz_lucnum_ui(fallback.get_mpz_t(), n); break;
+    case ftPrimorial:       mpz_primorial_ui(fallback.get_mpz_t(), n); break;
+    case ftCatalan:         mpz_bin_uiui(fallback.get_mpz_t(), 2 * n, n); fallback /= (n + 1); break;
+    case ftCentralBinomial: mpz_bin_uiui(fallback.get_mpz_t(), 2 * n, n); break;
+    case ftDoubleFactorial: mpz_2fac_ui(fallback.get_mpz_t(), n); break;
+    case ftFactorial:       mpz_fac_ui(fallback.get_mpz_t(), n); break;
+    case ftSubfactorial:
+        fallback = tables[6][MAX_SEQ];
+        for (unsigned int i = MAX_SEQ + 1; i <= n; ++i)
+            fallback = fallback * i + ((i & 1) ? -1 : 1);
+        break;
+    case ftPell: {
+        mpz_class a = tables[8][MAX_SEQ - 1], b = tables[8][MAX_SEQ];
+        for (unsigned int i = MAX_SEQ + 1; i <= n; ++i) { fallback = 2 * b + a; a = b; b = fallback; }
+        break;
+    }
+    case ftTribonacci: {
+        mpz_class a = tables[9][MAX_SEQ - 2], b = tables[9][MAX_SEQ - 1], c = tables[9][MAX_SEQ];
+        for (unsigned int i = MAX_SEQ + 1; i <= n; ++i) { fallback = a + b + c; a = b; b = c; c = fallback; }
+        break;
+    }
+    case ftTetranacci: {
+        mpz_class a = tables[10][MAX_SEQ - 3], b = tables[10][MAX_SEQ - 2], c = tables[10][MAX_SEQ - 1], d = tables[10][MAX_SEQ];
+        for (unsigned int i = MAX_SEQ + 1; i <= n; ++i) { fallback = a + b + c + d; a = b; b = c; c = d; d = fallback; }
+        break;
+    }
+    case ftPartition:
+    case ftBell:
+    default:
+        return tables[slot][MAX_SEQ]; // O(n^2) / O(n*sqrt(n)) — keep clamped to avoid UI freeze on huge n
+    }
     return fallback;
 }
 
@@ -604,10 +679,6 @@ QString move::getResults(const Dimension eDimension, const Point3D nStart, bool 
                       case ftDoubleLetter: aLetterBonus = aSingleLetterBonus * 2; break;
                       case ftTripleLetter: aLetterBonus = aSingleLetterBonus * 3; break;
                       case ftQuadrupleLetter: aLetterBonus = aSingleLetterBonus * 4; break;
-                      case ftSingleLetterMalus: aLetterBonus = -aSingleLetterBonus; break;
-                      case ftDoubleLetterMalus: aLetterBonus = -aSingleLetterBonus * 2; break;
-                      case ftTripleLetterMalus: aLetterBonus = -aSingleLetterBonus * 3; break;
-                      case ftQuadrupleLetterMalus: aLetterBonus = -aSingleLetterBonus * 4; break;
                       case ftLetterSquare: aLetterBonus = aSingleLetterBonus * aSingleLetterBonus; break;
                       case ftFactorial: aLetterBonus = cachedFactorial(m_pBoard->getLetter(z).getRevalue()); break;
                       case ftPlus: aLetterBonus = aSingleLetterBonus + m_pBoard->getLetter(aReverse ? previous_z : next_z).getRevalue(); break;
