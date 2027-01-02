@@ -99,6 +99,8 @@ def make_tile(label, base_rgb, out_path, size=100, transparent=False, is_wall=Fa
         lw = b[2] - b[0]
         lx = (size - lw) // 2 - b[0]
         ly = cur_y - b[1]
+        if label == "...":
+            ly += int(size * 0.14)
         coords.append((ln, lx, ly))
         mask_draw.text((lx, ly), ln, font=font, fill=255)
         cur_y += lh + gap
@@ -231,7 +233,8 @@ entries.append(("Mₙ", "Motzkin", (130, 105, 28), "tile_122.png", "Motzkin numb
 entries.append(("Sₙ", "Schröder", (115, 92, 24), "tile_123.png", "Schröder number of the letter value"))
 entries.append(("⟨,⟩", "Multiset coefficient", (165, 125, 85), "tile_124.png", "Multiset coefficient with next letter value"))
 entries.append(("↑", "Rising factorial", (140, 105, 165), "tile_125.png", "Rising factorial with next letter value"))
-entries.append(("^^", "Hyper-power", (175, 70, 130), "tile_126.png", "Raises letter value to product of current and next letter values"))
+# entries.append(("^^", "Hyper-power", (175, 70, 130), "tile_126.png", "Raises letter value to product of current and next letter values"))
+entries.append(("Jₙ", "Jacobsthal", (100, 82, 20), "tile_126.png", "Jacobsthal number of the letter value"))
 
 # 127: Wall (transparent PNG over solid black itemColor)
 entries.append(("", "Wall", (0, 0, 0), "tile_127.png", "Impassable wall square"))
